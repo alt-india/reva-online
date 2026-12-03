@@ -38,7 +38,7 @@ def head(title, desc):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#121212">
-<link rel="icon" href="assets/reva-fab-icon.png">
+<link rel="icon" href="reva-fab-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -47,16 +47,16 @@ def head(title, desc):
 '''
 
 def mega_menu():
-    pg = ['<a href="mca.html" data-img="assets/MCA2.webp" data-meta="MCA · 2 Years · Online" '
+    pg = ['<a href="mca.html" data-img="MCA2.webp" data-meta="MCA · 2 Years · Online" '
           'data-title="Master of Computer Applications" '
           'data-desc="An AICTE-approved MCA programme designed for careers in software, AI, and technology.">MCA</a>']
     for slug, name, img, desc in MBA_SPECS:
-        pg.append(f'<a href="mba.html#{slug}" data-img="assets/{img}" data-meta="MBA · 2 Years · Online" '
+        pg.append(f'<a href="mba.html#{slug}" data-img="{img}" data-meta="MBA · 2 Years · Online" '
                   f'data-title="MBA – {e(name)}" data-desc="{e(desc)}"><span>MBA</span>{e(name)}</a>')
-    ug = ['<a href="bca.html" data-img="assets/Bachelor-of-Computer-Applications.webp" data-meta="BCA · 3 Years · Online" '
+    ug = ['<a href="bca.html" data-img="Bachelor-of-Computer-Applications.webp" data-meta="BCA · 3 Years · Online" '
           'data-title="Bachelor of Computer Applications" '
           'data-desc="Build programming and software development skills through a flexible online BCA programme.">BCA</a>',
-          '<a href="bba.html" data-img="assets/BBA-Finance-and-Banking.webp" data-meta="BBA · 3 Years · Online" '
+          '<a href="bba.html" data-img="BBA-Finance-and-Banking.webp" data-meta="BBA · 3 Years · Online" '
           'data-title="BBA – Finance &amp; Banking" '
           'data-desc="Develop skills in finance, banking, and financial management for future careers."><span>BBA</span>Finance and Banking</a>']
 
@@ -70,7 +70,7 @@ def mega_menu():
       <div class="panel simple" data-panel="{panel}">
         <div class="links">{ls}</div>
         <div class="preview">
-          <div class="pimg"><img src="assets/{img}" alt="" loading="lazy"></div>
+          <div class="pimg"><img src="{img}" alt="" loading="lazy"></div>
           <div><h3>{title}</h3><p>{desc}</p><a href="{cta_href}" class="btn btn-red {cta_cls}">{cta} {ARR}</a></div>
         </div>
       </div>'''
@@ -79,7 +79,7 @@ def mega_menu():
 <div class="mega" id="mega" aria-hidden="true">
   <div class="container">
     <div class="mega-top">
-      <a href="index.html"><img src="assets/Reva-logo.svg" alt="REVA University Online"></a>
+      <a href="index.html"><img src="Reva-logo.svg" alt="REVA University Online"></a>
       <button class="mega-close" id="megaClose">Close <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
     </div>
     <div class="mega-grid">
@@ -105,7 +105,7 @@ def mega_menu():
             <div class="list" data-level="ug">{"".join(ug)}</div>
           </div>
           <div class="preview" id="pPreview">
-            <div class="pimg"><img src="assets/MCA2.webp" alt=""></div>
+            <div class="pimg"><img src="MCA2.webp" alt=""></div>
             <div><div class="pmeta"></div><h3></h3><p></p><a href="mca.html" class="btn btn-red">Explore Program</a></div>
           </div>
         </div>
@@ -136,7 +136,7 @@ def chrome_top():
 '''
 
 def brand():
-    return '<div class="brand"><div class="container"><a href="index.html" class="logo" aria-label="REVA University Online"><img src="assets/Reva-logo.svg" alt="REVA University Online"></a></div></div>'
+    return '<div class="brand"><div class="container"><a href="index.html" class="logo" aria-label="REVA University Online"><img src="Reva-logo.svg" alt="REVA University Online"></a></div></div>'
 
 def cta_block():
     return f'''
@@ -151,7 +151,7 @@ def cta_block():
           <a href="#" class="btn btn-line-w js-enquire">Talk to a Counsellor</a>
         </div>
       </div>
-      <div class="cta-img"><img src="assets/footerApplication.webp" alt="REVA students collaborating in the library" loading="lazy"></div>
+      <div class="cta-img"><img src="footerApplication.webp" alt="REVA students collaborating in the library" loading="lazy"></div>
     </div>
   </div>
 </section>'''
@@ -162,17 +162,17 @@ def footer():
 <footer class="pattern-bg">
   <div class="container f-grid">
     <div>
-      <a href="index.html" class="f-logo"><img src="assets/reva-logo-white.svg" alt="REVA University Online"></a>
+      <a href="index.html" class="f-logo"><img src="reva-logo-white.svg" alt="REVA University Online"></a>
       <p class="f-about">A future-focused, UGC-entitled online learning institution from REVA University, Bangalore.</p>
-      <div class="f-row"><img src="assets/location.svg" alt=""><span>Rukmini Knowledge Park, Kattigenahalli, Yelahanka, Bangalore, Karnataka, India, 560 064</span></div>
-      <div class="f-row"><img src="assets/calling.svg" alt=""><a href="tel:+918951960141">+91 89519 60141</a></div>
-      <div class="f-row"><img src="assets/mail.svg" alt=""><a href="mailto:admissions@revaonline.in">admissions@revaonline.in</a></div>
+      <div class="f-row"><img src="location.svg" alt=""><span>Rukmini Knowledge Park, Kattigenahalli, Yelahanka, Bangalore, Karnataka, India, 560 064</span></div>
+      <div class="f-row"><img src="calling.svg" alt=""><a href="tel:+918951960141">+91 89519 60141</a></div>
+      <div class="f-row"><img src="mail.svg" alt=""><a href="mailto:admissions@revaonline.in">admissions@revaonline.in</a></div>
       <h5 style="margin:22px 0 0">Follow Us</h5>
       <div class="f-social">
-        <a href="https://www.facebook.com/REVAUniversityofficial/" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/facebook.svg" alt=""></a>
-        <a href="https://www.youtube.com/@revauniversity_official" target="_blank" rel="noopener" aria-label="YouTube"><img src="assets/youtube.svg" alt=""></a>
-        <a href="https://www.instagram.com/revauniversity_online" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/instagram.svg" alt=""></a>
-        <a href="https://www.linkedin.com/in/reva-online-1426b1448" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/linkden.svg" alt=""></a>
+        <a href="https://www.facebook.com/REVAUniversityofficial/" target="_blank" rel="noopener" aria-label="Facebook"><img src="facebook.svg" alt=""></a>
+        <a href="https://www.youtube.com/@revauniversity_official" target="_blank" rel="noopener" aria-label="YouTube"><img src="youtube.svg" alt=""></a>
+        <a href="https://www.instagram.com/revauniversity_online" target="_blank" rel="noopener" aria-label="Instagram"><img src="instagram.svg" alt=""></a>
+        <a href="https://www.linkedin.com/in/reva-online-1426b1448" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="linkden.svg" alt=""></a>
       </div>
     </div>
     <div>
@@ -390,9 +390,9 @@ def sem_html(i, name, rows, total):
 
 def programme_page(key, d):
     code = d["code"]
-    certs = f'''<div class="cchip"><span class="lg"><img src="assets/Pearson_logo.webp" alt="Pearson"></span><span><small>Free Certificate</small><b>Gen AI Certificate</b><i>from Pearson</i></span></div>'''
+    certs = f'''<div class="cchip"><span class="lg"><img src="Pearson_logo.webp" alt="Pearson"></span><span><small>Free Certificate</small><b>Gen AI Certificate</b><i>from Pearson</i></span></div>'''
     if d["microsoft"]:
-        certs += f'''<span class="or">Or</span><div class="cchip"><span class="lg"><img src="assets/microsoft-logo.png" alt="Microsoft"></span><span><small>Free Certificate</small><b>AI Certification</b><i>from Microsoft</i></span></div>'''
+        certs += f'''<span class="or">Or</span><div class="cchip"><span class="lg"><img src="microsoft-logo.png" alt="Microsoft"></span><span><small>Free Certificate</small><b>AI Certification</b><i>from Microsoft</i></span></div>'''
     specs = ""
     if key == "mba":
         specs = '<p class="crumb" style="margin:0 0 10px">Specializations</p><div class="specs-inline">' + "".join(
@@ -402,23 +402,23 @@ def programme_page(key, d):
     fee_note = "With Free Gen AI certificate from Pearson" + (" / Free Microsoft AI certification" if d["microsoft"] else "")
     total = sum(s[2] for s in d["sems"])
     tiles = list(LEARN_TILES); tiles[2] = d["tile3"]
-    tiles_html = "".join(f'<div><i><img src="assets/{ic}" alt=""></i>{e(t)}</div>' for ic, t in tiles)
+    tiles_html = "".join(f'<div><i><img src="{ic}" alt=""></i>{e(t)}</div>' for ic, t in tiles)
     about = "".join(f"<li>{e(x)}</li>" for x in d["about"])
     roles = "".join(f"<li>{e(r)}</li>" for r in d["roles"])
-    fit = "".join(f'<div class="rv"><img src="assets/z{i+1}.svg" alt=""><span><h4>{e(t)}</h4><p>{e(p)}</p></span></div>' for i, (t, p) in enumerate(d["fit"]))
+    fit = "".join(f'<div class="rv"><img src="z{i+1}.svg" alt=""><span><h4>{e(t)}</h4><p>{e(p)}</p></span></div>' for i, (t, p) in enumerate(d["fit"]))
     faqs = "".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(d["faqs"]))
     steps = [("Counselling", "Get guidance on programmes and eligibility."), ("Registration", "Complete the online registration form."),
              ("Upload Documents", "Submit documents for verification."), ("Document Verification", "Get your documents verified."),
              ("Fee Payment", "Pay fees through flexible options."), ("Enrolment &amp; LMS Access", "Access your LMS and begin learning.")]
-    steps_html = "".join(f'<div class="step rv"><div class="ic" data-n="0{i+1}"><img src="assets/step-{i+1}.svg" alt=""></div><h4>{t}</h4><p>{p}</p></div>' for i, (t, p) in enumerate(steps))
-    check = '<img src="assets/check-red.svg" alt="">'
+    steps_html = "".join(f'<div class="step rv"><div class="ic" data-n="0{i+1}"><img src="step-{i+1}.svg" alt=""></div><h4>{t}</h4><p>{p}</p></div>' for i, (t, p) in enumerate(steps))
+    check = '<img src="check-red.svg" alt="">'
 
     body = f'''<body data-prog="{code}">
 {chrome_top()}
 <section class="p-hero" id="top">
   {brand()}
   <div class="bg"></div>
-  <img class="knot" src="assets/Banner-logo-gradint.webp" alt="" aria-hidden="true">
+  <img class="knot" src="Banner-logo-gradint.webp" alt="" aria-hidden="true">
   <div class="container p-hero-grid">
     <div class="p-hero-copy">
       <p class="crumb"><a href="index.html">Home</a> / <a href="index.html#programmes">Programmes</a> / {code}</p>
@@ -433,7 +433,7 @@ def programme_page(key, d):
       </div>
     </div>
     <div class="p-hero-visual">
-      <img src="assets/{d["student"]}" alt="REVA University Online {code} learner" fetchpriority="high">
+      <img src="{d["student"]}" alt="REVA University Online {code} learner" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -454,10 +454,10 @@ def programme_page(key, d):
     <div class="rv"><p class="kicker">Programme Overview</p><h2>Why Learn with <span style="color:var(--red)">REVA</span> Online?</h2>
     <p class="lead" style="margin-top:12px">Experience flexible, industry-focused online learning designed to help you grow academically, professionally, and personally.</p></div>
     <div class="why4">
-      <div class="rv"><img src="assets/Flexible-Learning.svg" alt=""><h4>Flexible Learning</h4><p>Attend live or recorded classes anytime, anywhere.</p></div>
-      <div class="rv"><img src="assets/Career-Support.svg" alt=""><h4>Career Support</h4><p>Get guidance for resumes, interviews, and career opportunities.</p></div>
-      <div class="rv"><img src="assets/Expert-Faculty.svg" alt=""><h4>Expert Faculty</h4><p>Gain insights from experienced faculty and industry professionals.</p></div>
-      <div class="rv"><img src="assets/Industry-Aligned-Curriculum.svg" alt=""><h4>Industry-Aligned Curriculum</h4><p>Learn with practical projects and real-world industry insights.</p></div>
+      <div class="rv"><img src="Flexible-Learning.svg" alt=""><h4>Flexible Learning</h4><p>Attend live or recorded classes anytime, anywhere.</p></div>
+      <div class="rv"><img src="Career-Support.svg" alt=""><h4>Career Support</h4><p>Get guidance for resumes, interviews, and career opportunities.</p></div>
+      <div class="rv"><img src="Expert-Faculty.svg" alt=""><h4>Expert Faculty</h4><p>Gain insights from experienced faculty and industry professionals.</p></div>
+      <div class="rv"><img src="Industry-Aligned-Curriculum.svg" alt=""><h4>Industry-Aligned Curriculum</h4><p>Learn with practical projects and real-world industry insights.</p></div>
     </div>
     <div class="about-grid" style="margin-top:80px">
       <div class="rv">
@@ -466,7 +466,7 @@ def programme_page(key, d):
         <ul class="spec-list">{about}</ul>
         <a href="#" class="btn btn-red js-enquire">Enroll Now {ARR}</a>
       </div>
-      <div class="about-img rv"><img src="assets/{d["about_img"]}" alt="" loading="lazy"></div>
+      <div class="about-img rv"><img src="{d["about_img"]}" alt="" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -500,7 +500,7 @@ def programme_page(key, d):
   <div class="container">
     <div class="head rv" style="margin-bottom:0"><div><p class="kicker">Learning Experience</p><h2>Experience <span style="color:var(--red)">Technology Driven</span> Online Learning</h2>
     <p class="lead" style="margin-top:12px">{e(d["learn_intro"])}</p></div><a href="#" class="btn btn-red js-enquire">Enroll Now {ARR}</a></div>
-    <div class="learn2">{"".join(f'<div class="li rv"><img src="assets/{im}" alt="" loading="lazy"><div class="b"><h4>{e(t)}</h4><p>{e(p)}</p></div></div>' for im, t, p in d["learn_cards"])}</div>
+    <div class="learn2">{"".join(f'<div class="li rv"><img src="{im}" alt="" loading="lazy"><div class="b"><h4>{e(t)}</h4><p>{e(p)}</p></div></div>' for im, t, p in d["learn_cards"])}</div>
     <div class="tiles rv">{tiles_html}</div>
   </div>
 </section>
@@ -533,7 +533,7 @@ def programme_page(key, d):
       <p class="kicker">FAQ</p>
       <h2>Frequently Asked <em>Questions</em></h2>
       <p class="lead">Find answers to common questions about admissions, learning, examinations, and programme eligibility.</p>
-      <a href="#" class="faq-help js-enquire"><img src="assets/footerfaq.webp" alt=""><div><b>Talk to a counsellor</b><span>Request a free call back</span></div></a>
+      <a href="#" class="faq-help js-enquire"><img src="footerfaq.webp" alt=""><div><b>Talk to a counsellor</b><span>Request a free call back</span></div></a>
     </div>
     <div class="rv">{faqs}</div>
   </div>
@@ -544,7 +544,7 @@ def programme_page(key, d):
 
 
 def home_page():
-    body = (ROOT / "src/home.html").read_text()
+    body = (ROOT / "home.html").read_text()
     body = body.replace('<section class="hero grid-dark" id="top">', '<section class="hero grid-dark" id="top">\n  ' + brand(), 1)
     # CTA + footer come from templates
     i = body.find('<!-- ============ CTA ============ -->')
