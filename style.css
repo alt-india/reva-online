@@ -621,3 +621,41 @@ footer li a:hover{color:var(--red)}
   .hero{padding-bottom:0}
 }
 @media (max-width:900px){.p-hero-visual{order:0;margin:10px -18px 0}.p-hero-copy{padding-bottom:0}}
+
+/* website enquiry form additions */
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+#ok .wa{margin-top:16px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.field .err{color:#c62828;font-size:13px;line-height:1.35;margin-top:6px}
+.field input.invalid,.field input.invalid:focus{border-color:#c62828;outline-color:#c62828}
+/* mandatory field marker */
+.field label .req{color:#c62828;font-weight:700;margin-left:3px}
+/* mobile field: fixed +91 prefix inside the box */
+.field .phone-box{display:flex;align-items:center;border:1px solid #DAD5D1;border-radius:var(--r-sm);background:#fff;transition:border-color .2s,box-shadow .2s}
+.field .phone-box:focus-within{border-color:var(--red);box-shadow:0 0 0 4px rgba(226,42,39,.12)}
+.field .phone-box.invalid{border-color:#c62828}
+.field .phone-box .cc{flex:0 0 auto;padding:13px 0 13px 14px;font:inherit;font-size:16px;color:#8C837D;user-select:none}
+.field .phone-box input{flex:1 1 auto;width:auto;min-width:0;border:0;border-radius:0;background:transparent;padding:13px 14px 13px 6px;box-shadow:none}
+.field .phone-box input:focus{outline:none;border-color:transparent;box-shadow:none}
+.field .hint{font-size:12.5px;line-height:1.3;color:#7A716B;margin-top:6px}
+/* country code selector inside the mobile field */
+.two>*{min-width:0}
+.field .phone-box{min-width:0}
+.field .phone-box select.cc{flex:0 0 auto;width:96px;max-width:96px;border:0;border-right:1px solid #EAE4DF;border-radius:0;background-color:transparent;background-image:linear-gradient(45deg,transparent 50%,#8C837D 50%),linear-gradient(135deg,#8C837D 50%,transparent 50%);background-position:calc(100% - 12px) 50%,calc(100% - 8px) 50%;background-size:4px 4px;background-repeat:no-repeat;padding:13px 16px 13px 10px;font:inherit;font-size:13px;color:#4A423D;box-shadow:none;appearance:none;-webkit-appearance:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.field .phone-box select.cc:focus{outline:none;border-color:transparent;border-right-color:#EAE4DF;box-shadow:none}
+.field .cc-more{margin-top:8px}
+
+/* form breathing room (her ask, 21 Dec 2026) */
+#lead .field{margin-bottom:20px}
+#lead .field label{font-size:13.5px;margin-bottom:9px}
+#lead .field input,#lead .field select{padding:17px 16px}
+#lead .phone-box select.cc{padding:17px 14px 17px 12px}
+#lead .phone-box input{padding:17px 16px 17px 8px}
+#lead .hint{margin-top:9px}
+#lead .err{margin-top:9px}
+#lead .consent{margin:24px 0 20px;line-height:1.55}
+#lead .btn{padding:18px 20px}
+@media (max-width:900px){
+  .modal{padding:14px}
+  .sheet{padding:30px 20px 24px;border-radius:20px}
+  #lead .field{margin-bottom:18px}
+}

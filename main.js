@@ -1,5 +1,8 @@
-// Set this to your CRM / webhook URL. Leads are POSTed as JSON.
-const LEAD_ENDPOINT = "";
+// Leads are POSTed as JSON to the Google Apps Script endpoint that appends them
+// to the REVA Online live lead sheet.
+const LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbyGpD0w4uRwxtnxpA-EVg2QctZyprjsHEwHGFWlOREBgE5b4e6l5HVfy9eGBt-t0XEo/exec";
+// every website enquiry hands off to Swathi on WhatsApp
+const WA_NUMBER = "918951960141";
 
 const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
@@ -108,18 +111,155 @@ $$('.js-enquire').forEach(b => b.addEventListener('click', e => {
   if (isMobile()) setTabs(false);
   openModal(b.dataset.prog || document.body.dataset.prog);
 }));
+/* ---------- mobile number: country code + digits only, inline error ---------- */
+const phoneEl = $('#phone'), phoneErr = $('#phoneErr'), phoneHint = $('#phoneHint');
+const ccEl = $('#cc'), ccMore = $('#ccMore');
+const phoneBox = $('#phoneBox');
+const countryOpt = () => {
+  if (!ccEl) return null;
+  let opt = ccEl.selectedOptions[0];
+  if (opt && opt.value === 'other') opt = (ccMore && ccMore.value) ? ccMore.selectedOptions[0] : null;
+  return opt && opt.value && opt.value !== 'other' ? opt : null;
+};
+const countryName = opt => (opt && opt.dataset.name) || 'this country';
+const countryMin = opt => parseInt((opt && opt.dataset.min) || '6', 10);
+const countryMax = opt => parseInt((opt && opt.dataset.max) || '12', 10);
+const cleanPhone = v => {
+  const opt = countryOpt();
+  const cc = opt ? opt.value.replace(/\D/g, '') : '91';
+  const max = countryMax(opt);
+  let d = String(v || '').replace(/\D/g, '');
+  if (d.length > max && cc && d.indexOf(cc) === 0) d = d.slice(cc.length);
+  if (d.length > max && d.charAt(0) === '0') d = d.slice(1);
+  return d.slice(0, max);
+};
+const phoneValid = d => {
+  const opt = countryOpt();
+  if (!opt) return false;
+  if (d.length < countryMin(opt) || d.length > countryMax(opt)) return false;
+  const start = opt.dataset.start;
+  return start ? new RegExp('^' + start).test(d) : true;
+};
+function phoneMessage() {
+  const opt = countryOpt();
+  if (!opt) return 'Choose a country code.';
+  if (opt.value === '91') return 'Enter a 10-digit number starting with 6-9.';
+  const mn = countryMin(opt), mx = countryMax(opt);
+  return 'Enter a valid ' + (mn === mx ? mn + '-digit ' : '') + 'mobile number for ' + countryName(opt) + '.';
+}
+function syncCountry() {
+  const opt = countryOpt();
+  if (ccMore) ccMore.hidden = !(ccEl && ccEl.value === 'other');
+  if (phoneEl) {
+    phoneEl.maxLength = opt ? countryMax(opt) : 12;
+    const mn = countryMin(opt), mx = countryMax(opt);
+    phoneEl.placeholder = '';
+    phoneEl.value = cleanPhone(phoneEl.value);
+  }
+  if (phoneHint) {
+    if (!opt) phoneHint.textContent = 'mobile number';
+    else if (opt.value === '91') phoneHint.textContent = '10 digit mobile number';
+    else if (countryMin(opt) === countryMax(opt)) phoneHint.textContent = countryMin(opt) + ' digit mobile number';
+    else phoneHint.textContent = 'mobile number';
+  }
+  if (phoneErr && !phoneErr.hidden) phoneErr.textContent = phoneMessage();
+}
+function showPhoneError(focus = true) {
+  if (!phoneErr) return;
+  phoneErr.textContent = phoneMessage();
+  phoneErr.hidden = false;
+  phoneEl.classList.add('invalid');
+  if (phoneBox) phoneBox.classList.add('invalid');
+  phoneEl.setAttribute('aria-invalid', 'true');
+  if (focus) phoneEl.focus({ preventScroll: false });
+}
+function hidePhoneError() {
+  if (!phoneErr) return;
+  phoneErr.hidden = true;
+  phoneEl.classList.remove('invalid');
+  if (phoneBox) phoneBox.classList.remove('invalid');
+  phoneEl.removeAttribute('aria-invalid');
+}
+if (phoneEl) {
+  phoneEl.addEventListener('input', () => {
+    const d = cleanPhone(phoneEl.value);
+    if (d !== phoneEl.value) phoneEl.value = d;
+    if (phoneValid(d)) hidePhoneError();
+  });
+  phoneEl.addEventListener('blur', () => {
+    const d = cleanPhone(phoneEl.value);
+    if (d && !phoneValid(d)) showPhoneError(false);
+    else hidePhoneError();
+  });
+  phoneEl.addEventListener('paste', () => setTimeout(() => {
+    const d = cleanPhone(phoneEl.value);
+    if (d !== phoneEl.value) phoneEl.value = d;
+  }, 0));
+}
+if (ccEl) ccEl.addEventListener('change', syncCountry);
+if (ccMore) ccMore.addEventListener('change', syncCountry);
+if (phoneHint && ccEl) syncCountry();
+
+/* ---------- email: soft hint only, never blocks a lead with a good phone ---------- */
+const emailEl = $('#email'), emailHint = $('#emailHint');
+const emailLooksOk = v => {
+  const s = String(v || '').trim();
+  if (!s || /\s/.test(s)) return false;
+  const parts = s.split('@');
+  if (parts.length !== 2) return false;
+  const local = parts[0], domain = parts[1];
+  if (!local || !domain || local.length > 64 || domain.length > 255) return false;
+  if (/^\.|\.$|\.\./.test(local)) return false;
+  if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local)) return false;
+  if (!/^[A-Za-z0-9.-]+$/.test(domain)) return false;
+  if (/^\.|\.$|\.\.|^-|-$/.test(domain)) return false;
+  const labels = domain.split('.');
+  return labels.length > 1 && /^[A-Za-z]{2,24}$/.test(labels[labels.length - 1]);
+};
+if (emailEl && emailHint) {
+  emailEl.addEventListener('blur', () => {
+    emailHint.hidden = !emailEl.value.trim() || emailLooksOk(emailEl.value);
+  });
+  emailEl.addEventListener('input', () => { if (emailLooksOk(emailEl.value)) emailHint.hidden = true; });
+}
+
 $('#mClose').onclick = closeModal;
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeMega(); } });
 
 $('#lead').addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target;
-  if (!f.checkValidity()) { f.reportValidity(); return; }
+  const phoneDigits = cleanPhone(f.querySelector('#phone').value);
+  const ccOpt = countryOpt();
+  // never block the submit: the endpoint decides whether a lead is reachable
+  if (ccOpt && phoneValid(phoneDigits)) hidePhoneError();
+  const consentEl = f.querySelector('#consent');
+  if (consentEl && !consentEl.checked) { consentEl.reportValidity(); return; }
   const data = Object.fromEntries(new FormData(f));
+  // honeypot: real people never fill this, bots usually do
+  if (data.company) { $('#formBody').style.display = 'none'; $('#ok').style.display = 'block'; return; }
+  data.phone = phoneDigits;
+  data.cc = ccOpt ? ccOpt.value.replace(/\D/g, '') : '91';
+  data.country = ccOpt ? countryName(ccOpt) : '';
   Object.assign(data, { source: 'reva-online-landing', page: location.href, ts: new Date().toISOString() });
   new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith('utm_') || k === 'fbclid' || k === 'gclid') data[k] = v; });
-  if (LEAD_ENDPOINT) { try { await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); } catch (err) { console.error(err); } }
-  else console.log('Lead (no endpoint set):', data);
+
+  const payload = JSON.stringify(data);
+  if (LEAD_ENDPOINT) {
+    let sent = false;
+    try { sent = navigator.sendBeacon(LEAD_ENDPOINT, new Blob([payload], { type: 'text/plain;charset=utf-8' })); } catch (err) { sent = false; }
+    if (!sent) {
+      try { await fetch(LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload }); }
+      catch (err) { console.error('Lead send failed', err); }
+    }
+  } else { console.log('Lead (no endpoint set):', data); }
+
+  const wa = $('#waBtn');
+  if (wa) {
+    const num = WA_NUMBER;
+    const msg = 'Hi, I just submitted an enquiry on revaonline.in' + (data.programme ? ' about the ' + data.programme + ' programme' : '') + '. My name is ' + data.name + '.';
+    wa.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+  }
   $('#formBody').style.display = 'none'; $('#ok').style.display = 'block';
   if (window.fbq) fbq('track', 'Lead');
 });
