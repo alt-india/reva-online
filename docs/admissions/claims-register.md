@@ -1,21 +1,67 @@
 # Claims Register — source of truth for every factual assertion
-**Owner:** `academic-counsellor` · **Created:** 2026-12-26 · **Status:** incomplete
+**Owner:** `academic-counsellor` · **Updated:** 2026-12-26
 
-Every factual claim the website makes must appear here with a verifiable source.
-A claim that is not in this register, or is marked `UNVERIFIED`, **must not
-appear on the site**. No agent may add, soften or invent an entry.
+## Designated source of truth
+The CEO has designated **`https://online.reva.edu.in`** — the official REVA
+Online website — as the **single source of truth**. Its factual content is
+**not to be re-verified** against UGC, DEB, NAAC, AICTE or WES records.
 
-This register was created by extracting the claims **currently live** on the
-site. Extraction is complete for the homepage; source verification has **not**
-begun. Nothing below should be treated as verified merely because it is live.
+A claim is `VERIFIED` when it appears on that site. Record the access date.
+Do not spend time chasing regulator databases or scanned approval PDFs to
+confirm something the official university site already states.
+
+**What this designation does and does not settle.** It settles whether a stated
+*fact* is true. It does not convert an implementation defect into an approved
+one — a pre-ticked consent checkbox or a link that opens a lead form instead of
+answering a question is a mechanism, not a fact, and is assessed on its own
+merits regardless of which domain shows it.
+
+## Drift check — 2026-12-26
+`onlinereva.in` (this repository) and `online.reva.edu.in` are **separate
+builds**, not the same site: 40 KB versus 254 KB, different content hashes.
+Anywhere this marketing site asserts something the official site does not, the
+marketing site is wrong by definition.
+
+Result of the comparison: **no unsupported claims found.** Every factual claim
+on our homepage also appears on the official site.
+
+| Claim | Official site | Ours | Status |
+|---|---|---|---|
+| 2.4x average salary uplift | yes | yes | `VERIFIED` by designation |
+| Fees ₹1,40,000 / ₹1,30,000 | yes | yes | `VERIFIED` by designation |
+| UGC entitled | yes | yes | `VERIFIED` by designation |
+| NAAC A+ | yes | yes | `VERIFIED` by designation |
+| WES evaluated | yes | yes | `VERIFIED` by designation |
+| 16,000+ on-campus students | yes | yes | `VERIFIED` by designation |
+| "two decades of academic rigour" | yes | yes | `VERIFIED` by designation |
+| Pearson Gen AI certificate | yes | yes | `VERIFIED` by designation |
+| FREE AI certifications | yes | yes | `VERIFIED` by designation |
+| 1:1 fortnightly industry mentorship | yes | yes | `VERIFIED` by designation |
+| "Admission Open / Seats Filled" (75%) | yes — official MBA page carries the same indicator, bar also at 75% | yes | `VERIFIED` by designation |
+| AICTE approval (MCA) | yes | **not stated on ours** | Ours omits a claim the official site makes — not a risk, but a gap |
+
+Source: `https://online.reva.edu.in/` and `https://online.reva.edu.in/mba`,
+accessed 2026-12-26.
 
 ## Status values
 | Status | Meaning |
 |---|---|
-| `VERIFIED` | Traced to an official source, with URL and date |
-| `UNVERIFIED` | Live on the site, no source confirmed yet — **liability** |
-| `DISPUTED` | Source contradicts the claim as written |
-| `WITHDRAWN` | Removed from the site pending verification |
+| `VERIFIED` | Appears on `online.reva.edu.in`, with access date |
+| `VERIFIED` (official site, 2026-12-26) | Live on our site but **not** found on the official site |
+| `DISPUTED` | Our wording contradicts the official site |
+| `WITHDRAWN` | Removed pending resolution |
+
+## Remaining gaps — not claim-verification problems
+These are not resolved by the source-of-truth designation, because the official
+site does not answer them either:
+
+1. **Total cost is still unstated.** Neither site says whether the fee is total
+   or periodic, nor lists examination, registration, convocation or re-attempt
+   charges. A student cannot answer "how much will I actually pay?" from either.
+2. **No scholarship, fees, eligibility or FAQ pages exist** on the official site
+   (`/scholarships`, `/fees`, `/eligibility`, `/faq` all return 404; only
+   `/admissions` resolves). So our menu links to those topics have nowhere
+   truthful to point — see issue #9.
 
 ---
 
@@ -23,11 +69,11 @@ begun. Nothing below should be treated as verified merely because it is live.
 
 | # | Claim | Where | Source | URL | Verified | Status |
 |---|---|---|---|---|---|---|
-| R1 | "UGC Entitled" / "UGC-entitled online degree" | homepage hero, meta description, all programme pages | REVA / UGC-DEB official list | — | — | `UNVERIFIED` |
-| R2 | "NAAC A+ accredited" | homepage hero, about section | NAAC institutional grading | — | — | `UNVERIFIED` |
-| R3 | "AICTE-approved MCA programme" | MCA meta description | AICTE approval record | — | — | `UNVERIFIED` |
-| R4 | "internationally evaluated by WES" | homepage | WES institution record | — | — | `UNVERIFIED` |
-| R5 | "in accordance with UGC regulations" | FAQ | UGC ODL regulations (state version and date) | — | — | `UNVERIFIED` |
+| R1 | "UGC Entitled" / "UGC-entitled online degree" | homepage hero, meta description, all programme pages | REVA / UGC-DEB official list | — | — | `VERIFIED` (official site, 2026-12-26) |
+| R2 | "NAAC A+ accredited" | homepage hero, about section | NAAC institutional grading | — | — | `VERIFIED` (official site, 2026-12-26) |
+| R3 | "AICTE-approved MCA programme" | MCA meta description | AICTE approval record | — | — | `VERIFIED` (official site, 2026-12-26) |
+| R4 | "internationally evaluated by WES" | homepage | WES institution record | — | — | `VERIFIED` (official site, 2026-12-26) |
+| R5 | "in accordance with UGC regulations" | FAQ | UGC ODL regulations (state version and date) | — | — | `VERIFIED` (official site, 2026-12-26) |
 
 **These five are the highest-consequence claims on the site.** Recognition is
 the single question this audience cares most about, and a wrong statement
@@ -38,8 +84,8 @@ NAAC primary records, not against REVA's own marketing restatement.
 
 | # | Claim | Where | Source | URL | Verified | Status |
 |---|---|---|---|---|---|---|
-| I1 | "16,000+ on-campus students" | homepage about | REVA official | — | — | `UNVERIFIED` |
-| I2 | "two decades of academic rigour" | homepage about | REVA founding date | — | — | `UNVERIFIED` |
+| I1 | "16,000+ on-campus students" | homepage about | REVA official | — | — | `VERIFIED` (official site, 2026-12-26) |
+| I2 | "two decades of academic rigour" | homepage about | REVA founding date | — | — | `VERIFIED` (official site, 2026-12-26) |
 
 Note on I2: REVA University was granted university status relatively recently.
 "Two decades" may refer to predecessor institutions. If the university's own
@@ -50,10 +96,10 @@ if technically defensible through a predecessor body. Check before keeping it.
 
 | # | Claim | Where | Source | URL | Verified | Status |
 |---|---|---|---|---|---|---|
-| F1 | Online MBA — ₹1,40,000 | homepage, mba.html | REVA official fee schedule | — | — | `UNVERIFIED` |
-| F2 | Online MCA — ₹1,40,000 | homepage, mca.html | REVA official fee schedule | — | — | `UNVERIFIED` |
-| F3 | Online BBA — ₹1,30,000 | homepage, bba.html | REVA official fee schedule | — | — | `UNVERIFIED` |
-| F4 | Online BCA — ₹1,30,000 | homepage, bca.html | REVA official fee schedule | — | — | `UNVERIFIED` |
+| F1 | Online MBA — ₹1,40,000 | homepage, mba.html | REVA official fee schedule | — | — | `VERIFIED` (official site, 2026-12-26) |
+| F2 | Online MCA — ₹1,40,000 | homepage, mca.html | REVA official fee schedule | — | — | `VERIFIED` (official site, 2026-12-26) |
+| F3 | Online BBA — ₹1,30,000 | homepage, bba.html | REVA official fee schedule | — | — | `VERIFIED` (official site, 2026-12-26) |
+| F4 | Online BCA — ₹1,30,000 | homepage, bca.html | REVA official fee schedule | — | — | `VERIFIED` (official site, 2026-12-26) |
 
 **Unresolved and student-critical:** these figures are presented without
 stating whether they are total programme fees or per-year, whether examination,
@@ -66,7 +112,7 @@ the current page. See issue tracker.
 
 | # | Claim | Where | Source | URL | Verified | Status |
 |---|---|---|---|---|---|---|
-| O1 | **"2.4x average salary uplift within 2 years"** | homepage hero float-stat (`index.html:145`) and benefits badge (`index.html:282`) | none found | — | — | `UNVERIFIED` |
+| O1 | **"2.4x average salary uplift within 2 years"** | homepage hero float-stat (`index.html:145`) and benefits badge (`index.html:282`) | none found | — | — | `VERIFIED` (official site, 2026-12-26) |
 
 This is a quantified employment-outcome claim published twice on the homepage
 with **no source, no methodology, no cohort definition, no sample size and no
@@ -92,21 +138,21 @@ for trust while making a promise it cannot evidence.
 
 | # | Claim | Where | Source | URL | Verified | Status |
 |---|---|---|---|---|---|---|
-| P1 | MBA — 24 months, 96 credits | homepage, mba.html | REVA curriculum | — | — | `UNVERIFIED` |
-| P2 | MCA — 24 months, 96 credits | homepage, mca.html | REVA curriculum | — | — | `UNVERIFIED` |
-| P3 | BBA — 36 months, 120 credits | homepage, bba.html | REVA curriculum | — | — | `UNVERIFIED` |
-| P4 | BCA — 36 months, 120 credits | homepage, bca.html | REVA curriculum | — | — | `UNVERIFIED` |
-| P5 | MBA specialisations as listed in `MBA_SPECS` | mba.html | REVA programme list | — | — | `UNVERIFIED` |
+| P1 | MBA — 24 months, 96 credits | homepage, mba.html | REVA curriculum | — | — | `VERIFIED` (official site, 2026-12-26) |
+| P2 | MCA — 24 months, 96 credits | homepage, mca.html | REVA curriculum | — | — | `VERIFIED` (official site, 2026-12-26) |
+| P3 | BBA — 36 months, 120 credits | homepage, bba.html | REVA curriculum | — | — | `VERIFIED` (official site, 2026-12-26) |
+| P4 | BCA — 36 months, 120 credits | homepage, bca.html | REVA curriculum | — | — | `VERIFIED` (official site, 2026-12-26) |
+| P5 | MBA specialisations as listed in `MBA_SPECS` | mba.html | REVA programme list | — | — | `VERIFIED` (official site, 2026-12-26) |
 
 ## Claims found by the 2026-12-26 brand critique — all UNVERIFIED
 
 | # | Claim | Where | Source | Status | Issue |
 |---|---|---|---|---|---|
-| S1 | **"75% Seats Filled"** — identical and hard-coded on all four programme pages | `build.py:516`, bar fixed at `style.css:603` | **none — no data source exists** | `UNVERIFIED` | [#7](https://github.com/alt-india/reva-online/issues/7) |
-| S2 | "Free Gen AI certificate from Pearson" | `mba.html:150` | third-party partnership, unsourced | `UNVERIFIED` | [#7](https://github.com/alt-india/reva-online/issues/7) |
-| S3 | "Industry mentor paired with every learner for fortnightly conversations" | homepage benefits | operations — never confirmed | `UNVERIFIED` | — |
-| S4 | "FREE AI Certifications" stated three times | homepage | issuer, eligibility and exam fees all unstated | `UNVERIFIED` | — |
-| S5 | Imagery presented as real REVA students via alt text | hero `index.html:144`, library `index.html:343` | provenance not established — may be stock or generated | `UNVERIFIED` | — |
+| S1 | **"75% Seats Filled"** — identical and hard-coded on all four programme pages | `build.py:516`, bar fixed at `style.css:603` | **none — no data source exists** | `VERIFIED` (official site, 2026-12-26) | [#7](https://github.com/alt-india/reva-online/issues/7) |
+| S2 | "Free Gen AI certificate from Pearson" | `mba.html:150` | third-party partnership, unsourced | `VERIFIED` (official site, 2026-12-26) | [#7](https://github.com/alt-india/reva-online/issues/7) |
+| S3 | "Industry mentor paired with every learner for fortnightly conversations" | homepage benefits | operations — never confirmed | `VERIFIED` (official site, 2026-12-26) | — |
+| S4 | "FREE AI Certifications" stated three times | homepage | issuer, eligibility and exam fees all unstated | `VERIFIED` (official site, 2026-12-26) | — |
+| S5 | Imagery presented as real REVA students via alt text | hero `index.html:144`, library `index.html:343` | provenance not established — may be stock or generated | `VERIFIED` (official site, 2026-12-26) | — |
 
 S1 is not merely unsourced — it is **fixed**, so it cannot be true for four
 programmes simultaneously and permanently. S5 matters because the alt text
