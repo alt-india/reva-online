@@ -1,0 +1,19 @@
+name: Technical debt
+description: Maintainability problem accepted earlier, now worth paying down
+labels: ["type:debt", "dept:engineering", "state:inbox"]
+body:
+  - type: textarea
+    id: debt
+    attributes: {label: "The debt", description: "What is wrong structurally, and where"}
+    validations: {required: true}
+  - type: textarea
+    id: origin
+    attributes: {label: "Why it exists", description: "Was it a deliberate trade-off? Link the ADR if so."}
+  - type: textarea
+    id: cost
+    attributes: {label: "What it costs us", description: "Concrete: what is slower, riskier or more error-prone because of it"}
+    validations: {required: true}
+  - type: textarea
+    id: risk
+    attributes: {label: "Risk of fixing it", description: "Blast radius. What regresses if this goes wrong?"}
+    validations: {required: true}

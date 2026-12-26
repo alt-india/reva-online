@@ -1,0 +1,32 @@
+name: SEO / AEO
+description: Discoverability, structured data, metadata, crawlability or answer-engine readiness
+labels: ["type:aeo", "dept:aeo", "state:inbox"]
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: Issue, description: "Be specific: which URL, which tag, which schema type"}
+    validations: {required: true}
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: Evidence class
+      description: "Required. Established practice and experimental hypothesis must never be conflated."
+      options:
+        - "ESTABLISHED — documented in Google Search Central / schema.org"
+        - "EXPERIMENTAL — AI-citation hypothesis, mechanism unverified"
+    validations: {required: true}
+  - type: textarea
+    id: sources
+    attributes: {label: Primary sources, description: "Official documentation URLs with access dates"}
+    validations: {required: true}
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: "No schema asserting anything absent from the claims register"
+          required: true
+        - label: "No invented review, rating or award markup"
+          required: true
+        - label: "No ranking or AI-citation outcome is being promised"
+          required: true

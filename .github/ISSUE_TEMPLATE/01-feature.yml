@@ -1,0 +1,55 @@
+name: Feature
+description: A new capability or experience for prospective students
+labels: ["type:feature", "state:inbox"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Student problem
+      description: State it in the student's words, not ours. What decision can they not make today?
+    validations: {required: true}
+  - type: textarea
+    id: impact
+    attributes:
+      label: Business or user impact
+      description: Who is affected, how many, and what changes if we do nothing?
+    validations: {required: true}
+  - type: dropdown
+    id: department
+    attributes:
+      label: Department
+      options: [Product, Engineering, Design, UX, Content, Brand, AEO, Admissions, Infrastructure, QA, Release]
+    validations: {required: true}
+  - type: input
+    id: owner
+    attributes: {label: "Agent owner", placeholder: "e.g. product-manager"}
+    validations: {required: true}
+  - type: input
+    id: reviewer
+    attributes: {label: "Reviewing agent (must not be the owner)", placeholder: "e.g. head-of-engineering"}
+    validations: {required: true}
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Numbered and individually testable. QA must be able to verify each without asking what you meant.
+      value: "1. \n2. \n3. "
+    validations: {required: true}
+  - type: textarea
+    id: dependencies
+    attributes: {label: Dependencies, description: "Blocking issues, required research, required decisions"}
+  - type: textarea
+    id: research
+    attributes: {label: Relevant research, description: "Link docs/research/ entries. State if none exists yet."}
+  - type: textarea
+    id: tests
+    attributes: {label: Test expectations, description: "What must QA verify? Which viewports? Which failure paths?"}
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints acknowledged
+      options:
+        - label: "This requires ₹0 incremental spend"
+          required: true
+        - label: "Any factual claim will be sourced in the claims register"
+          required: true

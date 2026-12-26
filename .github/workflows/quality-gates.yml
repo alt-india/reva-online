@@ -1,0 +1,103 @@
+name: Quality gates
+
+on:
+  pull_request:
+    paths: ['**.py', '**.html', '**.css', '**.js', '.github/workflows/**']
+  push:
+    branches: [main]
+    paths: ['**.py', '**.html', '**.css', '**.js']
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+
+      - name: Build site
+        run: python3 build.py
+
+      - name: HTML structure checks
+        run: |
+          fail=0
+          for f in index.html mba.html mca.html bba.html bca.html; do
+            echo "--- $f ---"
+            grep -q '<html[^>]*lang=' "$f" || { echo "::error file=$f::missing lang attribute on <html>"; fail=1; }
+            grep -q '<meta[^>]*name="viewport"' "$f" || { echo "::error file=$f::missing viewport meta"; fail=1; }
+            grep -q '<title>' "$f" || { echo "::error file=$f::missing <title>"; fail=1; }
+            grep -q '<meta[^>]*name="description"' "$f" || { echo "::error file=$f::missing meta description"; fail=1; }
+            grep -q '<link[^>]*rel="canonical"' "$f" || { echo "::warning file=$f::missing canonical URL"; }
+            n=$(grep -o '<h1' "$f" | wc -l)
+            [ "$n" -eq 1 ] || { echo "::error file=$f::expected exactly one <h1>, found $n"; fail=1; }
+          done
+          exit $fail
+
+      - name: Images must have alt attributes
+        run: |
+          missing=$(grep -ho '<img[^>]*>' index.html mba.html mca.html bba.html bca.html \
+                    | grep -v 'alt=' | head -20 || true)
+          if [ -n "$missing" ]; then
+            echo "::error::Images without alt attributes found:"
+            echo "$missing"
+            exit 1
+          fi
+          echo "All images have alt attributes."
+
+      - name: No real lead endpoint in test or fixture files
+        run: |
+          if grep -rn "script.google.com/macros" --include="*test*" --include="*spec*" . 2>/dev/null; then
+            echo "::error::A test file references the live lead endpoint. Tests must never submit real student data."
+            exit 1
+          fi
+          echo "No test references the live lead endpoint."
+
+      - name: Secret scan
+        run: |
+          if grep -rnoiE "(api[_-]?key|client[_-]?secret|password|bearer |sk_live|rzp_live|AIza)[\"'=: ]+[A-Za-z0-9_-]{12,}" \
+               --include="*.js" --include="*.html" --include="*.py" --include="*.json" . 2>/dev/null | grep -v node_modules; then
+            echo "::error::Possible secret committed. Remove it and rotate the credential."
+            exit 1
+          fi
+          echo "No secrets detected."
+
+  internal-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 build.py
+      - name: Check internal links and asset references resolve
+        run: |
+          python3 - <<'PY'
+          import re, pathlib, sys
+          root = pathlib.Path('.')
+          pages = ['index.html','mba.html','mca.html','bba.html','bca.html']
+          broken = []
+          for p in pages:
+              html = (root/p).read_text(encoding='utf-8', errors='ignore')
+              for attr in ('href','src'):
+                  for m in re.finditer(rf'{attr}="([^"]+)"', html):
+                      t = m.group(1)
+                      if t.startswith(('http://','https://','mailto:','tel:','#','data:','//')):
+                          continue
+                      target = (root / t.split('#')[0].split('?')[0]).resolve()
+                      if not target.exists():
+                          broken.append(f'{p}: {attr}="{t}"')
+          if broken:
+              print('::error::Broken internal references:')
+              for b in sorted(set(broken)): print('  ', b)
+              sys.exit(1)
+          print(f'All internal references resolve across {len(pages)} pages.')
+          PY

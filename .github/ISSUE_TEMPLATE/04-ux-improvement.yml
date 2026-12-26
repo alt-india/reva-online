@@ -1,0 +1,27 @@
+name: UX improvement
+description: Journey, navigation, usability, form friction or accessibility issue
+labels: ["type:ux", "dept:ux", "state:inbox"]
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: "What the student cannot do, or does wrong"}
+    validations: {required: true}
+  - type: input
+    id: step
+    attributes: {label: "Where in the journey", placeholder: "e.g. enquiry form, step 2"}
+    validations: {required: true}
+  - type: dropdown
+    id: kind
+    attributes: {label: Category, options: [Navigation, Information architecture, Form friction, Error recovery, Mobile usability, Accessibility, Cognitive load]}
+    validations: {required: true}
+  - type: input
+    id: wcag
+    attributes: {label: "WCAG 2.2 success criterion (if accessibility)", placeholder: "e.g. 2.4.7 Focus Visible"}
+  - type: textarea
+    id: impact
+    attributes: {label: Student impact, description: "Who abandons, and at which step?"}
+    validations: {required: true}
+  - type: textarea
+    id: recommendation
+    attributes: {label: Proposed fix}
+    validations: {required: true}

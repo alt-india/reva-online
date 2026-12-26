@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Operating instructions
+    url: https://github.com/alt-india/reva-online/blob/main/CLAUDE.md
+    about: How this organisation works before you file anything

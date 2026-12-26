@@ -1,0 +1,32 @@
+name: Design improvement
+description: Visual quality, consistency or design-system issue
+labels: ["type:design", "dept:design", "state:inbox"]
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: "What is wrong visually", description: "Name the exact element and page. 'Looks cheap' is not a finding."}
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes: {label: Evidence, description: "Screenshot, measurement, or the token/value that is inconsistent"}
+    validations: {required: true}
+  - type: dropdown
+    id: severity
+    attributes: {label: Severity, options: ["BLOCKER — not shippable", "MAJOR — visible quality damage", "MINOR — polish"]}
+    validations: {required: true}
+  - type: input
+    id: viewports
+    attributes: {label: Viewports affected, placeholder: "e.g. 320, 390, 768"}
+    validations: {required: true}
+  - type: textarea
+    id: recommendation
+    attributes: {label: Practical recommendation, description: "Specific and implementable. Not a preference."}
+    validations: {required: true}
+  - type: checkboxes
+    id: system
+    attributes:
+      label: Design system
+      options:
+        - label: "This can be fixed with existing tokens (no new token needed)"
+        - label: "This requires no purchased font, image or asset"
+          required: true

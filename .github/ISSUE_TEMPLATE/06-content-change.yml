@@ -1,0 +1,30 @@
+name: Content change
+description: Copy, messaging, FAQ or student-facing language
+labels: ["type:content", "dept:content", "state:inbox"]
+body:
+  - type: input
+    id: location
+    attributes: {label: "Location", placeholder: "File and element, e.g. build.py — MBA hero"}
+    validations: {required: true}
+  - type: textarea
+    id: current
+    attributes: {label: Current copy, description: "Quote it exactly"}
+  - type: textarea
+    id: problem
+    attributes: {label: "What is wrong with it", description: "Unclear? Generic? Unsupported? Would it survive a competitor's name swap?"}
+    validations: {required: true}
+  - type: textarea
+    id: claims
+    attributes: {label: "Factual claims involved", description: "List each claim and its claims-register reference, or mark UNVERIFIED"}
+    validations: {required: true}
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Content rules
+      options:
+        - label: "No urgency, scarcity or countdown language"
+          required: true
+        - label: "No unsupported placement, salary or outcome claim"
+          required: true
+        - label: "academic-counsellor must verify factual content before merge"
+          required: true

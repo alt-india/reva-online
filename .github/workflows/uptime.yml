@@ -1,0 +1,70 @@
+name: Production uptime
+
+# Follow-up action from the 2026-12-26 P0 incident, where the production domain
+# served DEPLOYMENT_NOT_FOUND while a healthy deployment existed. Nothing
+# detected it except a manual check. This closes that gap.
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check production responds
+        id: check
+        run: |
+          fail=0
+          {
+            echo "| URL | Status |"
+            echo "|---|---|"
+          } > /tmp/report.md
+          for u in https://onlinereva.in https://www.onlinereva.in; do
+            code=$(curl -sS -L -m 30 -o /dev/null -w "%{http_code}" "$u" || echo "000")
+            echo "| $u | $code |" >> /tmp/report.md
+            if [ "$code" != "200" ]; then
+              echo "::error::$u returned HTTP $code"
+              fail=1
+            fi
+          done
+          cat /tmp/report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "failed=$fail" >> "$GITHUB_OUTPUT"
+          exit $fail
+
+      - name: Open an incident if production is down
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" \
+            --label "type:incident" --state open \
+            --search "Production unreachable in:title" --json number --jq '.[0].number' || echo "")
+          if [ -n "$existing" ]; then
+            echo "Incident #$existing already open; not duplicating."
+            exit 0
+          fi
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Production unreachable — automated uptime check failed" \
+            --label "type:incident,priority:P0,state:inbox,dept:infrastructure" \
+            --body "$(cat <<EOF
+          The scheduled uptime check could not reach production.
+
+          $(cat /tmp/report.md)
+
+          **Detected:** $(date -u +"%Y-%m-%dT%H:%M:%SZ") by \`.github/workflows/uptime.yml\`
+          **Run:** $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
+
+          See \`docs/runbooks/incident-2026-12-26-domain-404.md\` — a prior incident
+          with the same signature had correct DNS and a healthy deployment, and the
+          root cause was never established. Check domain-to-project assignment first.
+
+          Record the root cause honestly, including "not established" if unproven.
+          EOF
+          )"

@@ -1,0 +1,31 @@
+name: Incident
+description: Production is broken, unreachable or serving wrong content
+labels: ["type:incident", "priority:P0", "state:inbox"]
+body:
+  - type: textarea
+    id: impact
+    attributes: {label: "Student-facing impact", description: "What does a prospective student see right now?"}
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: "HTTP status, error body, x-vercel-id, timestamps. Paste actual output."
+    validations: {required: true}
+  - type: input
+    id: detected
+    attributes: {label: "Detected at (UTC)"}
+    validations: {required: true}
+  - type: textarea
+    id: scope
+    attributes: {label: "Scope", description: "Which URLs and domains? Is any surface still working?"}
+    validations: {required: true}
+  - type: checkboxes
+    id: discipline
+    attributes:
+      label: Incident discipline
+      options:
+        - label: "Root cause will be recorded honestly, including 'not established' if unproven"
+          required: true
+        - label: "No agent will claim credit for a fix it cannot evidence"
+          required: true

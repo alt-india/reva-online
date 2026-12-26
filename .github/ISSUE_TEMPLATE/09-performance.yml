@@ -1,0 +1,21 @@
+name: Performance issue
+description: Core Web Vitals, payload, render or build performance regression
+labels: ["type:performance", "dept:engineering", "state:inbox"]
+body:
+  - type: input
+    id: url
+    attributes: {label: URL affected}
+    validations: {required: true}
+  - type: textarea
+    id: measurement
+    attributes:
+      label: Measurement
+      description: "Actual numbers. State the tool and whether this is LAB or FIELD data — never conflate them."
+      value: "Tool: \nLAB or FIELD: \nLCP: \nINP: \nCLS: \nLighthouse mobile performance: "
+    validations: {required: true}
+  - type: input
+    id: baseline
+    attributes: {label: "Baseline it regressed from", placeholder: "docs/metrics/ reference"}
+  - type: textarea
+    id: cause
+    attributes: {label: "Suspected cause", description: "State if unknown. Do not guess confidently."}

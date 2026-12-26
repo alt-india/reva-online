@@ -1,0 +1,33 @@
+name: Research
+description: A question that must be answered with evidence before a decision
+labels: ["type:research", "state:research", "state:inbox"]
+body:
+  - type: textarea
+    id: question
+    attributes: {label: Research question, description: "One precise question. Not a topic."}
+    validations: {required: true}
+  - type: textarea
+    id: decision
+    attributes: {label: "What decision does this unblock?", description: "If no decision depends on it, do not commission it."}
+    validations: {required: true}
+  - type: input
+    id: researcher
+    attributes: {label: Assigned researcher, placeholder: "e.g. aeo-expert-researcher"}
+    validations: {required: true}
+  - type: textarea
+    id: existing
+    attributes: {label: "Existing research checked", description: "What is already in docs/research/? Do not duplicate it."}
+    validations: {required: true}
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Research rules
+      options:
+        - label: "Primary sources preferred; every URL dated"
+          required: true
+        - label: "Contradictory evidence must be actively sought and recorded"
+          required: true
+        - label: "No fabricated sources, statistics or findings"
+          required: true
+        - label: "Free sources only — ₹0 spend"
+          required: true
