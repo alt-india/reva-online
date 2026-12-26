@@ -44,3 +44,29 @@ against a deliberately wrong URL in a scratch branch instead.
 ## Rule
 Before any gate is cited as a release blocker, it must have a recorded negative
 test. A row reading `NOT YET TESTED` is an honest status, not a gap to hide.
+
+## `/api/lead` proxy — verified in production, 2026-12-26
+
+Tested against live production using `dryRun`, which exercises every validation
+and rate-limit path **without delivering a fake enquiry to admissions staff**.
+This is the only reason the path could be tested at all: the upstream is a real
+Google Apps Script receiving real students.
+
+| Test | Expected | Actual | Result |
+|---|---|---|---|
+| `dryRun` + valid payload | 200, validated, no delivery | `{"ok":true,"dryRun":true,"validated":true}` | **pass** |
+| `GET /api/lead` | 405 | 405 | **pass** |
+| Honeypot `company` filled | 204, no signal to the bot | 204 | **pass** |
+| Phone `12345` | 400 | `{"error":"invalid"}` | **pass** |
+| Empty name | 400 | 400 | **pass** |
+| Rapid repeat posts | 429 past the limit | 429 from the 5th onward | **pass** |
+
+Both positive and negative cases are covered, so this is `VERIFIED` rather than
+`CONFIGURED`. Two caveats recorded honestly: the rate limiter is in-memory and
+best-effort, resetting on cold start and not shared across function instances;
+and the limit tripped on the fifth request rather than the sixth because earlier
+tests in the same session counted against the same IP window.
+
+**Never exercised:** the real delivery path to the upstream Apps Script. It
+cannot be tested without sending an actual enquiry, so it stays untested by
+design. A genuine student submission is its first real execution.
