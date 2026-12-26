@@ -2,7 +2,7 @@
 """Builds index.html, mba.html, mca.html, bba.html and bca.html.
 
 Shared pieces (side tabs, mega menu, footer, enquiry form) live here once.
-Home page body: src/home.html. Programme content: PROGRAMMES below.
+Home page body: home.html. Programme content: PROGRAMMES below.
 Run:  python3 build.py
 """
 from html import escape as e
