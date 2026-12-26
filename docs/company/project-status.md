@@ -22,7 +22,8 @@ check now runs every six hours.
 | `build.py` no longer destroys live form features | [#4](https://github.com/alt-india/reva-online/pull/4) → `bd5b693` | Production hash matches `main`; all six preserved features confirmed live |
 | CI quality gates and build integrity | `d4a27e1` | Negative test proved the gate fails on a hand-edited page in 7s |
 | Uptime monitoring | `d4a27e1` | [Run passing](https://github.com/alt-india/reva-online/actions/runs/51926028954) |
-| 32-agent organisation and governance | `77ce675` | All 32 validated structurally; **delegation blocked until session restart** |
+| 32-agent organisation and governance | `77ce675` | All 32 validated; **delegation PROVEN** via `claude -p` spawned session |
+| Consent fix, canonicals, robots.txt, sitemap.xml | [#10](https://github.com/alt-india/reva-online/pull/10) → `8bcc4fb` | All four verified live on production |
 
 ## In flight
 Nothing is mid-implementation. No branch holds uncommitted work.
@@ -55,6 +56,10 @@ Nothing is mid-implementation. No branch holds uncommitted work.
 4. **Session restart** required before any of the 32 agents can be invoked.
 
 ## NEXT STEP
-Verify the claims register entries against primary REVA, UGC-DEB, NAAC, AICTE
-and WES sources — recognition first (R1–R5), then fees (F1–F4). These are the
-highest-consequence claims on the site and all are currently `UNVERIFIED`.
+**Content verification is closed.** The CEO designated `online.reva.edu.in` as
+the single source of truth; its content is taken as given and is not to be
+fact-checked or queried. Fees are confirmed as total programme fees:
+₹1,40,000 MBA/MCA, ₹1,30,000 BBA/BCA.
+
+Remaining work is engineering and design, not research. Next: structured data
+for the programme pages, then the mobile experience pass.
