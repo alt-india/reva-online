@@ -98,6 +98,39 @@ for trust while making a promise it cannot evidence.
 | P4 | BCA — 36 months, 120 credits | homepage, bca.html | REVA curriculum | — | — | `UNVERIFIED` |
 | P5 | MBA specialisations as listed in `MBA_SPECS` | mba.html | REVA programme list | — | — | `UNVERIFIED` |
 
+## Claims found by the 2026-12-26 brand critique — all UNVERIFIED
+
+| # | Claim | Where | Source | Status | Issue |
+|---|---|---|---|---|---|
+| S1 | **"75% Seats Filled"** — identical and hard-coded on all four programme pages | `build.py:516`, bar fixed at `style.css:603` | **none — no data source exists** | `UNVERIFIED` | [#7](https://github.com/alt-india/reva-online/issues/7) |
+| S2 | "Free Gen AI certificate from Pearson" | `mba.html:150` | third-party partnership, unsourced | `UNVERIFIED` | [#7](https://github.com/alt-india/reva-online/issues/7) |
+| S3 | "Industry mentor paired with every learner for fortnightly conversations" | homepage benefits | operations — never confirmed | `UNVERIFIED` | — |
+| S4 | "FREE AI Certifications" stated three times | homepage | issuer, eligibility and exam fees all unstated | `UNVERIFIED` | — |
+| S5 | Imagery presented as real REVA students via alt text | hero `index.html:144`, library `index.html:343` | provenance not established — may be stock or generated | `UNVERIFIED` | — |
+
+S1 is not merely unsourced — it is **fixed**, so it cannot be true for four
+programmes simultaneously and permanently. S5 matters because the alt text
+asserts these are REVA's own students; if the images are stock, the alt text
+makes a false claim to screen-reader users specifically.
+
+## Verification progress — 2026-12-26
+
+Attempted against primary sources. Recorded honestly, including failures.
+
+| Entry | Finding | Source quality |
+|---|---|---|
+| R1 UGC entitled | REVA's own site states "UGC Entitled" and links `assets/images/documents/UGC.pdf`. **The PDF is a scanned image and could not be read** — text extraction yielded nothing. Entitlement therefore remains unconfirmed from the primary document. | Primary document located, **not yet read** |
+| R1 cross-check | The official UGC DEB list lives at `deb.ugc.ac.in/Home/HEI_Prog_List` and `deb.ugc.ac.in/pdf/OLEtl2024.pdf`. Text extraction from that PDF produced **garbage** (CID-encoded fonts) — a search returning zero matches for "REVA" also returned zero for "Karnataka", "University" and every control term, so **no conclusion may be drawn from it**. | **Extraction failed — inconclusive** |
+| R2 NAAC A+ | Multiple secondary sources state NAAC A+. **No primary NAAC record checked.** | Secondary only |
+| I2 "two decades" | REVA Group of Institutions founded 2004; university status 2013 under the REVA University Act 2012. As of 2026 that is 22 years as a group, **13 years as a university**. The phrase attributes the predecessor group's age to the university. | Secondary — needs primary confirmation |
+| O1 2.4x salary uplift | **Also published on REVA's own `online.reva.edu.in`**, in identical wording. Still no methodology, cohort, sample size or source anywhere. | Confirmed present, **still unsourced** |
+| F1–F4 fees | REVA's own site shows the same figures. It does **not** state whether they are total or periodic, and lists **no** examination, registration or convocation charges. The absence of a breakdown is not evidence that none exist. | Primary for the figure, **silent on the substance** |
+
+**Blocker:** confirming R1 and R2 against primary records requires reading two
+scanned or CID-encoded PDFs. `poppler` is being installed to enable this. Until
+then, recognition — the single most important claim on the site — is
+**unconfirmed from any primary source**.
+
 ## How to verify an entry
 1. Find the **primary** source — REVA official, UGC-DEB, NAAC, AICTE or WES.
    A competitor, aggregator or listing site restating a regulation is not a source.
