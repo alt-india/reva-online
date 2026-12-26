@@ -5,6 +5,7 @@ Shared pieces (side tabs, mega menu, footer, enquiry form) live here once.
 Home page body: home.html. Programme content: PROGRAMMES below.
 Run:  python3 build.py
 """
+import json
 from html import escape as e
 from pathlib import Path
 from electives import electives_section
@@ -29,8 +30,92 @@ MBA_SPECS = [
      "Drive organizational and brand growth through expertise in HR and marketing."),
 ]
 
+# ------------------------------------------------------------------ structured data
+# Built with json.dumps rather than string templates: the head block is an
+# f-string and JSON is almost entirely braces, so templating it by hand would be
+# a brace-escaping accident waiting to happen.
+#
+# Only facts carried by online.reva.edu.in appear here. Deliberately absent:
+# aggregateRating, review, award and any outcome figure. Schema that asserts
+# something nobody can point to is worse than no schema.
+
+UNIVERSITY = {
+    "@type": "CollegeOrUniversity",
+    "name": "REVA University",
+    "url": "https://www.reva.edu.in/",
+    "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "Karnataka",
+        "addressCountry": "IN",
+    },
+}
+
+
+def _months(duration):
+    """'24 Months' -> 'P24M' (ISO 8601 duration)."""
+    digits = "".join(c for c in duration if c.isdigit())
+    return f"P{digits}M" if digits else None
+
+
+def _rupees(fee):
+    """'Rs 1,40,000' -> '140000'."""
+    return "".join(c for c in fee if c.isdigit()) or None
+
+
+def programme_jsonld(key, d):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "EducationalOccupationalProgram",
+        "name": f"Online {d['code']}",
+        "educationalCredentialAwarded": d["title"],
+        "educationalProgramMode": "online",
+        "provider": UNIVERSITY,
+        "url": f"{SITE}{key}.html",
+    }
+    months = _months(d["duration"][0])
+    if months:
+        data["timeToComplete"] = months
+    prereq = " ".join(x for x in d["elig"] if x).strip()
+    if prereq:
+        data["programPrerequisites"] = prereq
+    price = _rupees(d["fee"])
+    if price:
+        data["offers"] = {
+            "@type": "Offer",
+            "price": price,
+            "priceCurrency": "INR",
+            "category": "Total programme fee",
+            "url": f"{SITE}{key}.html",
+        }
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
+def home_jsonld():
+    data = dict(UNIVERSITY)
+    data["@context"] = "https://schema.org"
+    data["name"] = "REVA University Online"
+    data["url"] = SITE
+    data["parentOrganization"] = {"@type": "CollegeOrUniversity", "name": "REVA University"}
+    data["sameAs"] = [
+        "https://www.facebook.com/REVAUniversityofficial/",
+        "https://www.instagram.com/revauniversity_online",
+        "https://www.linkedin.com/in/reva-online-1426b1448",
+    ]
+    data["hasOfferCatalog"] = {
+        "@type": "OfferCatalog",
+        "name": "Online degree programmes",
+        "itemListElement": [
+            {"@type": "EducationalOccupationalProgram", "name": f"Online {v['code']}", "url": f"{SITE}{k}.html"}
+            for k, v in PROGRAMMES.items()
+        ],
+    }
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
 # ------------------------------------------------------------------ head / chrome
-def head(title, desc, canonical):
+def head(title, desc, canonical, jsonld=None):
+    sd = f'<script type="application/ld+json">{jsonld}</script>' if jsonld else ""
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -45,6 +130,7 @@ def head(title, desc, canonical):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+{sd}
 </head>
 '''
 
@@ -610,11 +696,45 @@ def programme_page(key, d):
 </section>
 {cta_block()}
 {footer()}'''
-    return head(d["meta_title"], d["desc"], f"{key}.html") + body
+    return head(d["meta_title"], d["desc"], f"{key}.html", programme_jsonld(key, d)) + body
+
+
+def inject_card_eligibility(body):
+    """Put each programme's eligibility on its homepage card, taken from PROGRAMMES.
+
+    These were hand-written once and MBA and MCA ended up swapped, which is a
+    factual error about who may apply. Generating them from the same dict the
+    programme pages use removes that failure mode entirely.
+    """
+    for key, d in PROGRAMMES.items():
+        crit = " ".join(x for x in d["elig"] if x).strip()
+        if not crit:
+            continue
+        marker = f'href="{key}.html" class="btn btn-red btn-sm"'
+        i = body.find(marker)
+        if i == -1:
+            continue                      # MBA is the featured card, handled below
+        m = body.rfind('<div class="meta">', 0, i)
+        if m == -1:
+            continue
+        close = body.find('</div>', m) + len('</div>')
+        body = body[:close] + f'\n          <p class="card-elig">Eligibility: {e(crit)}</p>' + body[close:]
+
+    # The MBA featured card uses a different markup block.
+    mba = PROGRAMMES.get("mba")
+    if mba:
+        crit = " ".join(x for x in mba["elig"] if x).strip()
+        anchor = '<div><small>Credits</small><b>96 credits</b></div>\n'
+        if crit and anchor in body:
+            body = body.replace(
+                anchor,
+                anchor + f'          <div><small>Eligibility</small><b>{e(crit)}</b></div>\n', 1)
+    return body
 
 
 def home_page():
     body = (ROOT / "home.html").read_text()
+    body = inject_card_eligibility(body)
     body = body.replace('<section class="hero grid-dark" id="top">', '<section class="hero grid-dark" id="top">\n  ' + brand(), 1)
     # CTA + footer come from templates
     i = body.find('<!-- ============ CTA ============ -->')
@@ -622,7 +742,7 @@ def home_page():
         body = body[:i]
     return (head("REVA University Online | UGC-Entitled Online MBA, MCA, BBA & BCA",
                  "Earn a UGC-entitled online degree from NAAC A+ accredited REVA University, Bengaluru. Online MBA, MCA, BBA and BCA with free AI certifications.",
-                 "")
+                 "", home_jsonld())
             + "<body>\n" + chrome_top() + "\n" + body + cta_block() + footer())
 
 

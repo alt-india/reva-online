@@ -42,6 +42,31 @@ jobs:
           done
           exit $fail
 
+      - name: Homepage eligibility must match PROGRAMMES
+        run: python3 tools/check_eligibility.py
+
+      - name: Structured data must be valid and carry no unsourced assertions
+        run: |
+          python3 - <<'PY'
+          import json, re, pathlib, sys
+          ok = True
+          for f in ['index.html','mba.html','mca.html','bba.html','bca.html']:
+              html = pathlib.Path(f).read_text()
+              blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+              if len(blocks) != 1:
+                  print(f'::error file={f}::expected 1 JSON-LD block, found {len(blocks)}'); ok = False; continue
+              try:
+                  d = json.loads(blocks[0])
+              except Exception as ex:
+                  print(f'::error file={f}::invalid JSON-LD - {ex}'); ok = False; continue
+              flat = json.dumps(d)
+              for banned in ('aggregateRating','"review"','award','ratingValue','reviewCount'):
+                  if banned in flat:
+                      print(f'::error file={f}::unsourced schema assertion: {banned}'); ok = False
+              print(f'{f}: valid, @type={d.get("@type")}')
+          sys.exit(0 if ok else 1)
+          PY
+
       - name: Images must have alt attributes
         run: |
           missing=$(grep -ho '<img[^>]*>' index.html mba.html mca.html bba.html bca.html \
