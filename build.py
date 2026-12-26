@@ -111,7 +111,7 @@ def mega_menu():
             <div><div class="pmeta"></div><h3></h3><p></p><a href="mca.html" class="btn btn-red">Explore Program</a></div>
           </div>
         </div>
-        {simple("admissions", [("Begin Your Admission", "#enquire"), ("Admission Process", "index.html#admissions"), ("Eligibility", "mba.html#eligibility"), ("Scholarships", "#enquire"), ("Financial Assistance", "#enquire")],
+        {simple("admissions", [("Begin Your Admission", "#enquire"), ("Admission Process", "index.html#admissions"), ("Eligibility", "index.html#programmes"), ("Scholarships", "#enquire"), ("Financial Assistance", "#enquire")],
                 "admission-featured.webp", "Your seat is one form away.", "Transparent eligibility, a simple process, and dedicated counsellors for seamless admission guidance.", "#", "Begin Application", "js-enquire")}
         {simple("about", [("Discover REVA Online", "index.html#why"), ("Why REVA Online", "index.html#why"), ("Recognition &amp; Accreditation", "index.html#top"), ("AI Certifications", "index.html#certifications")],
                 "REVA_about_new.webp", "A modern online university.", "Built for learners who want flexibility without compromising on academic depth.", "index.html#why", "Know More")}
