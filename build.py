@@ -10,6 +10,7 @@ from pathlib import Path
 from electives import electives_section
 
 ROOT = Path(__file__).parent
+SITE = "https://onlinereva.in/"
 ARR = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'
 PLUS = '<span class="plus"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg></span>'
 
@@ -29,7 +30,7 @@ MBA_SPECS = [
 ]
 
 # ------------------------------------------------------------------ head / chrome
-def head(title, desc):
+def head(title, desc, canonical):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,6 +38,7 @@ def head(title, desc):
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{SITE}{canonical}">
 <meta name="theme-color" content="#121212">
 <link rel="icon" href="reva-fab-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -109,7 +111,7 @@ def mega_menu():
             <div><div class="pmeta"></div><h3></h3><p></p><a href="mca.html" class="btn btn-red">Explore Program</a></div>
           </div>
         </div>
-        {simple("admissions", [("Begin Your Admission", "#enquire"), ("Admission Process", "index.html#admissions"), ("Eligibility", "index.html#programmes"), ("Scholarships", "#enquire"), ("Financial Assistance", "#enquire")],
+        {simple("admissions", [("Begin Your Admission", "#enquire"), ("Admission Process", "index.html#admissions"), ("Eligibility", "mba.html#eligibility"), ("Scholarships", "#enquire"), ("Financial Assistance", "#enquire")],
                 "admission-featured.webp", "Your seat is one form away.", "Transparent eligibility, a simple process, and dedicated counsellors for seamless admission guidance.", "#", "Begin Application", "js-enquire")}
         {simple("about", [("Discover REVA Online", "index.html#why"), ("Why REVA Online", "index.html#why"), ("Recognition &amp; Accreditation", "index.html#top"), ("AI Certifications", "index.html#certifications")],
                 "REVA_about_new.webp", "A modern online university.", "Built for learners who want flexibility without compromising on academic depth.", "index.html#why", "Know More")}
@@ -299,7 +301,7 @@ def footer():
           <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" placeholder="Your city"></div>
         <div class="field"><label for="startWhen">When would you like to start?</label>
           <select id="startWhen" name="start_when"><option value="">Select</option><option value="immediately">Immediately</option><option value="within_1_month">Within a month</option><option value="within_3_months">Within 3 months</option><option value="undecided">Not decided yet</option></select></div>
-        <label class="consent"><input type="checkbox" id="consent" required checked> I authorise REVA University and its official partner to contact me via call, SMS, email or WhatsApp.</label>
+        <label class="consent"><input type="checkbox" id="consent" required> I authorise REVA University and its official partner to contact me via call, SMS, email or WhatsApp.</label>
         <button class="btn btn-red" type="submit">Submit {ARR}</button>
       </div>
       <div class="ok" id="ok"><div class="tick">✓</div><b>Thank you!</b><span>Our admissions counsellor will call you shortly.</span><a class="btn btn-red wa" id="waBtn" href="https://wa.me/918951960141" target="_blank" rel="noopener">Chat with a counsellor on WhatsApp</a></div>
@@ -583,7 +585,7 @@ def programme_page(key, d):
         <div class="rv"><b>02</b><h4>Industry Exposure</h4><p>Guest lectures, webinars, and practical industry insights.</p></div>
       </div>
     </div>
-    <div class="rv" style="margin-top:96px"><p class="kicker">Eligibility &amp; Target Learners</p><h2>Is This {code} <span style="color:var(--red)">Right For You?</span></h2></div>
+    <div class="rv" id="eligibility" style="margin-top:96px"><p class="kicker">Eligibility &amp; Target Learners</p><h2>Is This {code} <span style="color:var(--red)">Right For You?</span></h2></div>
     <div class="fit">{fit}</div>
   </div>
 </section>
@@ -608,7 +610,7 @@ def programme_page(key, d):
 </section>
 {cta_block()}
 {footer()}'''
-    return head(d["meta_title"], d["desc"]) + body
+    return head(d["meta_title"], d["desc"], f"{key}.html") + body
 
 
 def home_page():
@@ -619,12 +621,45 @@ def home_page():
     if i != -1:
         body = body[:i]
     return (head("REVA University Online | UGC-Entitled Online MBA, MCA, BBA & BCA",
-                 "Earn a UGC-entitled online degree from NAAC A+ accredited REVA University, Bengaluru. Online MBA, MCA, BBA and BCA with free AI certifications.")
+                 "Earn a UGC-entitled online degree from NAAC A+ accredited REVA University, Bengaluru. Online MBA, MCA, BBA and BCA with free AI certifications.",
+                 "")
             + "<body>\n" + chrome_top() + "\n" + body + cta_block() + footer())
+
+
+def robots_txt():
+    return (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "\n"
+        f"Sitemap: {SITE}sitemap.xml\n"
+    )
+
+
+def sitemap_xml():
+    # Generated from PROGRAMMES so a new programme cannot be forgotten here.
+    # No <lastmod>: it is optional, and stamping today's date on every build
+    # would assert the pages changed when they did not. A false freshness
+    # signal is worse than no signal.
+    urls = [("", "1.0")] + [(f"{k}.html", "0.8") for k in PROGRAMMES]
+    entries = "\n".join(
+        f"  <url>\n"
+        f"    <loc>{SITE}{path}</loc>\n"
+        f"    <priority>{pri}</priority>\n"
+        f"  </url>"
+        for path, pri in urls
+    )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{entries}\n"
+        "</urlset>\n"
+    )
 
 
 if __name__ == "__main__":
     (ROOT / "index.html").write_text(home_page())
     for k, d in PROGRAMMES.items():
         (ROOT / f"{k}.html").write_text(programme_page(k, d))
-    print("built:", "index.html", *[f"{k}.html" for k in PROGRAMMES])
+    (ROOT / "robots.txt").write_text(robots_txt())
+    (ROOT / "sitemap.xml").write_text(sitemap_xml())
+    print("built:", "index.html", *[f"{k}.html" for k in PROGRAMMES], "robots.txt", "sitemap.xml")
