@@ -112,13 +112,13 @@ def mega_menu():
           </div>
         </div>
         {simple("admissions", [("Begin Your Admission", "#enquire"), ("Admission Process", "index.html#admissions"), ("Eligibility", "index.html#programmes")],
-                "admission-featured.webp", "Your seat is one form away.", "Transparent eligibility, a simple process, and dedicated counsellors for seamless admission guidance.", "#", "Begin Application", "js-enquire")}
+                "admission-featured.webp", "Admissions, explained plainly.", "Transparent eligibility, a simple process, and counsellors who answer the question you actually asked.", "#", "Begin Application", "js-enquire")}
         {simple("about", [("Discover REVA Online", "index.html#why"), ("Why REVA Online", "index.html#why"), ("Recognition &amp; Accreditation", "index.html#top"), ("AI Certifications", "index.html#certifications")],
                 "REVA_about_new.webp", "A modern online university.", "Built for learners who want flexibility without compromising on academic depth.", "index.html#why", "Know More")}
         {simple("student", [("Academic Calendar", "R/academic-calendar"), ("LMS Access", "R/student-corner"), ("Examinations", "R/examinations"), ("Grievance Redressal", "R/grievance-redressal"), ("Referral Policy", "R/explore-referal-policy")],
-                "student-corner-featured.webp", "All your tools in one place.", "Stay informed with academic schedules, student services, and essential information for a seamless student experience.", "#", "Talk to a counsellor", "js-enquire")}
+                "student-corner-featured.webp", "All your tools in one place.", "Stay informed with academic schedules, student services, and the dates and services you need during the programme.", "#", "Talk to a counsellor", "js-enquire")}
         {simple("resources", [("Blogs", "R/blog"), ("News", "R/news"), ("Mandatory Disclosures", "R/mandatory-disclosures"), ("Privacy Policy", "R/privacy-policy"), ("Terms &amp; Conditions", "R/terms-conditions")],
-                "resource-featured.webp", "Ideas, stories &amp; guides.", "Access essential resources, helpful guides, and academic support for a seamless learning experience.", "#", "Talk to a counsellor", "js-enquire")}
+                "resource-featured.webp", "Ideas, stories &amp; guides.", "Access essential resources, helpful guides, and academic support while you study.", "#", "Talk to a counsellor", "js-enquire")}
         {simple("contact", [("Request a Call Back", "#enquire"), ("Talk to a Counsellor", "#enquire"), ("Help &amp; FAQs", "index.html#faq")],
                 "support-featured.webp", "Talk to a real human.", "Average response under 24 hours from our student success team for timely support and assistance.", "#", "Contact Us", "js-enquire")}
       </div>
@@ -146,7 +146,7 @@ def cta_block():
   <div class="container">
     <div class="cta rv">
       <div>
-        <h2>Your future doesn't need permission. Just a place to begin.</h2>
+        <h2>Speak to a counsellor before you decide.</h2>
         <p>Connect with our admissions counsellors to explore programmes and get guidance on your admission journey.</p>
         <div class="btns">
           <a href="#" class="btn btn-dark js-enquire">Apply Now {ARR}</a>
