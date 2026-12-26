@@ -1,6 +1,10 @@
-// Leads are POSTed as JSON to the Google Apps Script endpoint that appends them
-// to the REVA Online live lead sheet.
-const LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbyGpD0w4uRwxtnxpA-EVg2QctZyprjsHEwHGFWlOREBgE5b4e6l5HVfy9eGBt-t0XEo/exec";
+// Same-origin proxy. The upstream endpoint lives in the LEAD_ENDPOINT environment
+// variable on Vercel and is deliberately absent from this repository: a public
+// client-side URL can be scraped and POSTed to directly, which is what issue #3
+// was about. There is no client-side fallback by design -- the proxy is served
+// from the same deployment as this page, so if it is unreachable the visitor is
+// not on the page either, and a fallback would only re-expose the URL.
+const LEAD_ENDPOINT = '/api/lead';
 // every website enquiry hands off to Swathi on WhatsApp
 const WA_NUMBER = "918951960141";
 
@@ -245,14 +249,21 @@ $('#lead').addEventListener('submit', async e => {
   new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith('utm_') || k === 'fbclid' || k === 'gclid') data[k] = v; });
 
   const payload = JSON.stringify(data);
-  if (LEAD_ENDPOINT) {
-    let sent = false;
-    try { sent = navigator.sendBeacon(LEAD_ENDPOINT, new Blob([payload], { type: 'text/plain;charset=utf-8' })); } catch (err) { sent = false; }
-    if (!sent) {
-      try { await fetch(LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload }); }
-      catch (err) { console.error('Lead send failed', err); }
-    }
-  } else { console.log('Lead (no endpoint set):', data); }
+  const type = 'text/plain;charset=utf-8';
+  const request = { method: 'POST', headers: { 'Content-Type': type }, body: payload, keepalive: true };
+  // Fetch rather than sendBeacon: a beacon only confirms queueing, while fetch
+  // lets us tell an outage apart from a rejection. One retry covers a transient
+  // 5xx or a dropped connection; beyond that the WhatsApp path below is the
+  // student's route through, and it is shown either way.
+  let delivered = false;
+  for (let attempt = 0; attempt < 2 && !delivered; attempt++) {
+    try {
+      const response = await fetch(LEAD_ENDPOINT, request);
+      if (response.ok || response.status === 204) { delivered = true; break; }
+      if (response.status < 500) break;   // 4xx is a rejection, not an outage
+    } catch (err) { /* network failure -- retry once */ }
+  }
+  if (!delivered) console.error('lead POST did not confirm delivery');
 
   const wa = $('#waBtn');
   if (wa) {

@@ -659,3 +659,9 @@ footer li a:hover{color:var(--red)}
   .sheet{padding:30px 20px 24px;border-radius:20px}
   #lead .field{margin-bottom:18px}
 }
+
+/* Eligibility and total-fee clarity on programme cards (issue #9).
+   The homepage programmes section is where the Eligibility nav link lands,
+   so it has to answer the question rather than just list programmes. */
+.card-elig{margin:6px 0 0;font-size:13px;color:var(--muted,#6b6b6b);font-weight:500}
+.fee-note{display:block;font-size:11px;font-weight:500;color:var(--muted,#6b6b6b);letter-spacing:.01em;margin-top:2px}
