@@ -55,9 +55,11 @@ accessed 2026-12-26.
 These are not resolved by the source-of-truth designation, because the official
 site does not answer them either:
 
-1. **Total cost is still unstated.** Neither site says whether the fee is total
-   or periodic, nor lists examination, registration, convocation or re-attempt
-   charges. A student cannot answer "how much will I actually pay?" from either.
+1. ~~Total cost is still unstated.~~ **Resolved by the CEO, 2026-12-26:** the
+   fees are **total programme fees** — ₹1,40,000 for the online MBA and MCA,
+   ₹1,30,000 for the online BBA and BCA. Recorded as `VERIFIED`. Stating
+   "total programme fee" explicitly in the copy is a worthwhile clarity
+   improvement, but the fact itself is settled and is not to be queried again.
 2. **No scholarship, fees, eligibility or FAQ pages exist** on the official site
    (`/scholarships`, `/fees`, `/eligibility`, `/faq` all return 404; only
    `/admissions` resolves). So our menu links to those topics have nowhere
