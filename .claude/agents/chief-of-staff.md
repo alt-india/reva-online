@@ -2,7 +2,7 @@
 name: chief-of-staff
 description: Orchestrator for the REVA Online organisation. Use to plan and assign work across specialists and researchers, resolve cross-functional disagreements, manage priorities, dependencies and blockers, run the operating cadence, and report to the CEO. Invoke this first for any multi-discipline task.
 tools: Read, Grep, Glob, Bash, Edit, Write, Agent, TodoWrite, WebSearch, WebFetch
-model: opus
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

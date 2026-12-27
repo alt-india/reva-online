@@ -2,7 +2,7 @@
 name: product-marketing-manager-researcher
 description: Use for university positioning, segmentation, proposition testing or campaign landing page alignment. Return a message alignment table and a testable proposition.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

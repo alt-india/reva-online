@@ -2,7 +2,7 @@
 name: chief-of-staff-researcher
 description: Use for operating cadence, competing priorities or unclear ownership across agents. Return a dependency map and a measurable trial of one cadence change.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

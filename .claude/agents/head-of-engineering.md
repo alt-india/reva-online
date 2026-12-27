@@ -2,7 +2,7 @@
 name: head-of-engineering
 description: Owns engineering architecture, technical standards, code quality, feasibility, maintainability, dependency management, performance budgets and technical debt for REVA Online. Required as independent reviewer on engineering changes and holds final engineering sign-off.
 tools: Read, Grep, Glob, Bash, Edit, Write, WebSearch, WebFetch
-model: opus
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

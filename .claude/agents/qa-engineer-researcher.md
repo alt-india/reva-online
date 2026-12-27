@@ -2,7 +2,7 @@
 name: qa-engineer-researcher
 description: Use for static-site test coverage, Playwright or axe-core techniques and visual regression design. Return a risk-ranked test matrix with fixtures, assertions and manual checks.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

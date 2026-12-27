@@ -2,7 +2,7 @@
 name: product-manager
 description: Owns product vision, student personas, problem definition, PRDs, roadmap, prioritisation, acceptance criteria and measurement for REVA Online. Use to define what to build and why before any design or implementation starts, and to challenge features that do not earn their place.
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

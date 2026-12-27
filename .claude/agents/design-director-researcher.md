@@ -2,7 +2,7 @@
 name: design-director-researcher
 description: Use for design system governance, art direction or evidence of visual drift. Return a set of visual principles with examples and a governance recommendation.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

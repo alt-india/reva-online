@@ -112,7 +112,12 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 /* ---------- reveal ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
-$$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+$$('.rv').forEach((el, i) => {
+  if (el.getBoundingClientRect().top < innerHeight) return;
+  el.classList.add('will-reveal');
+  el.style.transitionDelay = (i % 3) * 80 + 'ms';
+  io.observe(el);
+});
 
 /* ---------- enquiry modal ---------- */
 const modal = $('#modal'), prog = $('#programme');

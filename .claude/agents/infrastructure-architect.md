@@ -2,7 +2,7 @@
 name: infrastructure-architect
 description: Owns Vercel configuration, GitHub Actions, CI/CD, environment separation, caching, build optimisation, deployment observability, rollback procedures and defensive security configuration. Use for any hosting, pipeline or deployment change, and keeps incremental cost at zero.
 tools: Read, Grep, Glob, Bash, Edit, Write, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

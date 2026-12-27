@@ -2,7 +2,7 @@
 name: ux-designer-researcher
 description: Use for mobile usability, form friction, information architecture or WCAG 2.2 interpretation. Return a journey map linking barriers to evidence and validation tasks.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

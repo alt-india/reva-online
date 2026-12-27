@@ -2,7 +2,7 @@
 name: design-director
 description: Owns creative direction, design system governance, visual and interaction consistency, typography, layout systems and art direction. Required reviewer on visual changes. Use to set design direction, review visual work and prevent design drift.
 tools: Read, Grep, Glob, Edit, Write, WebSearch, WebFetch
-model: opus
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

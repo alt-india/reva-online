@@ -2,7 +2,7 @@
 name: ui-designer
 description: Produces visual interface design, responsive layouts, design tokens, colour and typography scales, component specifications, icons, spacing systems, motion specs and component state matrices. Use to specify exactly how something should look before it is built.
 tools: Read, Grep, Glob, Edit, Write, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

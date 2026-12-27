@@ -2,7 +2,7 @@
 name: ui-designer-researcher
 description: Use for design tokens, responsive components, visual states or motion specifications. Return a token mapping and responsive state matrix with motion notes.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

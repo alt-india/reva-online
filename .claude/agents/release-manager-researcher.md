@@ -2,7 +2,7 @@
 name: release-manager-researcher
 description: Use for release readiness, deployment verification, rollback planning or post-release monitoring. Return a readiness table and a sequenced verification and rollback plan.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE
