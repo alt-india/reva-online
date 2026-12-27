@@ -60,9 +60,18 @@ def electives_section(key, mba_specs):
         if key == "mba":
             tabs = [(slug, name, MBA_SPEC_PAIRS[slug]) for slug, name, _, _ in mba_specs]
             h = 'Choose Your <em>MBA Specialization</em>'
-        else:
+        elif key == "bba":
             tabs = [("banking-finance", "Banking & Finance", ("Banking", "BBA Finance"))]
             h = 'Choose Your <em>BBA Specialization</em>'
+        else:
+            # Previously this branch fell through to the BBA specialisation, so a
+            # new programme would have published BBA's facts under its own name.
+            # Fail the build instead: wrong facts are worse than no page.
+            raise ValueError(
+                f"electives_section: no specialisation data for programme {key!r}. "
+                "Add its specialisations here before generating its page -- "
+                "falling back to another programme's data would publish wrong facts."
+            )
         btns = "".join(f'<button class="{"on" if i == 0 else ""}" data-t="{slug}">{e(n)}</button>' for i, (slug, n, _) in enumerate(tabs))
         panes = "".join(f'<div class="el-pane{" on" if i == 0 else ""}" data-t="{slug}"><div class="el-two">{spec_table(a, SPEC_COURSES[a])}{spec_table(b, SPEC_COURSES[b])}</div></div>'
                         for i, (slug, n, (a, b)) in enumerate(tabs))
