@@ -4,6 +4,27 @@ This file is read by Codex and other agent runtimes. Claude Code reads
 `CLAUDE.md`, which is the fuller document. The rules below are binding for
 every runtime; where this file is shorter, `CLAUDE.md` governs.
 
+## ⛔ THE SITE IS NOT LIVE — pending university approval
+
+**REVA University has not approved this site for public release.** Until they do:
+
+- Production serves a **holding page on every path**. The real pages are built
+  and deployed but unreachable. `robots.txt` disallows everything.
+- The only place the real site can be seen is the **protected review preview**:
+  `https://reva-online-git-review-alt-india.vercel.app` (behind Vercel login).
+- `build.py` carries `APPROVED_FOR_PUBLIC = False`. **Do not change it.**
+  Only the CEO decides when the site goes live, and only after the university
+  has reviewed it. Going live is done through the `/golive` skill.
+- No analytics is emitted while unapproved — an unapproved site should not be
+  sending measurement traffic anywhere.
+- **Never run `vercel domains remove`.** It strips the domain's ownership from
+  the Vercel team, not just its project assignment, and taking the site down
+  does not require it.
+
+Work continues normally: branch, PR, CI, review, merge. Merging to `main` is
+safe because production is masked. Nothing any agent does makes the site
+publicly visible — only flipping that one flag does, and that is the CEO's call.
+
 ## The product
 A static marketing and admissions site for REVA University's online degree
 programmes, for Indian working professionals deciding whether to enrol.
