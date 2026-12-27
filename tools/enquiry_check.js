@@ -330,6 +330,8 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       check(lead.name === PERSON.name && lead.phone === PERSON.phone && lead.cc === '91' && lead.programme === 'MBA' && lead.consent === 'yes'
         && lead.consent_version && /^[0-9a-f]{32}$/.test(lead.submission_id), at('payload is complete'), lead);
       check(!/private|secret/.test(JSON.stringify(lead)) && lead.page === BASE + '/mba.html', at('no query or fragment in the payload'), lead.page);
+      const clipped = () => page.$$eval('.sheet .btn, .sheet h3', els => els.filter(el => el.getClientRects().length && el.scrollWidth > el.clientWidth).map(el => el.textContent.trim()));
+      check(!(await clipped()).length, at('no clipped text in the success panel'), await clipped());
       await shot(page, size, 'success');
       await page.keyboard.press('Tab');
       check((await state(page)).focus === 'waBtn', at('Tab from the success panel reaches WhatsApp'));

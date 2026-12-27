@@ -1,8 +1,22 @@
 # Rolling back a REVA Online release
 
 **Status — PARTIALLY TESTED, 2026-12-27.** The git path is verified. The
-Vercel CLI path is not; see the table below for exactly which is which.
-a deployment does not count as a test.
+Vercel path is not. See the drill results below for which is which. Reading these
+steps does not count as a test.
+
+## Before any Vercel rollback: two risks
+
+1. **It can expose the unapproved site.** A rollback restores the old deployment's
+   routing as well as its pages. While the site is held, check that the target is
+   also held. A deployment from before `f6dfd2b` (2026-12-27, 13:13 UTC) has no holding
+   page. One from before `c2e2d75` leaves `/api/lead` open.
+2. **It stops later merges reaching the domains.** Vercel turns off automatic
+   assignment of production domains after a rollback, so a later fix, go-live or
+   takedown on `main` has no public effect until someone promotes a deployment.
+   Undo the rollback as soon as the fix is ready.
+
+Source: [Vercel, Instant Rollback](https://vercel.com/docs/instant-rollback), read
+2026-12-27. Neither has been exercised here.
 
 ## Decide whether to roll back
 
@@ -24,13 +38,14 @@ forward fix for a minor defect or when reverting would restore a worse problem.
 
 ## Restore production
 
-Production is `onlinereva.in` on Vercel Hobby. Releases have historically been
-CLI pushes. A Git revert alone does not change live traffic, and a Vercel
-rollback leaves the repository unchanged. Track both actions in the incident.
+Production is `onlinereva.in` on Vercel Hobby. Merging to `main` deploys it: Vercel
+reports a deployment on each merge commit. So a merged revert does change
+live traffic, unless a Vercel rollback is in force. A Vercel rollback leaves the
+repository unchanged. Track both actions in the incident.
 
 Hobby allows Instant Rollback only to the immediately previous production
 deployment. If that target is unsafe or unavailable, prepare a corrected
-release through the normal review and CLI deployment process. Never upgrade
+release through normal review and merge. Never upgrade
 the plan. Choose **one** of the following routes for an eligible target.
 
 ### Dashboard
@@ -58,7 +73,8 @@ target differs or the operation fails, stop and record the error without secrets
 
 ## Verify production immediately
 
-Confirm the active ID in Vercel. In a fresh session check HTTPS on both
+Confirm the active ID in Vercel. If the site should be held, run
+`.claude/skills/golive/verify.sh holding` and stop there. Otherwise, in a fresh session check HTTPS on both
 `onlinereva.in` and `www.onlinereva.in`. Follow redirects and verify the final
 host, HTTP 200 and recognisable restored content. Compare a specific changed
 heading or asset with the intended deployment to detect stale or incorrect HTML.
@@ -91,7 +107,7 @@ Never hand-edit generated pages or rewrite shared history.
 
 Require CI, independent review and QA before merging the recovery change.
 Have the releaser confirm which deployment serves production after the next
-CLI release and repeat the production checks. Record operator, UTC times,
+merge and repeat the production checks. Record operator, UTC times,
 target IDs, revert reference, checks, failures and remaining gaps in the issue.
 Mark only routes actually exercised and verified as tested, with dated evidence.
 
