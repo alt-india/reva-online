@@ -57,3 +57,4 @@ git merge-base --is-ancestor "$merged" origin/main || after "$merged is not on m
 same_site "$reviewed" "$merged" || after "main moved during the merge: the merged site is not what was reviewed"
 same_site "$reviewed" origin/main || after "main has changed again since the merge"
 echo "MERGED: $merged has exactly the reviewed site. Not yet verified on production."
+echo "Next: .claude/skills/golive/verify.sh $1$([ "$1" = holding ] || echo " $merged")"

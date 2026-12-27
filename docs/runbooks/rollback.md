@@ -78,11 +78,16 @@ Confirm the active deployment and its commit on the Production Deployment tile i
 Then check what is served against **that commit**, because `main` still has the bad release:
 
 ```sh
-.claude/skills/golive/verify.sh holding <commit-of-the-restored-deployment>   # or public
+.claude/skills/golive/verify.sh holding <commit-of-the-restored-deployment>
 ```
 
-The rollback worked only if the tile shows that commit and this prints `VERIFIED`. The `NOT FINISHED` line under it means `main`
-still differs: the incident stays open until the section on closing, below, is done.
+The rollback worked only if the tile shows that commit and this prints `VERIFIED`. The
+`NOT FINISHED` line under it means `main` still differs: the incident stays open until
+the section on closing, below, is done.
+
+This works only for a rollback to the holding page. `verify.sh public` always requires
+`main` to be the commit it checks, so a rollback to an older public version is checked by
+eye, below, until the correction is merged and promoted.
 
 If the site should be public, also check it by eye. In a fresh session check HTTPS on both
 `onlinereva.in` and `www.onlinereva.in`. Follow redirects and verify the final
@@ -129,8 +134,8 @@ the next promotion puts the site back up.
    not reach the domains. On the Production Deployment tile choose **Manage**, select the
    deployment built from the current `main` commit, and confirm. This also turns automatic
    domain assignment back on.
-3. The tile shows the current `main` commit, and `verify.sh holding` (or `public`) prints
-   `VERIFIED` **with no commit given** and no `NOT FINISHED` line.
+3. The tile shows the current `main` commit, and `verify.sh holding` with no commit,
+   or `verify.sh public <merge-sha>` with the correction's merge SHA, prints `VERIFIED`.
 4. The issue records the operator, UTC times, deployment IDs, correction, checks,
    failures and remaining gaps.
 

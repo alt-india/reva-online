@@ -17,7 +17,7 @@ Check again if `build.py`, the workflows or `api/lead.js` change.
 | Checks are not enforced | `main` has no branch protection | Yes |
 | Squash merge | Allowed in the repository settings | Yes |
 | Merging to `main` deploys | Vercel reported a successful deployment for `c2e2d75`. That shows it was built, not that the domains serve it | Yes |
-| Only the approved site can go live | `prepare.sh` and `merge.sh` compare file contents with the approved commit, and `merge.sh` compares the merged result again | Yes |
+| Only the approved site can go live | `prepare.sh` and `merge.sh` compare file contents with the approved commit, and `merge.sh` compares the merged result again. `verify.sh public` accepts only the merge SHA, and only while `main` is exactly that commit | Yes |
 | The uptime check works in both states | It reads the switch on `main` and expects the matching page | Yes |
 | Other five hosts redirect to `onlinereva.in` | `www` returns 307, the other four 301. Both accepted | Yes |
 
@@ -43,6 +43,6 @@ After going live, correct `CLAUDE.md` and the 32 agent files, which say the site
 | | |
 |---|---|
 | On production | `verify.sh holding` only |
-| On a made-up repository, local server and stand-in for `gh` | `prepare.sh` and `merge.sh` both ways. Stops for: unapproved content or comment changes in `build.py`, a changed stylesheet, a wrong, short or never-reviewed SHA, `git status` failing, a failed or non-empty control-label lookup, failed or missing checks, a different pull request head, and `main` moving before or during the merge. `verify.sh` against good, late, empty, failing, held, stale and missing servers, and after a rollback with and without a commit |
+| On a made-up repository, local server and stand-in for `gh` | `prepare.sh` and `merge.sh` both ways. Stops for: unapproved content or comment changes in `build.py`, a changed stylesheet, a wrong, short or never-reviewed SHA, `git status` failing, a failed or non-empty control-label lookup, failed or missing checks, a different pull request head, and `main` moving before or during the merge. `verify.sh` against good, late, empty, failing, held, stale and missing servers, after a rollback with and without a commit, without a merge SHA, and with `main` moving before and during the checks |
 | Never run | `prepare.sh` and `merge.sh` on this repository, `verify.sh public` on production, the push, review, merge and takedown steps, any Vercel rollback |
 | Cannot be tested safely beforehand | That a real enquiry arrives. Have someone watching the lead spreadsheet on the day |

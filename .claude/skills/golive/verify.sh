@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # Check that production serves the files in one commit.
-# Usage: verify.sh public|holding [expected-sha]     (default: origin/main)
-# Give expected-sha after a Vercel rollback, when production is meant to differ
-# from main. Read-only GET requests: it never submits an enquiry. Exits 0 only when
-# every check passed in one round. Network errors, empty and stale pages fail.
+# Usage: verify.sh public <merge-sha>        the SHA merge.sh printed
+#        verify.sh holding [expected-sha]    (default: origin/main)
+# Public: main must be exactly merge-sha from start to finish, so a later change
+# can never be taken for the approved one. Holding: give expected-sha only after a
+# Vercel rollback, when production is meant to differ from main.
+# Read-only GET requests: it never submits an enquiry. Exits 0 only when every
+# check passed in one round. Network errors, empty and stale pages fail.
 set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh" || exit 1
 
@@ -11,17 +14,27 @@ want=${1:-}
 prod=https://onlinereva.in
 base=${BASE_URL:-$prod}        # BASE_URL is for testing this script only
 tries=${TRIES:-20}; pause=${PAUSE:-15}
-case "$want" in
-  public)  flag=True ;;
-  holding) flag=False ;;
-  *) die "usage: verify.sh public|holding [expected-sha]" ;;
+case "$want $#" in
+  "public 2")  flag=True;  follow_main=yes ;;
+  "holding 1") flag=False; follow_main=yes ;;
+  "holding 2") flag=False; follow_main=no ;;
+  *) die "usage: verify.sh public <merge-sha> | verify.sh holding [expected-sha]" ;;
 esac
 
-cd "$(git rev-parse --show-toplevel)" || die "not in a checkout"
-git fetch -q origin || die "could not fetch origin"
-main=$(git rev-parse origin/main) || die "origin/main was not found"
-expected=${2:-$main}
+repo=$(git rev-parse --show-toplevel) && cd "$repo" || die "not in a checkout"
+read_main() {
+  git -C "$repo" fetch -q origin || die "could not fetch origin"
+  main=$(git -C "$repo" rev-parse origin/main) || die "origin/main was not found"
+}
+main_unmoved() {
+  read_main
+  [ "$follow_main" = no ] || [ "$main" = "$expected" ] ||
+    die "NOT VERIFIED: main is at $main, expected $expected. Do not rerun with the newer SHA. See SKILL.md"
+}
+read_main
+if [ $# = 2 ]; then expected=$2; else expected=$main; fi
 is_commit "$expected"
+main_unmoved
 switch_is "$expected" "$flag" || die "$expected is not in the $want state"
 [ "$base" = "$prod" ] || echo "NOTE: testing $base, not production"
 
@@ -81,9 +94,12 @@ round() {
 
 for ((i = 1; i <= tries; i++)); do
   echo "Round $i of $tries, $(date -u +%H:%M:%SZ)"
-  if round; then
+  round; result=$?
+  main_unmoved   # again after the requests, and before any success is reported
+  if [ "$result" = 0 ]; then
     echo "VERIFIED: every GET check on $base matched the $want files in $expected"
-    echo "Not shown by this: which deployment is serving. Confirm its commit in Vercel."
+    echo "Not shown by this: which deployment is serving. Vercel's Production Deployment"
+    echo "tile must show commit $expected"
     [ "$expected" = "$main" ] ||
       echo "NOT FINISHED: main is at $main, which is not what was checked. See rollback.md."
     exit 0

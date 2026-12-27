@@ -65,28 +65,37 @@ reviewed on the pull request. Ask everyone to stop merging to `main` until step 
 It waits for the checks, then merges only if `static-checks`, `verify-generated-output`
 and `Vercel` passed, there is no open `ceo:hold` or `ceo:cancel`, `main` has not moved,
 and the reviewed commit is the approved site. GitHub cannot lock `main` during a merge,
-so it then compares the merged result too. **Exit code 3 means the merge may already be
+so it then compares the merged result too, and prints the exact merge SHA. **Exit code 3 means the merge may already be
 live and is not confirmed:** look at once, and take the site down if anything unapproved
 is public.
 
-**5. Verify production.**
+**5. Verify production**, using the merge SHA that step 4 printed. Never look it up
+from `main`: by then `main` may hold something newer that nobody approved.
 ```bash
-.claude/skills/golive/verify.sh public
+.claude/skills/golive/verify.sh public <merge-sha>
 gh workflow run uptime.yml                          # then read the run
 ```
 `verify.sh` sends only GET requests and tries for about five minutes. It passes only if
 every page, the sitemap, `style.css`, `main.js` and the share images are byte-for-byte
-the files on `main`, canonical URLs are right, a missing page returns 404, a GET to the
+the files in `<merge-sha>`, canonical URLs are right, a missing page returns 404, a GET to the
 enquiry function is refused with 405, and the other five hosts redirect to `onlinereva.in`.
 
+It refuses to run without the SHA, and stops if `main` is anything else at the start or
+after any round of checks.
+
 It cannot see which deployment is serving. Check that separately: in Vercel, the
-**Production Deployment** tile must show the commit `verify.sh` printed.
+**Production Deployment** tile must show the same `<merge-sha>`.
 **Say the site is live only if `verify.sh` prints `VERIFIED` and the commit matches.**
 
 **6. Look at it.** Open the homepage and each programme page on a phone. Open the
 enquiry form and close it. Do not submit it.
 
 ### If verification fails
+- `main` is not the merge SHA: something landed after the merge and may be live. **Do not
+  rerun with the newer SHA.** Run `git diff <merge-sha> origin/main`. If it touches anything
+  outside `docs`, `.claude`, `.github`, `tools` or `.md` files, take the site down. If not,
+  the newer SHA may be used once someone else has read that diff and recorded it on the
+  pull request.
 - Holding page still showing: check the Production Deployment tile. If the project was
   rolled back earlier, new merges do not reach the domains. See
   [rollback](../../../docs/runbooks/rollback.md).
