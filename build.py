@@ -548,7 +548,7 @@ PROGRAMMES = {
       ("Data Structures & Object-Oriented Systems", [("Data Structures using C", 5), ("Object Oriented Programming using Java", 5), ("Operating Systems", 4), ("Mathematics for Computer Applications-II", 4), ("Indian Constitution", 2)], 20),
       ("Database Systems, Networking & Software Design", [("Relational Database Management System", 4), ("Python Programming", 4), ("Computer Networks", 4), ("Elective Course-1", 4), "Practical Courses", ("Python Programming Lab", 2), ("RDBMS Lab", 2)], 20),
       ("Web Frameworks, Cloud Infrastructure & Modern Engineering", [("Cloud Computing", 4), ("Web Application Development Framework", 4), ("Software Engineering", 4), ("Design Thinking and Innovation", 2), ("Elective Course-2", 4), "Practical Courses", ("Cloud Computing Lab", 2), ("Web Application Development Framework Lab", 2)], 22),
-      ("Applied AI, Blockchain & Mobile Systems", [("Blockchain Technology", 4), ("Machine Learning", 4), ("Mobile App Development", 4), ("Entrepreneurship and Startup Ecosystem", 2), ("Elective Course-3", 4), "Practical Courses", ("Machine Learning Lab", 2)], 20),
+      ("Applied Artificial Intelligence, Security & Mobile Systems", [("Blockchain Technology", 4), ("Machine Learning", 4), ("Mobile App Development", 4), ("Entrepreneurship and Startup Ecosystem", 2), ("Elective Course-3", 4), "Practical Courses", ("Machine Learning Lab", 2)], 20),
       ("Generative AI, IoT & Major Project", [("Generative AI", 4), ("Internet of Things", 4), ("Elective Course-4", 4), ("Elective Course-5", 4), "Project", ("Major Project", 5)], 21),
     ],
     eval_intro="Build knowledge through assignments, coding projects, practical assessments, and semester-end examinations.",
@@ -596,7 +596,7 @@ def programme_page(key, d):
             f'<a href="#{s}">{e(n)}</a>' for s, n, _, _ in MBA_SPECS) + '</div>'
     chip = f'<span class="spec-chip" style="margin:0 0 22px;background:rgba(226,42,39,.2);border-color:rgba(226,42,39,.5);color:#fff">{e(d["spec_chip"])}</span><br>' if d.get("spec_chip") else ""
     title_html = f'<h1 id="specTitle">{e(d["title"])}</h1>' if key == "mba" else f'<h1>{e(d["title"])}</h1>'
-    fee_note = "With Free Gen AI certificate from Pearson" + (" / Free Microsoft AI certification" if d["microsoft"] else "")
+    fee_note = "With Free Gen AI certificate from Pearson" + (" or free Microsoft AI certification" if d["microsoft"] else "")
     total = sum(s[2] for s in d["sems"])
     tiles = list(LEARN_TILES); tiles[2] = d["tile3"]
     tiles_html = "".join(f'<div><i><img src="{ic}" alt="" loading="lazy"></i>{e(t)}</div>' for ic, t in tiles)
@@ -604,9 +604,9 @@ def programme_page(key, d):
     roles = "".join(f"<li>{e(r)}</li>" for r in d["roles"])
     fit = "".join(f'<div class="rv"><img src="z{i+1}.svg" alt="" loading="lazy"><span><h3>{e(t)}</h3><p>{e(p)}</p></span></div>' for i, (t, p) in enumerate(d["fit"]))
     faqs = "".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(d["faqs"]))
-    steps = [("Counselling", "Get guidance on programmes and eligibility."), ("Registration", "Complete the online registration form."),
+    steps = [("Counselling", "Get guidance on programmes and eligibility."), ("Registration", "Complete the online form. A registration fee applies."),
              ("Upload Documents", "Submit documents for verification."), ("Document Verification", "Get your documents verified."),
-             ("Fee Payment", "Pay fees through flexible options."), ("Enrolment &amp; LMS Access", "Access your LMS and begin learning.")]
+             ("Fee Payment", "Pay by term or through an EMI plan."), ("Enrolment &amp; LMS Access", "Access your LMS and begin learning.")]
     steps_html = "".join(f'<div class="step rv"><div class="ic" data-n="0{i+1}"><img src="step-{i+1}.svg" alt="" loading="lazy"></div><h3>{t}</h3><p>{p}</p></div>' for i, (t, p) in enumerate(steps))
     check = '<img src="check-red.svg" alt="" loading="lazy">'
 
