@@ -31,7 +31,7 @@ Two labels open the enquiry form. Use them exactly.
 
 - Links to a programme page say "Explore programme".
 - Do not use Enroll Now, Begin Application, Free Counselling, Request a Call Back or Know More.
-- The form requests a call back. It does not complete an application, so nearby text must say so.
+- The form's title and submit button both say "Request a callback". It does not complete an application, so nearby text must not suggest that it does.
 - A link must lead to what it names. "Eligibility" goes to eligibility, never to the form.
 
 ## Spelling and style
@@ -49,7 +49,7 @@ British and Indian spelling.
 | Bengaluru | Bangalore, unless quoting an official address |
 
 - **Headings and labels:** sentence case. "Apply Now" and official programme and course names are the exceptions.
-- **Ampersands:** only in official names, course titles and MBA specialisation pairs.
+- **Ampersands:** only in official names and course titles. Specialisation pairs use "and".
 - **Dashes:** prefer a full stop or comma to a long dash.
 - **First use:** give the full name with the short form, such as Master of Computer Applications (MCA). Then use MCA. Explain LMS as "the online learning portal (LMS)".
 
