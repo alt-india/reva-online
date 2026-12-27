@@ -442,8 +442,8 @@ def footer():
 '''
 
 # ------------------------------------------------------------------ programme content
-LEARN_TILES = [("Learn-1.svg", "Recorded Lectures"), ("Learn-2.svg", "Live Sessions"), (None, None),
-               ("Learn-4.svg", "Discussion Forums"), ("Learn-5.svg", "LMS Access"), ("Learn-6.svg", "Digital Library"), ("Learn-7.svg", "Proctored Exams")]
+LEARN_TILES = [("Learn-1.svg", "Recorded lectures"), ("Learn-2.svg", "Live sessions"), (None, None),
+               ("Learn-4.svg", "Discussion forums"), ("Learn-5.svg", "LMS access"), ("Learn-6.svg", "Digital library"), ("Learn-7.svg", "Proctored exams")]
 
 PROGRAMMES = {
  "mca": dict(
@@ -592,11 +592,11 @@ def programme_page(key, d):
         certs += f'''<span class="or">Or</span><div class="cchip"><span class="lg"><img src="microsoft-logo.png" alt="Microsoft" loading="lazy"></span><span><small>Free Certificate</small><b>AI Certification</b><i>from Microsoft</i></span></div>'''
     specs = ""
     if key == "mba":
-        specs = '<p class="crumb" style="margin:0 0 10px">Specializations</p><div class="specs-inline">' + "".join(
+        specs = '<p class="crumb" style="margin:0 0 10px">Specialisations</p><div class="specs-inline">' + "".join(
             f'<a href="#{s}">{e(n)}</a>' for s, n, _, _ in MBA_SPECS) + '</div>'
     chip = f'<span class="spec-chip" style="margin:0 0 22px;background:rgba(226,42,39,.2);border-color:rgba(226,42,39,.5);color:#fff">{e(d["spec_chip"])}</span><br>' if d.get("spec_chip") else ""
     title_html = f'<h1 id="specTitle">{e(d["title"])}</h1>' if key == "mba" else f'<h1>{e(d["title"])}</h1>'
-    fee_note = "With Free Gen AI certificate from Pearson" + (" or free Microsoft AI certification" if d["microsoft"] else "")
+    fee_note = "With a free Gen AI certificate from Pearson" + (" or a free Microsoft AI certification" if d["microsoft"] else "")
     total = sum(s[2] for s in d["sems"])
     tiles = list(LEARN_TILES); tiles[2] = d["tile3"]
     tiles_html = "".join(f'<div><i><img src="{ic}" alt="" loading="lazy"></i>{e(t)}</div>' for ic, t in tiles)
@@ -604,9 +604,9 @@ def programme_page(key, d):
     roles = "".join(f"<li>{e(r)}</li>" for r in d["roles"])
     fit = "".join(f'<div class="rv"><img src="z{i+1}.svg" alt="" loading="lazy"><span><h3>{e(t)}</h3><p>{e(p)}</p></span></div>' for i, (t, p) in enumerate(d["fit"]))
     faqs = "".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(d["faqs"]))
-    steps = [("Counselling", "Get guidance on programmes and eligibility."), ("Registration", "Complete the online form. A registration fee applies."),
-             ("Upload Documents", "Submit documents for verification."), ("Document Verification", "Get your documents verified."),
-             ("Fee Payment", "Pay by term or through an EMI plan."), ("Enrolment &amp; LMS Access", "Access your LMS and begin learning.")]
+    steps = [("Counselling", "Ask about programmes, fees and eligibility."), ("Registration", "Complete the online form. A registration fee applies."),
+             ("Upload documents", "Submit your academic transcripts and government ID."), ("Document verification", "Your documents are checked."),
+             ("Fee payment", "Pay by term or through an EMI plan."), ("Enrolment and LMS access", "Log in to the learning management system (LMS) and start classes.")]
     steps_html = "".join(f'<div class="step rv"><div class="ic" data-n="0{i+1}"><img src="step-{i+1}.svg" alt="" loading="lazy"></div><h3>{t}</h3><p>{p}</p></div>' for i, (t, p) in enumerate(steps))
     check = '<img src="check-red.svg" alt="" loading="lazy">'
 
@@ -628,11 +628,11 @@ def programme_page(key, d):
       <div class="certs-row">{certs}</div>
       <div class="hero-ctas">
         <a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a>
-        <a href="#curriculum" class="link-u">View Curriculum</a>
+        <a href="#curriculum" class="link-u">View curriculum</a>
       </div>
     </div>
     <div class="p-hero-visual">
-      <img src="{d["student"]}" alt="REVA University Online {code} learner" fetchpriority="high">
+      <img src="{d["student"]}" alt="REVA University Online {code} student" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -650,20 +650,20 @@ def programme_page(key, d):
 
 <section class="benefits" style="border-top:0;padding-top:40px">
   <div class="container">
-    <div class="rv"><p class="kicker">Programme Overview</p><h2>Why Learn with <span style="color:var(--red)">REVA</span> Online?</h2>
-    <p class="lead" style="margin-top:12px">Experience flexible, industry-focused online learning designed to help you grow academically, professionally, and personally.</p></div>
+    <div class="rv"><p class="kicker">Programme overview</p><h2>Why study with <span style="color:var(--red)">REVA</span> Online?</h2>
+    <p class="lead" style="margin-top:12px">Live and recorded classes, career support and projects drawn from industry.</p></div>
     <div class="why4">
-      <div class="rv"><img src="Flexible-Learning.svg" alt="" loading="lazy"><h3>Flexible Learning</h3><p>Attend live or recorded classes anytime, anywhere.</p></div>
-      <div class="rv"><img src="Career-Support.svg" alt="" loading="lazy"><h3>Career Support</h3><p>Get guidance for resumes, interviews, and career opportunities.</p></div>
-      <div class="rv"><img src="Expert-Faculty.svg" alt="" loading="lazy"><h3>Expert Faculty</h3><p>Gain insights from experienced faculty and industry professionals.</p></div>
-      <div class="rv"><img src="Industry-Aligned-Curriculum.svg" alt="" loading="lazy"><h3>Industry-Aligned Curriculum</h3><p>Learn with practical projects and real-world industry insights.</p></div>
+      <div class="rv"><img src="Flexible-Learning.svg" alt="" loading="lazy"><h3>Flexible learning</h3><p>Attend live classes or watch recordings at any time.</p></div>
+      <div class="rv"><img src="Career-Support.svg" alt="" loading="lazy"><h3>Career support</h3><p>Get guidance on resumes, interviews and career options.</p></div>
+      <div class="rv"><img src="Expert-Faculty.svg" alt="" loading="lazy"><h3>Experienced faculty</h3><p>Learn from experienced faculty and industry professionals.</p></div>
+      <div class="rv"><img src="Industry-Aligned-Curriculum.svg" alt="" loading="lazy"><h3>Practical projects</h3><p>Work on projects that use examples from industry.</p></div>
     </div>
     <div class="about-grid" style="margin-top:80px">
       <div class="rv">
-        <p class="kicker">About the Programme</p>
+        <p class="kicker">About the programme</p>
         <h2 class="abt">{d["about_h"].replace("<em>", '<span style="color:var(--red)">').replace("</em>", "</span>")}</h2>
         <ul class="spec-list">{about}</ul>
-        <a href="#" class="btn btn-red js-enquire">Enroll Now {ARR}</a>
+        <a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a>
       </div>
       <div class="about-img rv"><img src="{d["about_img"]}" alt="" loading="lazy"></div>
     </div>
@@ -672,7 +672,7 @@ def programme_page(key, d):
 
 <section class="programs grid-bg" id="curriculum">
   <div class="container">
-    <div class="rv"><p class="kicker">Curriculum</p><h2>Industry-Focused Curriculum for <em>Real-World Learning</em></h2>
+    <div class="rv"><p class="kicker">Curriculum</p><h2>Every course, <em>semester by semester</em></h2>
     <p class="lead" style="margin-top:12px">{e(d["curr_intro"])} <b style="color:var(--ink)">{total} credits in total.</b></p></div>
     <div class="curr">
       {"".join(sem_html(i, *s) for i, s in enumerate(d["sems"]))}
@@ -684,21 +684,21 @@ def programme_page(key, d):
 
 <section class="journey">
   <div class="container">
-    <div class="rv"><p class="kicker">Evaluation</p><h2>A Transparent &amp; Credible <span style="color:var(--red)">Evaluation Process</span></h2>
+    <div class="rv"><p class="kicker">Evaluation</p><h2>How you are <span style="color:var(--red)">assessed</span></h2>
     <p class="lead" style="margin-top:12px">{e(d["eval_intro"])}</p></div>
     <div class="eval">
-      <div class="ev rv"><div class="ev-h"><small>Internal Assessment</small><b>30%</b></div><div class="bar"><i style="width:30%"></i></div>
-        <ul><li>{check}Assignments &amp; Assessments</li><li>{check}Case Studies, Research &amp; Insights</li><li>{check}Quizzes &amp; Tests</li><li>{check}Projects &amp; Practical Learning</li></ul></div>
-      <div class="ev dark rv"><div class="ev-h"><small>External Assessment</small><b>70%</b></div><div class="bar"><i style="width:70%"></i></div>
-        <h3>Online AI Enabled Proctored Assessment</h3><p>Semester end examinations conducted online with secure AI driven proctoring, ensuring credible, scalable, fair and transparent assessment standards throughout the programme for all learners and batches.</p></div>
+      <div class="ev rv"><div class="ev-h"><small>Internal assessment</small><b>30%</b></div><div class="bar"><i style="width:30%"></i></div>
+        <ul><li>{check}Assignments and assessments</li><li>{check}Case studies and research</li><li>{check}Quizzes and tests</li><li>{check}Projects and practical work</li></ul></div>
+      <div class="ev dark rv"><div class="ev-h"><small>External assessment</small><b>70%</b></div><div class="bar"><i style="width:70%"></i></div>
+        <h3>Online exams with AI proctoring</h3><p>Semester-end examinations are held online and monitored by an AI proctoring system.</p></div>
     </div>
   </div>
 </section>
 
 <section class="benefits grid-bg">
   <div class="container">
-    <div class="head rv" style="margin-bottom:0"><div><p class="kicker">Learning Experience</p><h2>Experience <span style="color:var(--red)">Technology Driven</span> Online Learning</h2>
-    <p class="lead" style="margin-top:12px">{e(d["learn_intro"])}</p></div><a href="#" class="btn btn-red js-enquire">Enroll Now {ARR}</a></div>
+    <div class="head rv" style="margin-bottom:0"><div><p class="kicker">Online learning</p><h2>How you <span style="color:var(--red)">learn online</span></h2>
+    <p class="lead" style="margin-top:12px">{e(d["learn_intro"])}</p></div><a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a></div>
     <div class="learn2">{"".join(f'<div class="li rv"><img src="{im}" alt="" loading="lazy"><div class="b"><h3>{e(t)}</h3><p>{e(p)}</p></div></div>' for im, t, p in d["learn_cards"])}</div>
     <div class="tiles rv">{tiles_html}</div>
   </div>
@@ -706,22 +706,22 @@ def programme_page(key, d):
 
 <section class="faq">
   <div class="container">
-    <div class="rv"><p class="kicker">Career Relevance</p><h2>Designed for Long-Term <em>Career Growth</em></h2></div>
+    <div class="rv"><p class="kicker">Careers</p><h2>Careers <em>after the {code}</em></h2></div>
     <div class="career">
-      <div class="cbox rv"><h3>Career Opportunities <em>After {code}</em></h3><p>{e(d["career_intro"])}</p><h4 style="font-size:14px;margin-bottom:6px">Career Roles</h5><ul>{roles}</ul></div>
+      <div class="cbox rv"><h3>Fields and roles <em>to consider</em></h3><p>{e(d["career_intro"])}</p><h4 style="font-size:14px;margin-bottom:6px">Roles</h5><ul>{roles}</ul></div>
       <div class="csup">
-        <div class="rv"><b>01</b><h3>Career Support</h3><p>Resume-building, interview preparation, and career guidance support.</p></div>
-        <div class="rv"><b>02</b><h3>Industry Exposure</h3><p>Guest lectures, webinars, and practical industry insights.</p></div>
+        <div class="rv"><b>01</b><h3>Career support</h3><p>Help with your resume, interview preparation and career planning.</p></div>
+        <div class="rv"><b>02</b><h3>Contact with industry</h3><p>Guest lectures and webinars with industry professionals.</p></div>
       </div>
     </div>
-    <div class="rv" id="eligibility" style="margin-top:96px"><p class="kicker">Eligibility &amp; Target Learners</p><h2>Is This {code} <span style="color:var(--red)">Right For You?</span></h2></div>
+    <div class="rv" id="eligibility" style="margin-top:96px"><p class="kicker">Eligibility and fit</p><h2>Is this {code} <span style="color:var(--red)">right for you?</span></h2></div>
     <div class="fit">{fit}</div>
   </div>
 </section>
 
 <section class="p-steps grid-dark">
   <div class="container">
-    <div class="head rv"><div><p class="kicker">Admission Process</p><h2>A Simple &amp; Hassle-Free <em>Admission Process</em></h2></div><a href="#" class="btn btn-red js-enquire">Enroll Now {ARR}</a></div>
+    <div class="head rv"><div><p class="kicker">Admission process</p><h2>How to apply <em>in six steps</em></h2></div><a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a></div>
     <div class="steps">{steps_html}</div>
   </div>
 </section>
@@ -729,10 +729,10 @@ def programme_page(key, d):
 <section class="faq" id="faq">
   <div class="container faq-grid">
     <div class="rv">
-      <p class="kicker">FAQ</p>
-      <h2>Frequently Asked <em>Questions</em></h2>
-      <p class="lead">Find answers to common questions about admissions, learning, examinations, and programme eligibility.</p>
-      <a href="#" class="faq-help js-enquire"><img src="footerfaq.webp" alt="" loading="lazy"><div><b>Talk to a counsellor</b><span>Request a free call back</span></div></a>
+      <p class="kicker">FAQs</p>
+      <h2>Frequently asked <em>questions</em></h2>
+      <p class="lead">Question not listed here? Ask an admissions counsellor.</p>
+      <a href="#" class="faq-help js-enquire"><img src="footerfaq.webp" alt="" loading="lazy"><div><b>Talk to a counsellor</b><span>Request a free callback</span></div></a>
     </div>
     <div class="rv">{faqs}</div>
   </div>
