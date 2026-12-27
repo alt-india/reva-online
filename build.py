@@ -706,7 +706,7 @@ def programme_page(key, d):
 
 <section class="faq">
   <div class="container">
-    <div class="rv"><p class="kicker">Careers</p><h2>Careers <em>after the {code}</em></h2></div>
+    <div class="rv"><p class="kicker">Careers</p><h2>What you can do <em>after the {code}</em></h2></div>
     <div class="career">
       <div class="cbox rv"><h3>Fields and roles <em>to consider</em></h3><p>{e(d["career_intro"])}</p><h4 style="font-size:14px;margin-bottom:6px">Roles</h5><ul>{roles}</ul></div>
       <div class="csup">

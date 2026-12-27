@@ -46,7 +46,7 @@ These need the university or the CEO. Nothing here has been resolved by assumpti
 
 | # | Claim on our site | Where | Official source | Status |
 |---|---|---|---|---|
-| R1 | "UGC Entitled", "UGC-entitled" | Homepage hero, benefits, FAQ, footer; MCA and MBA FAQ | [Home](https://online.reva.edu.in/) hero; [MCA](https://online.reva.edu.in/mca) FAQ | `VERIFIED` |
+| R1 | "UGC-entitled" | Homepage hero, benefits, FAQ, footer; MCA and MBA FAQ | [Home](https://online.reva.edu.in/) hero; [MCA](https://online.reva.edu.in/mca) FAQ | `VERIFIED` |
 | R2 | NAAC grade A+ | Homepage hero and About; page description | [Home](https://online.reva.edu.in/) hero and "Who we are" | `VERIFIED` |
 | R3 | "An AICTE-approved MCA" | Menu, on every page | [Home](https://online.reva.edu.in/) menu, same words | `VERIFIED` |
 | R4 | Evaluated by World Education Services (WES) | Homepage benefits | [Home](https://online.reva.edu.in/): "internationally evaluated by WES" | `VERIFIED` |
