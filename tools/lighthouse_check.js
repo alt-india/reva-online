@@ -81,6 +81,17 @@ function summarise(lhr) {
   };
 }
 
+// Only two crawl blocks are deliberate: robots.txt before approval, and noindex
+// on the 404 page. Anything else, such as a stray noindex, must fail.
+async function crawlBlock(base, page) {
+  const get = async p => { const r = await fetch(`${base}/${p}`); return { text: await r.text(), tag: r.headers.get('x-robots-tag') || '' }; };
+  const [robots, doc] = [await get('robots.txt'), await get(page)];
+  const noindex = /<meta[^>]+name="robots"[^>]+noindex/i.test(doc.text) || /noindex/i.test(doc.tag);
+  if (page === '404.html') return { allowed: true };
+  if (noindex) return { allowed: false, why: 'page is marked noindex' };
+  return { allowed: /^Disallow:\s*\/\s*$/mi.test(robots.text), why: 'crawling is blocked, but not by robots.txt' };
+}
+
 const median = values => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
 
 (async () => {
@@ -110,13 +121,15 @@ const median = values => [...values].sort((a, b) => a - b)[Math.floor(values.len
     }
     const m = {};
     for (const key of Object.keys(runs[0])) if (typeof runs[0][key] === 'number') m[key] = median(runs.map(r => r[key]));
-    if (runs.some(r => r.blocked)) { blocked = true; m.seo = m.seoOpen; }
+    const block = runs.some(r => r.blocked) ? await crawlBlock(base, page) : null;
+    if (block && block.allowed) { blocked = true; m.seo = m.seoOpen; }
     if (process.env.OUT) {
       const mid = runs.find(r => r.performance === m.performance);
       fs.writeFileSync(path.join(process.env.OUT, page.replace('.html', '.lh.json')), JSON.stringify(mid.lhr));
     }
     const miss = [...Object.keys(MIN).filter(k => m[k] < MIN[k]).map(k => `${k} ${m[k]} < ${MIN[k]}`),
       ...Object.keys(MAX).filter(k => m[k] > MAX[k]).map(k => `${k} ${+m[k].toFixed(3)} > ${MAX[k]}`)];
+    if (block && !block.allowed) miss.push(block.why);
     if (miss.length) failures.push(`${page}: ${miss.join(', ')}`);
     const ms = v => `${(v / 1000).toFixed(2)}s`.padStart(6);
     console.log([page.padEnd(11), String(m.performance).padStart(4), String(m.accessibility).padStart(4),
@@ -125,7 +138,7 @@ const median = values => [...values].sort((a, b) => a - b)[Math.floor(values.len
       '  ' + runs.map(r => r.performance).join('/').padEnd(10), load(), ` cpu=${Math.round(m.bench)}`].join(' '));
   }
   if (server) server.close();
-  if (blocked) console.log('\nSEO excludes the is-crawlable audit: robots.txt blocks crawlers until the site is approved.');
+  if (blocked) console.log('\nSEO excludes the is-crawlable audit where the block is deliberate: robots.txt before approval, noindex on the 404 page.');
   console.log(failures.length ? `\nBelow target:\n  ${failures.join('\n  ')}` : '\nAll pages meet every target.');
   process.exit(failures.length ? 1 : 0);
 })().catch(err => { console.error('ERROR', err.message); process.exit(2); });
