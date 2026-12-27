@@ -18,95 +18,60 @@ function track(event, params) {
 
 const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
-const isMobile = () => matchMedia('(max-width:900px)').matches;
 
-/* ---------- side tabs ---------- */
-const mbar = $('#mbar'), side = $('#sideNav'), toggle = $('#menuToggle'), scrim = $('#scrim'), mega = $('#mega');
-let userToggled = false;
-const setTabs = open => {
-  side.classList.toggle('closed', !open);
+/* ---------- header menus ---------- */
+// Each heading in the bar is a button that shows the panel after it. Below
+// 1024px the whole bar folds behind #menuToggle and the panels become an accordion.
+const header = $('#siteHeader'), menu = $('#menu'), toggle = $('#menuToggle'), mbar = $('#mbar');
+const wideMenu = matchMedia('(min-width:1024px)');
+const navTops = $$('button[aria-controls]', menu);
+const openTop = () => navTops.find(b => b.getAttribute('aria-expanded') === 'true');
+const menuIsOpen = () => header.classList.contains('menu-open');
+
+function showPanel(btn) {
+  navTops.forEach(b => {
+    b.setAttribute('aria-expanded', b === btn);
+    document.getElementById(b.getAttribute('aria-controls')).hidden = b !== btn;
+  });
+  if (btn) track('menu_open', { panel: btn.getAttribute('aria-controls').replace('nav-', '') });
+}
+function setMenu(open) {
+  header.classList.toggle('menu-open', open);
   toggle.setAttribute('aria-expanded', open);
-  scrim.classList.toggle('show', open && isMobile() && !mega.classList.contains('show'));
-};
-setTabs(!isMobile());
-toggle.addEventListener('click', () => {
-  userToggled = true;
-  if (mega.classList.contains('show')) { closeMega(); return; }
-  setTabs(side.classList.contains('closed'));
+  document.body.style.overflow = open ? 'hidden' : '';
+  // The open menu covers the page, so nothing behind it should take focus.
+  [...document.body.children].forEach(el => { if (el !== header) el.inert = open; });
+}
+// Closes whatever is open and returns the button that opened it, focused if asked.
+function closeMenu(returnFocus) {
+  const opener = menuIsOpen() ? toggle : openTop();
+  if (!opener) return null;
+  if (menuIsOpen()) setMenu(false);
+  showPanel(null);
+  if (returnFocus) opener.focus({ preventScroll: true });
+  return opener;
+}
+toggle.addEventListener('click', () => { if (menuIsOpen()) closeMenu(); else setMenu(true); });
+navTops.forEach(b => {
+  b.addEventListener('click', () => showPanel(b === openTop() ? null : b));
+  b.parentElement.addEventListener('focusout', e => {
+    if (wideMenu.matches && e.relatedTarget && !b.parentElement.contains(e.relatedTarget)) showPanel(null);
+  });
 });
-scrim.addEventListener('click', () => setTabs(false));
-
-/* ---------- mega menu ---------- */
-const markTab = panel => $$('.side-nav>li').forEach(li => {
-  const on = li.dataset.panel === panel;
-  li.classList.toggle('active', on);
-  $('.tab', li).setAttribute('aria-expanded', on);
-});
-function openMega(panel = 'programmes') {
-  track('menu_open', { panel: panel });
-  showPanel(panel);
-  mega.classList.add('show');
-  document.body.style.overflow = 'hidden';
-  scrim.classList.remove('show');
-  setTabs(!isMobile());
-}
-function closeMega() {
-  mega.classList.remove('show');
-  document.body.style.overflow = '';
-  markTab(null);
-  if (isMobile()) setTabs(false);
-}
-function showPanel(panel) {
-  $$('.mega-nav button').forEach(b => b.classList.toggle('on', b.dataset.panel === panel));
-  $$('.panel').forEach(p => p.classList.toggle('on', p.dataset.panel === panel));
-  markTab(panel);
-}
-$$('.side-nav>li').forEach(li => $('.tab', li).addEventListener('click', () => {
-  const panel = li.dataset.panel;
-  if (panel === 'apply') { closeMega(); openModal(); return; }
-  if (mega.classList.contains('show') && li.classList.contains('active')) closeMega();
-  else openMega(panel);
+document.addEventListener('pointerdown', e => { if (!menuIsOpen() && !header.contains(e.target)) closeMenu(); });
+$$('a', menu).forEach(a => a.addEventListener('click', () => closeMenu()));
+wideMenu.addEventListener('change', () => closeMenu());
+$$('.js-menu').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const btn = navTops.find(b => b.getAttribute('aria-controls') === 'nav-' + (a.dataset.panel || 'programmes'));
+  if (!wideMenu.matches) setMenu(true);
+  showPanel(btn);
+  btn.focus({ preventScroll: true });
 }));
-$$('.mega-nav button').forEach(b => b.addEventListener('click', () => showPanel(b.dataset.panel)));
-$('#megaClose').addEventListener('click', closeMega);
-$$('.js-menu').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openMega(a.dataset.panel || 'programmes'); }));
-$$('.mega a[href]:not(.js-enquire)').forEach(a => a.addEventListener('click', () => closeMega()));
-
-// programmes panel: level tabs + live preview
-const preview = $('#pPreview');
-function setPreview(a) {
-  if (!a || !preview) return;
-  $$('.avail a').forEach(x => x.classList.toggle('on', x === a));
-  const img = $('img', preview);
-  const meta = $('.pmeta', preview);
-  const title = $('.ptitle', preview);
-  const desc = $('.ptitle + p', preview);
-  const btn = $('.btn', preview);
-  if (img) img.src = a.dataset.img || '';
-  if (meta) meta.textContent = a.dataset.meta || '';
-  if (title) title.textContent = a.dataset.title || '';
-  if (desc) desc.textContent = a.dataset.desc || '';
-  if (btn) btn.href = a.getAttribute('href') || '#';
-}
-$$('.levels button').forEach(b => b.addEventListener('click', () => {
-  $$('.levels button').forEach(x => x.classList.toggle('on', x === b));
-  $$('.avail .list').forEach(l => l.classList.toggle('on', l.dataset.level === b.dataset.level));
-  setPreview($(`.avail .list[data-level="${b.dataset.level}"] a`));
-}));
-$$('.avail a').forEach(a => {
-  a.addEventListener('mouseenter', () => { if (!isMobile()) setPreview(a); });
-  a.addEventListener('focus', () => setPreview(a));
-});
-setPreview($('.avail .list.on a'));
 
 /* ---------- scroll behaviour ---------- */
 const onScroll = () => {
-  const y = scrollY;
-  mbar && mbar.classList.toggle('show', y > 500);
-  if (!isMobile() && !userToggled && !mega.classList.contains('show')) {
-    const open = y < innerHeight * .6;
-    if (open === side.classList.contains('closed')) setTabs(open);
-  }
+  mbar && mbar.classList.toggle('show', scrollY > 500);
 };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -155,15 +120,14 @@ const closeModal = () => {
     try { modalOpener.focus({ preventScroll: true }); } catch (err) { /* element gone */ }
   }
   modalOpener = null;
-  modal.classList.remove('show'); document.body.style.overflow = mega.classList.contains('show') ? 'hidden' : ''; };
+  modal.classList.remove('show'); document.body.style.overflow = ''; };
 $$('.js-enquire').forEach(b => b.addEventListener('click', e => {
   track('enquiry_open', {
     programme: b.dataset.prog || document.body.dataset.prog || 'unspecified',
     cta: (b.textContent || '').trim().slice(0, 40)
   });
   e.preventDefault();
-  if (mega.classList.contains('show')) closeMega();
-  if (isMobile()) setTabs(false);
+  closeMenu(true);   // focus goes to the menu button, so it returns there afterwards
   openModal(b.dataset.prog || document.body.dataset.prog);
 }));
 /* ---------- mobile number: country code + digits only, inline error ---------- */
@@ -280,7 +244,10 @@ if (emailEl && emailHint) {
 
 $('#mClose').onclick = closeModal;
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeMega(); } });
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (modal.classList.contains('show')) closeModal(); else closeMenu(true);
+});
 
 $('#lead').addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target;

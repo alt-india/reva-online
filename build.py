@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds index.html, mba.html, mca.html, bba.html and bca.html.
 
-Shared pieces (side tabs, mega menu, footer, enquiry form) live here once.
+Shared pieces (header, menus, footer, enquiry form) live here once.
 Home page body: home.html. Programme content: PROGRAMMES below.
 Run:  python3 build.py
 """
@@ -15,7 +15,7 @@ from electives import electives_section
 ROOT = Path(__file__).parent
 SITE = "https://onlinereva.in/"
 ARR = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'
-PLUS = '<span class="plus"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg></span>'
+CHEVRON = '<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>'
 
 MBA_SPECS = [
     ("finance-business-analytics", "Finance and Business Analytics", "MBA-Finance-and-Business-Analytics.webp",
@@ -323,104 +323,80 @@ def head(title, desc, canonical, jsonld=None, image="og-home.jpg", image_alt="On
 </head>
 '''
 
-def mega_menu():
-    pg = ['<a href="mca.html" data-img="MCA2.webp" data-meta="MCA · 2 Years · Online" '
-          'data-title="Master of Computer Applications" '
-          'data-desc="An AICTE-approved MCA for careers in software, AI and technology.">MCA</a>']
-    for slug, name, img, desc in MBA_SPECS:
-        pg.append(f'<a href="mba.html#{slug}" data-img="{img}" data-meta="MBA · 2 Years · Online" '
-                  f'data-title="MBA – {e(name)}" data-desc="{e(desc)}"><span>MBA</span>{e(name)}</a>')
-    ug = ['<a href="bca.html" data-img="Bachelor-of-Computer-Applications.webp" data-meta="BCA · 3 Years · Online" '
-          'data-title="Bachelor of Computer Applications" '
-          'data-desc="Programming, web and mobile development, cloud computing and machine learning.">BCA</a>',
-          '<a href="bba.html" data-img="BBA-Finance-and-Banking.webp" data-meta="BBA · 3 Years · Online" '
-          'data-title="BBA – Finance and Banking" '
-          'data-desc="Business fundamentals with specialist courses in banking and finance from Semester 3."><span>BBA</span>Finance and Banking</a>']
-
-    def simple(panel, links, img, title, desc, cta_href="#", cta="Know More", cta_cls=""):
-        def link(t, h):
-            if h == "#enquire": return f'<a href="#" class="js-enquire">{t}</a>'
-            if h.startswith("R/"): return f'<a href="https://online.reva.edu.in/{h[2:]}" target="_blank" rel="noopener">{t}</a>'
-            return f'<a href="{h}">{t}</a>'
-        ls = "\n".join(link(t, h) for t, h in links)
-        return f'''
-      <div class="panel simple" data-panel="{panel}">
-        <div class="links">{ls}</div>
-        <div class="preview">
-          <div class="pimg"><img src="{img}" alt="" loading="lazy"></div>
-          <div><p class="ptitle">{title}</p><p>{desc}</p><a href="{cta_href}" class="btn btn-red {cta_cls}">{cta} {ARR}</a></div>
-        </div>
-      </div>'''
-
+def programmes_panel(current=""):
+    """The four degrees with length and fee, straight from PROGRAMMES."""
+    def degree(key, extra=""):
+        d = PROGRAMMES[key]
+        here = ' aria-current="page"' if key == current else ""
+        title = d["title"].replace(f' ({d["code"]})', "")
+        return (f'<div class="deg"><a class="deg-a" href="{key}.html"{here}><b>{d["code"]}</b><span>{e(title)}</span>'
+                f'<small>{d["duration"][0].lower()} · {d["fee"]} total fee</small></a>{extra}</div>')
+    specs = "".join(f'<li><a href="mba.html#{s}">{e(n)}</a></li>' for s, n, _, _ in MBA_SPECS)
     return f'''
-<div class="mega" id="mega" aria-hidden="true">
-  <div class="container">
-    <div class="mega-top">
-      <a href="/"><img src="Reva-logo.svg" alt="REVA University Online" loading="lazy"></a>
-      <button class="mega-close" id="megaClose">Close <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
-    </div>
-    <div class="mega-grid">
-      <div class="mega-nav">
-        <p class="mega-col-h">Navigate</p>
-        <button data-panel="programmes"><b>Programmes</b><small>MBA, MCA, BBA and BCA</small></button>
-        <button data-panel="admissions"><b>Admissions</b><small>How to apply</small></button>
-        <button data-panel="about"><b>About</b><small>Who we are</small></button>
-        <button data-panel="student"><b>Student Corner</b><small>Calendar and LMS</small></button>
-        <button data-panel="resources"><b>Resources</b><small>Blogs and news</small></button>
-        <button data-panel="contact"><b>Support</b><small>Talk to a counsellor</small></button>
-      </div>
-      <div>
-        <div class="panel" data-panel="programmes">
-          <div class="levels">
-            <p class="mega-col-h" style="margin-left:0">Browse by Level</p>
-            <button class="on" data-level="pg"><b>Postgraduate</b><small>Programmes</small></button>
-            <button data-level="ug"><b>Undergraduate</b><small>Programmes</small></button>
-          </div>
-          <div class="avail">
-            <p class="mega-col-h" style="margin-left:0">Available</p>
-            <div class="list on" data-level="pg">{"".join(pg)}</div>
-            <div class="list" data-level="ug">{"".join(ug)}</div>
-          </div>
-          <div class="preview" id="pPreview">
-            <div class="pimg"><img src="MCA2.webp" alt="" loading="lazy"></div>
-            <div><div class="pmeta"></div><p class="ptitle"></p><p></p><a href="mca.html" class="btn btn-red">Explore programme</a></div>
-          </div>
+        <div class="degs-pg">
+          <p class="drop-h">Postgraduate</p>
+          {degree("mba", f'<p class="deg-h">Specialisations</p><ul class="deg-specs">{specs}</ul>')}
+          {degree("mca")}
         </div>
-        {simple("admissions", [("Apply Now", "#enquire"), ("Admission Process", "/#admissions"), ("Eligibility", "/#programmes")],
-                "admission-featured.webp", "Admissions, explained plainly.", "Check your eligibility, see the six steps, or ask a counsellor.", "#", "Apply Now", "js-enquire")}
-        {simple("about", [("About REVA Online", "/#why"), ("Why REVA Online", "/#why"), ("Recognition &amp; Accreditation", "/#top"), ("AI Certifications", "/#certifications")],
-                "REVA_about_new.webp", "Degrees you can study alongside work.", "REVA Online offers REVA University's MBA, MCA, BBA and BCA degrees online.", "/#why", "About REVA Online")}
-        {simple("student", [("Academic Calendar", "R/academic-calendar"), ("LMS Access", "R/student-corner"), ("Examinations", "R/examinations"), ("Grievance Redressal", "R/grievance-redressal"), ("Referral Policy", "R/explore-referal-policy")],
-                "student-corner-featured.webp", "For current students.", "The academic calendar, learning management system (LMS), examinations and grievance redressal are on the university's site.", "#", "Talk to a counsellor", "js-enquire")}
-        {simple("resources", [("Blogs", "R/blog"), ("News", "R/news"), ("Mandatory Disclosures", "R/mandatory-disclosures"), ("Privacy Policy", "R/privacy-policy"), ("Terms &amp; Conditions", "R/terms-conditions")],
-                "resource-featured.webp", "Blogs, news and policies.", "Articles, announcements and official disclosures from REVA University Online.", "#", "Talk to a counsellor", "js-enquire")}
-        {simple("contact", [("Request a callback", "#enquire"), ("Talk to a counsellor", "#enquire"), ("Help &amp; FAQs", "/#faq")],
-                "support-featured.webp", "Talk to an admissions counsellor.", "Ask about programmes, eligibility, fees or the admission process.", "#", "Talk to a counsellor", "js-enquire")}
-      </div>
-    </div>
-  </div>
-</div>'''
+        <div class="degs-ug">
+          <p class="drop-h">Undergraduate</p>
+          {degree("bba")}
+          {degree("bca")}
+        </div>'''
+
 
 SKIP_LINK = ('<a class="skip-link" href="#main">Skip to main content</a>')
 
 
-def chrome_top():
-    tabs = [("programmes", "Programmes"), ("admissions", "Admissions"), ("about", "About Us"), ("apply", "Apply Now"), ("contact", "Contact")]
-    lis = "\n".join(f'  <li data-panel="{p}"><button class="tab" aria-expanded="false">{t} {PLUS}</button></li>' for p, t in tabs)
-    return f'''<header class="site-chrome">
-<nav aria-label="Main navigation">
-<button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="true"><span></span><span></span><span></span></button>
-<div class="scrim" id="scrim"></div>
-<ul class="side-nav" id="sideNav">
-{lis}
-</ul>
-{mega_menu()}
+# (panel id, label, links). "#enquire" opens the enquiry form; "R/" is a page on
+# the official site, which opens in a new tab.
+MENU = [
+    ("admissions", "Admissions", [("Admission Process", "/#admissions"), ("Eligibility", "/#programmes"),
+                                  ("Apply Now", "#enquire")]),
+    ("about", "About", [("About REVA Online", "/#why"), ("Recognition &amp; Accreditation", "/#top"),
+                        ("AI Certifications", "/#certifications")]),
+    ("student", "Student Corner", [("LMS Access", "R/student-corner"), ("Academic Calendar", "R/academic-calendar"),
+                                   ("Examinations", "R/examinations"), ("Grievance Redressal", "R/grievance-redressal"),
+                                   ("Referral Policy", "R/explore-referal-policy")]),
+    ("resources", "Resources", [("Blogs", "R/blog"), ("News", "R/news"), ("Mandatory Disclosures", "R/mandatory-disclosures"),
+                                ("Privacy Policy", "R/privacy-policy"), ("Terms &amp; Conditions", "R/terms-conditions")]),
+    ("contact", "Support", [("Talk to a counsellor", "#enquire"), ("Help &amp; FAQs", "/#faq"),
+                            ("Call +91 89519 60141", "tel:+918951960141")]),
+]
+NEW_TAB = '<span class="vh"> (opens in a new tab)</span>'
+
+
+def official(path, label):
+    return f'<a href="https://online.reva.edu.in/{path}" target="_blank" rel="noopener">{label}{NEW_TAB}</a>'
+
+
+def chrome_top(current=""):
+    def top(panel, label, body, cls):
+        return (f'      <li class="{cls}"><button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-{panel}">{label}{CHEVRON}</button>\n'
+                f'        <div class="drop" id="nav-{panel}" hidden>{body}</div></li>')
+
+    def link(t, h):
+        if h == "#enquire":
+            return f'<button type="button" class="js-enquire">{t}</button>'
+        return official(h[2:], t) if h.startswith("R/") else f'<a href="{h}">{t}</a>'
+
+    items = [top("programmes", "Programmes", f'<div class="container degs">{programmes_panel(current)}\n        </div>', "wide")]
+    for panel, label, links in MENU:
+        items.append(top(panel, label, '<ul>' + "".join(f"<li>{link(t, h)}</li>" for t, h in links) + '</ul>', "slim"))
+    items = "\n".join(items)
+    return f'''<header class="site-header" id="siteHeader">
+<nav class="container nav-bar" aria-label="Main">
+  <a href="/" class="logo"><img src="Reva-logo.svg" alt="REVA University Online, home" width="287" height="37" loading="lazy"></a>
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <div class="menu" id="menu">
+    <ul class="nav-list">
+{items}
+    </ul>
+    <button type="button" class="btn btn-red js-enquire">Apply Now</button>
+  </div>
 </nav>
 </header>
 '''
-
-def brand():
-    return '<div class="brand"><div class="container"><a href="/" class="logo" aria-label="REVA University Online"><img src="Reva-logo.svg" alt="REVA University Online" loading="lazy"></a></div></div>'
 
 def cta_block():
     return f'''
@@ -451,20 +427,21 @@ def footer():
       <div class="f-row"><img src="location.svg" alt="" loading="lazy"><span>Rukmini Knowledge Park, Kattigenahalli, Yelahanka, Bangalore, Karnataka, India, 560 064</span></div>
       <div class="f-row"><img src="calling.svg" alt="" loading="lazy"><a href="tel:+918951960141">+91 89519 60141</a></div>
       <div class="f-row"><img src="mail.svg" alt="" loading="lazy"><a href="mailto:admissions@revaonline.in">admissions@revaonline.in</a></div>
-      <h2 style="margin:22px 0 0">Follow Us</h2>
+      <h2 class="f-follow">Follow us</h2>
       <div class="f-social">
-        <a href="https://www.facebook.com/REVAUniversityofficial/" target="_blank" rel="noopener" aria-label="Facebook"><img src="facebook.svg" alt="" loading="lazy"></a>
-        <a href="https://www.youtube.com/@revauniversity_official" target="_blank" rel="noopener" aria-label="YouTube"><img src="youtube.svg" alt="" loading="lazy"></a>
-        <a href="https://www.instagram.com/revauniversity_online" target="_blank" rel="noopener" aria-label="Instagram"><img src="instagram.svg" alt="" loading="lazy"></a>
-        <a href="https://www.linkedin.com/in/reva-online-1426b1448" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="linkden.svg" alt="" loading="lazy"></a>
+        <a href="https://www.facebook.com/REVAUniversityofficial/" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)"><img src="facebook.svg" alt="" loading="lazy"></a>
+        <a href="https://www.youtube.com/@revauniversity_official" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"><img src="youtube.svg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/revauniversity_online" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><img src="instagram.svg" alt="" loading="lazy"></a>
+        <a href="https://www.linkedin.com/in/reva-online-1426b1448" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><img src="linkden.svg" alt="" loading="lazy"></a>
       </div>
     </div>
     <div>
       <h2>Programmes</h2>
       <h3>Postgraduate</h3>
       <ul>
-        <li><a href="mca.html">MCA</a></li>
+        <li><a href="mba.html">MBA</a></li>
 {mba}
+        <li><a href="mca.html">MCA</a></li>
       </ul>
       <h3>Undergraduate</h3>
       <ul><li><a href="bca.html">BCA</a></li><li><a href="bba.html">BBA – Finance and Banking</a></li></ul>
@@ -481,22 +458,26 @@ def footer():
     <div>
       <h2>Admissions</h2>
       <ul>
-        <li><a href="#" class="js-enquire">Apply Now</a></li>
-        <li><a href="#" class="js-enquire">Talk to a counsellor</a></li>
-        <li><a href="#" class="js-enquire">Request a callback</a></li>
+        <li><button type="button" class="js-enquire">Apply Now</button></li>
+        <li><button type="button" class="js-enquire">Talk to a counsellor</button></li>
       </ul>
     </div>
   </div>
   <div class="container f-bottom">
     <span>© 2026 REVA University Online. All rights reserved.</span>
+    <ul>
+      <li>{official("privacy-policy", "Privacy Policy")}</li>
+      <li>{official("terms-conditions", "Terms &amp; Conditions")}</li>
+      <li>{official("mandatory-disclosures", "Mandatory Disclosures")}</li>
+    </ul>
     <span><b>Official Partner of REVA University</b></span>
   </div>
 </footer>
 
-<div class="m-bar" id="mbar">
-  <a href="#" class="btn btn-line js-enquire">Talk to a counsellor</a>
-  <a href="#" class="btn btn-red js-enquire">Apply Now</a>
-</div>
+<aside class="m-bar" id="mbar" aria-label="Enquire">
+  <button type="button" class="btn btn-line js-enquire">Talk to a counsellor</button>
+  <button type="button" class="btn btn-red js-enquire">Apply Now</button>
+</aside>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">
@@ -791,10 +772,9 @@ def programme_page(key, d):
 
     body = f'''<body data-prog="{code}">
 {SKIP_LINK}
-{chrome_top()}
+{chrome_top(key)}
 <main id="main">
 <section class="p-hero" id="top">
-  {brand()}
   <div class="bg"></div>
   <img class="knot" src="Banner-logo-gradint.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="container p-hero-grid">
@@ -960,7 +940,6 @@ def inject_card_eligibility(body):
 def home_page():
     body = (ROOT / "home.html").read_text()
     body = inject_card_eligibility(body)
-    body = body.replace('<section class="hero grid-dark" id="top">', '<section class="hero grid-dark" id="top">\n  ' + brand(), 1)
     # CTA + footer come from templates
     i = body.find('<!-- ============ CTA ============ -->')
     if i != -1:
@@ -1058,7 +1037,6 @@ def not_found_page():
 <main id="main">
   <section class="nf">
     <div class="container">
-      <a href="/" class="nf-logo" aria-label="REVA University Online"><img src="/reva-logo-white.svg" alt="REVA University Online" loading="lazy"></a>
       <h1>This page does not exist</h1>
       <p class="lead">The link may be out of date, or the address mistyped. The programmes below are a good place to start.</p>
       <div class="nf-btns">

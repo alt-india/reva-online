@@ -33,117 +33,44 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site-chrome">
-<nav aria-label="Main navigation">
-<button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="true"><span></span><span></span><span></span></button>
-<div class="scrim" id="scrim"></div>
-<ul class="side-nav" id="sideNav">
-  <li data-panel="programmes"><button class="tab" aria-expanded="false">Programmes <span class="plus"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg></span></button></li>
-  <li data-panel="admissions"><button class="tab" aria-expanded="false">Admissions <span class="plus"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg></span></button></li>
-  <li data-panel="about"><button class="tab" aria-expanded="false">About Us <span class="plus"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg></span></button></li>
-  <li data-panel="apply"><button class="tab" aria-expanded="false">Apply Now <span class="plus"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg></span></button></li>
-  <li data-panel="contact"><button class="tab" aria-expanded="false">Contact <span class="plus"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg></span></button></li>
-</ul>
-
-<div class="mega" id="mega" aria-hidden="true">
-  <div class="container">
-    <div class="mega-top">
-      <a href="/"><img src="Reva-logo.svg" alt="REVA University Online" loading="lazy" width="287" height="37"></a>
-      <button class="mega-close" id="megaClose">Close <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
-    </div>
-    <div class="mega-grid">
-      <div class="mega-nav">
-        <p class="mega-col-h">Navigate</p>
-        <button data-panel="programmes"><b>Programmes</b><small>MBA, MCA, BBA and BCA</small></button>
-        <button data-panel="admissions"><b>Admissions</b><small>How to apply</small></button>
-        <button data-panel="about"><b>About</b><small>Who we are</small></button>
-        <button data-panel="student"><b>Student Corner</b><small>Calendar and LMS</small></button>
-        <button data-panel="resources"><b>Resources</b><small>Blogs and news</small></button>
-        <button data-panel="contact"><b>Support</b><small>Talk to a counsellor</small></button>
-      </div>
-      <div>
-        <div class="panel" data-panel="programmes">
-          <div class="levels">
-            <p class="mega-col-h" style="margin-left:0">Browse by Level</p>
-            <button class="on" data-level="pg"><b>Postgraduate</b><small>Programmes</small></button>
-            <button data-level="ug"><b>Undergraduate</b><small>Programmes</small></button>
-          </div>
-          <div class="avail">
-            <p class="mega-col-h" style="margin-left:0">Available</p>
-            <div class="list on" data-level="pg"><a href="mca.html" data-img="MCA2.webp" data-meta="MCA · 2 Years · Online" data-title="Master of Computer Applications" data-desc="An AICTE-approved MCA for careers in software, AI and technology.">MCA</a><a href="mba.html#finance-business-analytics" data-img="MBA-Finance-and-Business-Analytics.webp" data-meta="MBA · 2 Years · Online" data-title="MBA – Finance and Business Analytics" data-desc="Financial decision-making combined with Python, SQL and predictive analytics."><span>MBA</span>Finance and Business Analytics</a><a href="mba.html#finance-human-resource" data-img="MBA-Finance-and-HR.webp" data-meta="MBA · 2 Years · Online" data-title="MBA – Finance and Human Resource" data-desc="Finance combined with talent management, employment law and people analytics."><span>MBA</span>Finance and Human Resource</a><a href="mba.html#finance-international-business" data-img="MBA-Finance-and-International-Business.webp" data-meta="MBA · 2 Years · Online" data-title="MBA – Finance and International Business" data-desc="Finance combined with export-import management, trade policy and global marketing."><span>MBA</span>Finance and International Business</a><a href="mba.html#finance-marketing" data-img="MBA-Finance-and-Marketing.webp" data-meta="MBA · 2 Years · Online" data-title="MBA – Finance and Marketing" data-desc="Finance combined with brand management, consumer behaviour and marketing analytics."><span>MBA</span>Finance and Marketing</a><a href="mba.html#finance-operations-management" data-img="MBA-Finance-and-Operations-Management.webp" data-meta="MBA · 2 Years · Online" data-title="MBA – Finance and Operations Management" data-desc="Finance combined with operations strategy, quality management and supply chains."><span>MBA</span>Finance and Operations Management</a><a href="mba.html#hr-marketing" data-img="MBA-HR-and-Marketing.webp" data-meta="MBA · 2 Years · Online" data-title="MBA – Human Resource and Marketing" data-desc="Talent management and people analytics combined with branding and consumer behaviour."><span>MBA</span>Human Resource and Marketing</a></div>
-            <div class="list" data-level="ug"><a href="bca.html" data-img="Bachelor-of-Computer-Applications.webp" data-meta="BCA · 3 Years · Online" data-title="Bachelor of Computer Applications" data-desc="Programming, web and mobile development, cloud computing and machine learning.">BCA</a><a href="bba.html" data-img="BBA-Finance-and-Banking.webp" data-meta="BBA · 3 Years · Online" data-title="BBA – Finance and Banking" data-desc="Business fundamentals with specialist courses in banking and finance from Semester 3."><span>BBA</span>Finance and Banking</a></div>
-          </div>
-          <div class="preview" id="pPreview">
-            <div class="pimg"><img src="MCA2.webp" alt="" loading="lazy" width="388" height="241"></div>
-            <div><div class="pmeta"></div><p class="ptitle"></p><p></p><a href="mca.html" class="btn btn-red">Explore programme</a></div>
-          </div>
+<header class="site-header" id="siteHeader">
+<nav class="container nav-bar" aria-label="Main">
+  <a href="/" class="logo"><img src="Reva-logo.svg" alt="REVA University Online, home" width="287" height="37" loading="lazy"></a>
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <div class="menu" id="menu">
+    <ul class="nav-list">
+      <li class="wide"><button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-programmes">Programmes<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+        <div class="drop" id="nav-programmes" hidden><div class="container degs">
+        <div class="degs-pg">
+          <p class="drop-h">Postgraduate</p>
+          <div class="deg"><a class="deg-a" href="mba.html"><b>MBA</b><span>Master of Business Administration</span><small>24 months · ₹1,40,000 total fee</small></a><p class="deg-h">Specialisations</p><ul class="deg-specs"><li><a href="mba.html#finance-business-analytics">Finance and Business Analytics</a></li><li><a href="mba.html#finance-human-resource">Finance and Human Resource</a></li><li><a href="mba.html#finance-international-business">Finance and International Business</a></li><li><a href="mba.html#finance-marketing">Finance and Marketing</a></li><li><a href="mba.html#finance-operations-management">Finance and Operations Management</a></li><li><a href="mba.html#hr-marketing">Human Resource and Marketing</a></li></ul></div>
+          <div class="deg"><a class="deg-a" href="mca.html"><b>MCA</b><span>Master of Computer Applications</span><small>24 months · ₹1,40,000 total fee</small></a></div>
         </div>
-        
-      <div class="panel simple" data-panel="admissions">
-        <div class="links"><a href="#" class="js-enquire">Apply Now</a>
-<a href="/#admissions">Admission Process</a>
-<a href="/#programmes">Eligibility</a></div>
-        <div class="preview">
-          <div class="pimg"><img src="admission-featured.webp" alt="" loading="lazy" width="566" height="308"></div>
-          <div><p class="ptitle">Admissions, explained plainly.</p><p>Check your eligibility, see the six steps, or ask a counsellor.</p><a href="#" class="btn btn-red js-enquire">Apply Now <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+        <div class="degs-ug">
+          <p class="drop-h">Undergraduate</p>
+          <div class="deg"><a class="deg-a" href="bba.html"><b>BBA</b><span>Bachelor of Business Administration</span><small>36 months · ₹1,30,000 total fee</small></a></div>
+          <div class="deg"><a class="deg-a" href="bca.html"><b>BCA</b><span>Bachelor of Computer Applications</span><small>36 months · ₹1,30,000 total fee</small></a></div>
         </div>
-      </div>
-        
-      <div class="panel simple" data-panel="about">
-        <div class="links"><a href="/#why">About REVA Online</a>
-<a href="/#why">Why REVA Online</a>
-<a href="/#top">Recognition &amp; Accreditation</a>
-<a href="/#certifications">AI Certifications</a></div>
-        <div class="preview">
-          <div class="pimg"><img src="REVA_about_new.webp" alt="" loading="lazy" width="561" height="256"></div>
-          <div><p class="ptitle">Degrees you can study alongside work.</p><p>REVA Online offers REVA University's MBA, MCA, BBA and BCA degrees online.</p><a href="/#why" class="btn btn-red ">About REVA Online <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
-        </div>
-      </div>
-        
-      <div class="panel simple" data-panel="student">
-        <div class="links"><a href="https://online.reva.edu.in/academic-calendar" target="_blank" rel="noopener">Academic Calendar</a>
-<a href="https://online.reva.edu.in/student-corner" target="_blank" rel="noopener">LMS Access</a>
-<a href="https://online.reva.edu.in/examinations" target="_blank" rel="noopener">Examinations</a>
-<a href="https://online.reva.edu.in/grievance-redressal" target="_blank" rel="noopener">Grievance Redressal</a>
-<a href="https://online.reva.edu.in/explore-referal-policy" target="_blank" rel="noopener">Referral Policy</a></div>
-        <div class="preview">
-          <div class="pimg"><img src="student-corner-featured.webp" alt="" loading="lazy" width="560" height="315"></div>
-          <div><p class="ptitle">For current students.</p><p>The academic calendar, learning management system (LMS), examinations and grievance redressal are on the university's site.</p><a href="#" class="btn btn-red js-enquire">Talk to a counsellor <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
-        </div>
-      </div>
-        
-      <div class="panel simple" data-panel="resources">
-        <div class="links"><a href="https://online.reva.edu.in/blog" target="_blank" rel="noopener">Blogs</a>
-<a href="https://online.reva.edu.in/news" target="_blank" rel="noopener">News</a>
-<a href="https://online.reva.edu.in/mandatory-disclosures" target="_blank" rel="noopener">Mandatory Disclosures</a>
-<a href="https://online.reva.edu.in/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
-<a href="https://online.reva.edu.in/terms-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a></div>
-        <div class="preview">
-          <div class="pimg"><img src="resource-featured.webp" alt="" loading="lazy" width="560" height="315"></div>
-          <div><p class="ptitle">Blogs, news and policies.</p><p>Articles, announcements and official disclosures from REVA University Online.</p><a href="#" class="btn btn-red js-enquire">Talk to a counsellor <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
-        </div>
-      </div>
-        
-      <div class="panel simple" data-panel="contact">
-        <div class="links"><a href="#" class="js-enquire">Request a callback</a>
-<a href="#" class="js-enquire">Talk to a counsellor</a>
-<a href="/#faq">Help &amp; FAQs</a></div>
-        <div class="preview">
-          <div class="pimg"><img src="support-featured.webp" alt="" loading="lazy" width="560" height="316"></div>
-          <div><p class="ptitle">Talk to an admissions counsellor.</p><p>Ask about programmes, eligibility, fees or the admission process.</p><a href="#" class="btn btn-red js-enquire">Talk to a counsellor <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
-        </div>
-      </div>
-      </div>
-    </div>
+        </div></div></li>
+      <li class="slim"><button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-admissions">Admissions<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+        <div class="drop" id="nav-admissions" hidden><ul><li><a href="/#admissions">Admission Process</a></li><li><a href="/#programmes">Eligibility</a></li><li><button type="button" class="js-enquire">Apply Now</button></li></ul></div></li>
+      <li class="slim"><button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-about">About<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+        <div class="drop" id="nav-about" hidden><ul><li><a href="/#why">About REVA Online</a></li><li><a href="/#top">Recognition &amp; Accreditation</a></li><li><a href="/#certifications">AI Certifications</a></li></ul></div></li>
+      <li class="slim"><button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-student">Student Corner<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+        <div class="drop" id="nav-student" hidden><ul><li><a href="https://online.reva.edu.in/student-corner" target="_blank" rel="noopener">LMS Access<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://online.reva.edu.in/academic-calendar" target="_blank" rel="noopener">Academic Calendar<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://online.reva.edu.in/examinations" target="_blank" rel="noopener">Examinations<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://online.reva.edu.in/grievance-redressal" target="_blank" rel="noopener">Grievance Redressal<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://online.reva.edu.in/explore-referal-policy" target="_blank" rel="noopener">Referral Policy<span class="vh"> (opens in a new tab)</span></a></li></ul></div></li>
+      <li class="slim"><button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-resources">Resources<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+        <div class="drop" id="nav-resources" hidden><ul><li><a href="https://online.reva.edu.in/blog" target="_blank" rel="noopener">Blogs<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://online.reva.edu.in/news" target="_blank" rel="noopener">News<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://online.reva.edu.in/mandatory-disclosures" target="_blank" rel="noopener">Mandatory Disclosures<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://online.reva.edu.in/privacy-policy" target="_blank" rel="noopener">Privacy Policy<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://online.reva.edu.in/terms-conditions" target="_blank" rel="noopener">Terms &amp; Conditions<span class="vh"> (opens in a new tab)</span></a></li></ul></div></li>
+      <li class="slim"><button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-contact">Support<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+        <div class="drop" id="nav-contact" hidden><ul><li><button type="button" class="js-enquire">Talk to a counsellor</button></li><li><a href="/#faq">Help &amp; FAQs</a></li><li><a href="tel:+918951960141">Call +91 89519 60141</a></li></ul></div></li>
+    </ul>
+    <button type="button" class="btn btn-red js-enquire">Apply Now</button>
   </div>
-</div>
 </nav>
 </header>
 
 <main id="main">
 <!-- ============ HERO ============ -->
 <section class="hero grid-dark" id="top">
-  <div class="brand"><div class="container"><a href="/" class="logo" aria-label="REVA University Online"><img src="Reva-logo.svg" alt="REVA University Online" loading="lazy" width="287" height="37"></a></div></div>
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="kicker">UGC-entitled · NAAC A+ · Online degrees</p>
@@ -386,25 +313,26 @@
       <div class="f-row"><img src="location.svg" alt="" loading="lazy" width="20" height="20"><span>Rukmini Knowledge Park, Kattigenahalli, Yelahanka, Bangalore, Karnataka, India, 560 064</span></div>
       <div class="f-row"><img src="calling.svg" alt="" loading="lazy" width="20" height="20"><a href="tel:+918951960141">+91 89519 60141</a></div>
       <div class="f-row"><img src="mail.svg" alt="" loading="lazy" width="20" height="20"><a href="mailto:admissions@revaonline.in">admissions@revaonline.in</a></div>
-      <h2 style="margin:22px 0 0">Follow Us</h2>
+      <h2 class="f-follow">Follow us</h2>
       <div class="f-social">
-        <a href="https://www.facebook.com/REVAUniversityofficial/" target="_blank" rel="noopener" aria-label="Facebook"><img src="facebook.svg" alt="" loading="lazy" width="12" height="19"></a>
-        <a href="https://www.youtube.com/@revauniversity_official" target="_blank" rel="noopener" aria-label="YouTube"><img src="youtube.svg" alt="" loading="lazy" width="19" height="15"></a>
-        <a href="https://www.instagram.com/revauniversity_online" target="_blank" rel="noopener" aria-label="Instagram"><img src="instagram.svg" alt="" loading="lazy" width="15" height="15"></a>
-        <a href="https://www.linkedin.com/in/reva-online-1426b1448" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="linkden.svg" alt="" loading="lazy" width="16" height="15"></a>
+        <a href="https://www.facebook.com/REVAUniversityofficial/" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)"><img src="facebook.svg" alt="" loading="lazy" width="12" height="19"></a>
+        <a href="https://www.youtube.com/@revauniversity_official" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"><img src="youtube.svg" alt="" loading="lazy" width="19" height="15"></a>
+        <a href="https://www.instagram.com/revauniversity_online" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><img src="instagram.svg" alt="" loading="lazy" width="15" height="15"></a>
+        <a href="https://www.linkedin.com/in/reva-online-1426b1448" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><img src="linkden.svg" alt="" loading="lazy" width="16" height="15"></a>
       </div>
     </div>
     <div>
       <h2>Programmes</h2>
       <h3>Postgraduate</h3>
       <ul>
-        <li><a href="mca.html">MCA</a></li>
+        <li><a href="mba.html">MBA</a></li>
         <li><a href="mba.html#finance-business-analytics">MBA – Finance and Business Analytics</a></li>
         <li><a href="mba.html#finance-human-resource">MBA – Finance and Human Resource</a></li>
         <li><a href="mba.html#finance-international-business">MBA – Finance and International Business</a></li>
         <li><a href="mba.html#finance-marketing">MBA – Finance and Marketing</a></li>
         <li><a href="mba.html#finance-operations-management">MBA – Finance and Operations Management</a></li>
         <li><a href="mba.html#hr-marketing">MBA – Human Resource and Marketing</a></li>
+        <li><a href="mca.html">MCA</a></li>
       </ul>
       <h3>Undergraduate</h3>
       <ul><li><a href="bca.html">BCA</a></li><li><a href="bba.html">BBA – Finance and Banking</a></li></ul>
@@ -421,22 +349,26 @@
     <div>
       <h2>Admissions</h2>
       <ul>
-        <li><a href="#" class="js-enquire">Apply Now</a></li>
-        <li><a href="#" class="js-enquire">Talk to a counsellor</a></li>
-        <li><a href="#" class="js-enquire">Request a callback</a></li>
+        <li><button type="button" class="js-enquire">Apply Now</button></li>
+        <li><button type="button" class="js-enquire">Talk to a counsellor</button></li>
       </ul>
     </div>
   </div>
   <div class="container f-bottom">
     <span>© 2026 REVA University Online. All rights reserved.</span>
+    <ul>
+      <li><a href="https://online.reva.edu.in/privacy-policy" target="_blank" rel="noopener">Privacy Policy<span class="vh"> (opens in a new tab)</span></a></li>
+      <li><a href="https://online.reva.edu.in/terms-conditions" target="_blank" rel="noopener">Terms &amp; Conditions<span class="vh"> (opens in a new tab)</span></a></li>
+      <li><a href="https://online.reva.edu.in/mandatory-disclosures" target="_blank" rel="noopener">Mandatory Disclosures<span class="vh"> (opens in a new tab)</span></a></li>
+    </ul>
     <span><b>Official Partner of REVA University</b></span>
   </div>
 </footer>
 
-<div class="m-bar" id="mbar">
-  <a href="#" class="btn btn-line js-enquire">Talk to a counsellor</a>
-  <a href="#" class="btn btn-red js-enquire">Apply Now</a>
-</div>
+<aside class="m-bar" id="mbar" aria-label="Enquire">
+  <button type="button" class="btn btn-line js-enquire">Talk to a counsellor</button>
+  <button type="button" class="btn btn-red js-enquire">Apply Now</button>
+</aside>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">

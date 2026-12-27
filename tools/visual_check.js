@@ -30,7 +30,7 @@ const WIDTHS = (process.env.WIDTHS || '320,360,390,430,768,1024,1280,1440,1920')
           const cs = getComputedStyle(el);
           if (cs.display === 'none' || cs.visibility === 'hidden') return;
           // Elements deliberately parked off-canvas (slide-out nav, skip link).
-          if (el.closest('.side-nav, .mega, .modal, .skip-link')) return;
+          if (el.closest('.modal, .skip-link')) return;
           // Decorative glow and the logo marquee are meant to run past the edge.
           if (el.closest('.track, .glow')) return;
           // Content inside a horizontal scroller is reachable by scrolling it.
