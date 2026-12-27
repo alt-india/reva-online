@@ -850,6 +850,12 @@ def vercel_config():
     else:
         cfg = {
             "routes": [
+                # robots.txt must stay readable: the holding page carries a
+                # noindex meta tag, but a crawler that cannot fetch robots.txt
+                # gets no directive at all. Belt and braces while unapproved.
+                {"src": "/robots.txt", "dest": "/robots.txt"},
+                # The lead function keeps working so it needs no reconfiguring
+                # on restore. It receives nothing while no page is reachable.
                 {"src": "/api/(.*)", "dest": "/api/$1"},
                 {"src": "/(.*)", "dest": "/holding.html"},
             ]
