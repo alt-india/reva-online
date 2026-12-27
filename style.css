@@ -479,8 +479,7 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
 .about-grid .spec-list{margin:26px 0 30px}
 .about-img{border-radius:var(--r-lg);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
 .about-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
-/* this photo has rounded corners in the file, so it is enlarged past them */
-body[data-prog="BBA"] .about-img img{object-position:left center;transform:scale(1.08)}
+body[data-prog="BBA"] .about-img img{object-position:left center}
 .curr{margin-top:36px}
 .sem{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;transition:border-color .25s,box-shadow .25s}
 .sem:first-child{border-top:1px solid var(--line)}

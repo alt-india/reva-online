@@ -650,7 +650,7 @@ PROGRAMMES = {
     desc="A three-year online BBA in Finance and Banking, covering accounting, economics, marketing and business law alongside banking courses.",
     student="bba_reva_student.webp", microsoft=False, spec_chip="BBA – Finance and Banking",
     duration=("36 Months", "6 Sem"), elig=("10+2", "/ equivalent qualification"), fee="₹1,30,000",
-    about_h='What you study <em>in the BBA</em>', about_img="BBA-Finance-and-Banking.webp",
+    about_h='What you study <em>in the BBA</em>', about_img="about-bba-finance.webp",
     about=["Banking Management", "International Banking Operations", "Corporate Banking", "Banking Technology & Operations", "Investment Banking", "Banking Regulation & Risk Management"],
     curr_intro="Six semesters. Banking and finance specialisation courses start in Semester 3 and continue to Semester 6.",
     sems=[
@@ -1136,7 +1136,7 @@ def vercel_config():
 # files, so the build gives the same bytes with or without the images present.
 # When the image is present the build checks it against this table.
 IMG_SIZES = {
-    "BBA-Finance-and-Banking.webp": (388, 241),
+    "about-bba-finance.webp": (360, 222),
     "about-bba.webp": (494, 324),
     "about-bca.webp": (494, 324),
     "about-mba.webp": (494, 324),
