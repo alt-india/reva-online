@@ -799,10 +799,73 @@ def sitemap_xml():
     )
 
 
+def holding_page():
+    """Minimal page served on every path while awaiting university approval.
+
+    Deliberately says nothing about programmes, fees or recognition: an
+    unapproved site should not make claims, and this is reachable by anyone who
+    types the domain.
+    """
+    return """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>REVA University Online</title>
+<style>
+  :root{color-scheme:light}
+  body{margin:0;min-height:100dvh;display:grid;place-items:center;
+       font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
+       background:#F7F5F3;color:#121212;padding:24px}
+  main{max-width:420px;text-align:center}
+  h1{font-size:19px;font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
+  p{margin:0;color:#6B6B6B;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <h1>REVA University Online</h1>
+  <p>This site is not yet available.</p>
+</main>
+</body>
+</html>
+"""
+
+
+def vercel_config():
+    """Route configuration.
+
+    While APPROVED_FOR_PUBLIC is False, every path is served the holding page,
+    so no part of the site is reachable even by direct URL. `routes` is used
+    rather than `rewrites` because routes are evaluated before the filesystem;
+    a rewrite would be bypassed by the static files it is meant to mask.
+
+    /api/ is excluded so the lead function keeps working and does not need
+    reconfiguring on restore. It receives nothing while no page is reachable.
+    """
+    import json as _json
+    if APPROVED_FOR_PUBLIC:
+        cfg = {"cleanUrls": False, "trailingSlash": False}
+    else:
+        cfg = {
+            "routes": [
+                {"src": "/api/(.*)", "dest": "/api/$1"},
+                {"src": "/(.*)", "dest": "/holding.html"},
+            ]
+        }
+    return _json.dumps(cfg, indent=2) + "\n"
+
+
 if __name__ == "__main__":
     (ROOT / "index.html").write_text(home_page())
     for k, d in PROGRAMMES.items():
         (ROOT / f"{k}.html").write_text(programme_page(k, d))
     (ROOT / "robots.txt").write_text(robots_txt())
     (ROOT / "sitemap.xml").write_text(sitemap_xml())
-    print("built:", "index.html", *[f"{k}.html" for k in PROGRAMMES], "robots.txt", "sitemap.xml")
+    (ROOT / "holding.html").write_text(holding_page())
+    (ROOT / "vercel.json").write_text(vercel_config())
+    state = "PUBLIC" if APPROVED_FOR_PUBLIC else "HOLDING (not publicly visible)"
+    print("built:", "index.html", *[f"{k}.html" for k in PROGRAMMES],
+          "robots.txt", "sitemap.xml", "holding.html", "vercel.json")
+    print("state:", state)
