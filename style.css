@@ -664,6 +664,8 @@ footer li a:hover{color:var(--red)}
   .modal{padding:14px}
   .sheet{padding:30px 20px 24px;border-radius:20px}
   #lead .field{margin-bottom:18px}
+  /* iOS zooms the page when a field with text under 16px takes focus */
+  .field .phone-box select.cc{font-size:16px;width:106px;max-width:106px}
 }
 
 /* Eligibility and total-fee clarity on programme cards (issue #9).
@@ -716,6 +718,7 @@ footer li a:hover{color:var(--red)}
 /* Narrow phones: the seats badge and the MBA card were wider than the screen. */
 @media (max-width:400px){
   .adm-open{width:auto;max-width:100%;flex-wrap:wrap;justify-content:center;font-size:13px;padding:8px 12px}
+  .sheet h3{font-size:20px} /* clears the close button */
   .mba>*{min-width:0}
   .mba-body{padding:24px 18px}
 }

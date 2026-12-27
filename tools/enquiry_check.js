@@ -216,7 +216,7 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
           .find(x => x && x.classList.contains('err'));
         const box = err && err.getBoundingClientRect(), sheet = document.querySelector('.sheet').getBoundingClientRect();
         return { invalid: el.getAttribute('aria-invalid') === 'true', message: err && !err.hidden ? err.textContent : '',
-          focused: document.activeElement === el, inView: !!box && box.top >= sheet.top && box.bottom <= sheet.bottom };
+          focused: document.activeElement === el, inView: !!box && box.bottom <= sheet.bottom && (el.closest('.consent') || el.closest('.field').querySelector('label')).getBoundingClientRect().top >= sheet.top };
       }, id);
       const events = () => page.evaluate(() => window.events.splice(0).filter(e => e.name === 'enquiry_invalid').map(e => e.field).join());
 
@@ -361,15 +361,16 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
 
     // ---------------------------------------------------------- attribution across pages
     {
+      // An http referrer, because Chrome withholds an https one from a local http page.
       const s = await open(size, 'index.html?utm_source=google&utm_campaign=mba-dec&gclid=g1&token=private',
-        { referer: 'https://www.google.com/search?q=private' }), { page } = s;
+        { referer: 'http://www.google.com/search?q=private' }), { page } = s;
       await page.goto(BASE + '/mca.html', { referer: BASE + '/index.html' });
       await openForm(page);
       await fill(page);
       await submit(page);
       await settled(page);
       const a = s.sent[0];
-      check(a.utm_source === 'google' && a.utm_campaign === 'mba-dec' && a.gclid === 'g1' && a.referrer === 'https://www.google.com'
+      check(a.utm_source === 'google' && a.utm_campaign === 'mba-dec' && a.gclid === 'g1' && a.referrer === 'http://www.google.com'
         && !JSON.stringify(a).includes('private'), at('campaign and referrer survive a page change'), a);
       await page.goto(BASE + '/bba.html?utm_source=meta');
       const saved = await page.evaluate(() => sessionStorage.getItem('reva_attribution'));

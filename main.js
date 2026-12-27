@@ -25,6 +25,9 @@ const mbar = $('#mbar'), side = $('#sideNav'), toggle = $('#menuToggle'), scrim 
 let userToggled = false;
 const setTabs = open => {
   side.classList.toggle('closed', !open);
+  // Closed tabs are only moved off screen. Without this their empty list still
+  // took taps meant for buttons under it, and the tabs could still take focus.
+  side.inert = !open;
   toggle.setAttribute('aria-expanded', open);
   scrim.classList.toggle('show', open && isMobile() && !mega.classList.contains('show'));
 };
@@ -163,7 +166,7 @@ const closeModal = () => {
   if (modalOpener) {
     // If a menu held the opener, it closed behind the form. The menu button is
     // still on screen, so focus goes there instead.
-    if (!modalOpener.closest('.mega, .side-nav.closed')) modalOpener.focus({ preventScroll: true });
+    if (!modalOpener.closest('.mega')) modalOpener.focus({ preventScroll: true });
     if (document.activeElement !== modalOpener) toggle.focus({ preventScroll: true });
   }
   modalOpener = null;
@@ -420,7 +423,9 @@ $('#lead').addEventListener('submit', async e => {
   const bad = invalidFields();
   if (bad.length) {
     bad.forEach(el => track('enquiry_invalid', { field: el === ccMore ? 'country' : el.id }));
-    bad[0].focus();
+    // Centre the whole field, so its label and message are both visible.
+    bad[0].focus({ preventScroll: true });
+    bad[0].closest('.field, .consent').scrollIntoView({ block: 'center' });
     return;
   }
   if (retrying) $('#leadSubmit').focus();   // "Try again" has just been hidden
