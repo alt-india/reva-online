@@ -732,7 +732,7 @@ def programme_page(key, d):
       <p class="kicker">FAQ</p>
       <h2>Frequently Asked <em>Questions</em></h2>
       <p class="lead">Find answers to common questions about admissions, learning, examinations, and programme eligibility.</p>
-      <a href="#" class="faq-help js-enquire"><img src="footerfaq.webp" alt="" loading="lazy"><div><b>Talk to a counsellor</b><span>Request a free call back</span></div></a>
+      <a href="#" class="faq-help js-enquire"><img src="calling.svg" alt="" loading="lazy"><div><b>Talk to a counsellor</b><span>Request a free call back</span></div></a>
     </div>
     <div class="rv">{faqs}</div>
   </div>
@@ -754,7 +754,7 @@ def inject_card_eligibility(body):
         crit = " ".join(x for x in d["elig"] if x).strip()
         if not crit:
             continue
-        marker = f'href="{key}.html" class="btn btn-red btn-sm"'
+        marker = f'href="{key}.html" class="btn btn-line btn-sm"'
         i = body.find(marker)
         if i == -1:
             continue                      # MBA is the featured card, handled below
