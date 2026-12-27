@@ -115,13 +115,14 @@ section>.container{position:relative;z-index:1}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
 .card:hover{transform:translateY(-6px);border-color:#E9C9C8;box-shadow:0 30px 60px -30px rgba(226,42,39,.28)}
 .card .img{aspect-ratio:16/9;overflow:hidden;background:var(--cream-2)}
-.card .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.card:hover .img img{transform:scale(1.05)}
+.card .img img{width:100%;height:100%;object-fit:cover;transform:scale(1.03);transition:transform .6s var(--ease)}
+.card:hover .img img{transform:scale(1.07)}
 .card .body{padding:24px 22px 22px;display:flex;flex-direction:column;flex:1}
 .card h4,.card h3{font-size:19px;line-height:1.25;margin-bottom:10px;text-wrap:balance}
 .card p{font-size:15px;color:var(--muted);margin-bottom:18px}
 .card .meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
-.card .meta span{flex-basis:100%;font-size:14px;color:var(--muted)}
+.card .meta .fee-note,.card .meta span{flex-basis:100%}
+.card .meta span{margin-top:8px;font-size:14px;color:var(--muted)}
 .card .meta b{font-size:20px;letter-spacing:-.01em}
 .counsel{margin-top:56px;border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 40px;display:flex;justify-content:space-between;align-items:center;gap:24px;background:#fff;flex-wrap:wrap}
 .counsel small{font-size:14px;color:var(--muted)}
@@ -136,7 +137,7 @@ section>.container{position:relative;z-index:1}
 .step .ic img{width:26px;height:26px}
 .step .ic::after{content:attr(data-n);position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
 .step h4,.step h3{font-size:16px;line-height:1.25;margin-bottom:6px;text-wrap:balance}
-.step p{font-size:14px;line-height:1.5;color:var(--muted);text-wrap:balance}
+.step p{font-size:14px;line-height:1.5;color:var(--muted);text-wrap:pretty}
 
 /* ---------- benefits ---------- */
 .benefits{background:var(--cream);border-top:1px solid var(--line)}
@@ -176,9 +177,9 @@ details{border-bottom:1px solid var(--line)}
 details:first-child{border-top:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:600;font-size:16px;transition:color .2s}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .3s var(--ease)}
+summary::after{content:"";flex:none;width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;margin-right:4px;transform:translateY(-3px) rotate(45deg);transition:transform .3s var(--ease)}
 details[open] summary{color:var(--red)}
-details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
 details p{color:var(--muted);font-size:15px;padding:0 0 22px;max-width:640px}
 
 /* ---------- final CTA ---------- */
@@ -271,7 +272,8 @@ footer li a:hover{color:var(--red)}
   .m-bar.show{transform:none}
   .m-bar .btn{flex:1;padding:15px 10px}
   footer{padding-bottom:84px}
-  .logos.partners{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .logos.partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px}
+  .logos.partners img{max-width:100%}
 }
 @media (max-width:900px){
   .hero{padding-top:84px}
@@ -287,15 +289,23 @@ footer li a:hover{color:var(--red)}
   .hero-copy{padding-bottom:0}
 }
 @media (max-width:560px){
+  section{padding:56px 0}
   h2{font-size:28px}
   .hero h1{font-size:34px}
   .hero .sub{font-size:16px}
   .hero-meta div{padding:0 16px}
   .hero-meta b{font-size:26px}
   .hero-meta small{font-size:13px}
-  .head{margin-bottom:34px}
+  .head{margin-bottom:28px}
+  .hero-visual{max-height:400px;overflow:hidden}
+  .logo-band{padding:36px 0 40px}
+  .counsel{margin-top:24px}
+  .ben-grid,.faq-grid{gap:28px}
+  .cert-grid{gap:16px;margin-top:32px}
+  .cert{display:grid;grid-template-columns:48px 1fr;column-gap:18px;padding:22px 20px}
+  .cert-ic{grid-row:1/4;margin:0}
   .spec-list{grid-template-columns:1fr}
-  .logos{grid-template-columns:1fr 1fr}
+  .logos{grid-template-columns:1fr 1fr;gap:24px}
   .steps{grid-template-columns:1fr;gap:26px;padding-top:0}
   .step{display:grid;grid-template-columns:56px 1fr;column-gap:20px;text-align:left;padding:0}
   .step .ic{grid-row:1/3;width:56px;height:56px;margin:0}
