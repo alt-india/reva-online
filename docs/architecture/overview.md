@@ -25,7 +25,7 @@ student's browser --POST /api/lead--> api/lead.js --POST--> Google Apps Script (
 | `api/lead.js` | The only server code |
 | `tools/`, `docs/`, `.claude/` | Checks, documents and agent files. `.vercelignore` keeps them out of deployments |
 
-Vercel builds nothing. The browser also loads Plus Jakarta Sans from Google Fonts.
+Vercel builds nothing. Plus Jakarta Sans is self-hosted in two WOFF2 files, so pages load nothing from other hosts.
 
 ## Two states, two branches
 | | `main` | `review` |
