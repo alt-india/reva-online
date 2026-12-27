@@ -19,11 +19,13 @@ It opens only for someone logged in to our Vercel account. `onlinereva.in` shows
       stay deleted, or the preview shows the holding page. `build.py` deletes it, but the
       deletion still has to be staged.
 - [ ] `python3 tools/smoke_test.py` passes before the merge is committed and pushed.
-- [ ] `git fetch origin && git diff --stat origin/main origin/review` lists only `build.py`,
-      `robots.txt` and `vercel.json`. The six pages also appear if an analytics ID is set.
+- [ ] Read all of `git fetch origin && git diff origin/main origin/review`. The only differences
+      are the switch line in `build.py`, `robots.txt`, the deleted `vercel.json`, and the
+      analytics snippet if an ID is set. A list of file names is not enough.
 - [ ] Checks pass on `review`, and Vercel reports success for that commit:
       `gh api repos/alt-india/reva-online/commits/$(git rev-parse origin/review)/status --jq '.state'`
-- [ ] **Freeze.** Nothing more goes to `review` until the presentation is over.
+- [ ] **Freeze.** Nothing more goes to `review` until the presentation is over. Write down the
+      full SHA from `git rev-parse origin/review`. Going live needs it.
 
 The conflict was found with `git merge-tree` on `c2e2d75` and `af7ff03`, which changes no
 branch. The full sync was not rehearsed.
@@ -52,8 +54,8 @@ Say plainly:
 - We have no visitor numbers or results to show yet.
 
 Ask for:
-- [ ] Approval, or a list of changes. Write down who approved, when, and which version
-      (`git rev-parse origin/review`).
+- [ ] Approval, or a list of changes. Write down who approved, when, and the full SHA
+      written down in step 1. If the site changes after this, the new version needs approval.
 - [ ] Answers to the open questions in [#31](https://github.com/alt-india/reva-online/issues/31):
       instalments, extra charges, refunds, class times, start dates, and the partner's name.
 
