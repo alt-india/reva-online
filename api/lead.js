@@ -22,7 +22,7 @@ function rateLimited(ip) {
 
 function validLead({ name, phone, cc, email = '' }) {
   if (typeof name !== 'string' || !name.trim()) return false;
-  if (typeof email !== 'string' || (email && !/@.*\./.test(email))) return false;
+  if (typeof email !== 'string') return false;
   if (typeof phone !== 'string' && typeof phone !== 'number') return false;
 
   const digits = String(phone).replace(/\D/g, '');
@@ -62,6 +62,10 @@ module.exports = async (req, res) => {
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() ||
     req.socket?.remoteAddress || 'unknown';
   if (rateLimited(ip)) return reply(429, 'limit', { error: 'rate limited' });
+  // Flag a questionable email rather than rejecting the enquiry. The phone
+  // number is the channel that matters and it is already validated strictly.
+  if (data.email && !/@.*\./.test(data.email)) data.email_suspect = true;
+
   if (data.dryRun === true) return reply(200, 'dry_run', { ok: true, dryRun: true, validated: true });
 
   try {
