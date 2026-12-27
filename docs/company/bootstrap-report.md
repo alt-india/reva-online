@@ -47,7 +47,7 @@ warns but does not block.
 | Independent reviews happen | **TESTED** | Codex reviewed PR #4 and then the whole codebase (#42). Only PR #4 has a file in `docs/releases/reviews/`, so not every merge can be shown to have had one |
 | Failed tests prevent release | **CONFIGURED** | Checks do fail when they should. Nothing enforces them, see section 1 |
 | Eligible PRs merged autonomously | **VERIFIED** | PR #4 merged after full gate verification |
-| Deployments verified | **VERIFIED** | Production matched `c2e2d75` byte for byte on 2026-12-27, in the holding state |
+| Deployments verified | **TESTED** | On 2026-12-27 GET requests to nine paths returned the holding page, and `/robots.txt` the committed file, both as in `c2e2d75` ([exact checks](../runbooks/golive-check.md#what-was-checked-on-production)). Vercel reported that commit deployed. Which deployment the domains serve was not confirmed |
 | CEO intervention respected | **CONFIGURED** | 6 control labels exist; `ceo:hold` checked before merge. Never actually triggered — untested. |
 | Existing work preserved | **VERIFIED** | Working tree was clean at clone; hand-edited pages restored after the destructive-build test |
 | No additional expenditure | **VERIFIED** | ₹0. Public repo = unmetered Actions. Codex on subscription, not API key. |

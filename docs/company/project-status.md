@@ -5,7 +5,8 @@ GitHub Issues win if they disagree with this file.
 
 ## Where we are
 - **The site is not public.** The university has not approved it. `onlinereva.in` serves the
-  holding page on every path except `/robots.txt`, and enquiries are off. Checked 16:20 UTC.
+  holding page on every path [we checked](../runbooks/golive-check.md#what-was-checked-on-production)
+  except `/robots.txt`. The routing configuration also blocks enquiries.
 - **The full site is on the review preview**, behind Vercel login. The preview is behind
   `main` and has none of today's workstream changes yet.
 - **Current goal:** a preview ready to show the university by 07:00 IST on 28 December. See

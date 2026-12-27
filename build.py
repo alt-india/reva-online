@@ -800,7 +800,7 @@ def programme_page(key, d):
   <div class="container p-hero-grid">
     <div class="p-hero-copy">
       <p class="crumb"><a href="/">Home</a> / <a href="/#programmes">Programmes</a> / {code}</p>
-      <span class="pill"><i></i>UGC-entitled · NAAC A+</span>
+      <p class="kicker">UGC-entitled · NAAC A+</p>
       {title_html}
       {chip}
       <p class="sub">{e(d["desc"])}</p>
