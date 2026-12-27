@@ -1,4 +1,3 @@
+# Site pending university approval. Not for public release.
 User-agent: *
-Allow: /
-
-Sitemap: https://onlinereva.in/sitemap.xml
+Disallow: /

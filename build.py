@@ -746,7 +746,30 @@ def home_page():
             + "<body>\n" + chrome_top() + "\n" + body + cta_block() + footer())
 
 
+# ---------------------------------------------------------------------------
+# PUBLIC LAUNCH SWITCH
+#
+# The university has NOT yet approved this site for public release. While this
+# is False, robots.txt disallows everything so an unapproved site cannot be
+# indexed, and the production domains are detached from the Vercel project.
+#
+# To go live you must do BOTH of these, in this order:
+#   1. Set APPROVED_FOR_PUBLIC = True, rebuild, and deploy
+#   2. Re-attach the domains -- see docs/runbooks/production-takedown.md
+#
+# Flipping this flag alone does not make the site reachable. Re-attaching the
+# domains without flipping it leaves the site live but deindexed.
+# ---------------------------------------------------------------------------
+APPROVED_FOR_PUBLIC = False
+
+
 def robots_txt():
+    if not APPROVED_FOR_PUBLIC:
+        return (
+            "# Site pending university approval. Not for public release.\n"
+            "User-agent: *\n"
+            "Disallow: /\n"
+        )
     return (
         "User-agent: *\n"
         "Allow: /\n"
