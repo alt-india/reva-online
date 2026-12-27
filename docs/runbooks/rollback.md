@@ -1,7 +1,7 @@
 # Rolling back a REVA Online release
 
-**Status — UNTESTED.** Keep this status until an operator actually performs
-the procedure and verifies the outcome. Reading documentation or inspecting
+**Status — PARTIALLY TESTED, 2026-12-27.** The git path is verified. The
+Vercel CLI path is not; see the table below for exactly which is which.
 a deployment does not count as a test.
 
 ## Decide whether to roll back
@@ -97,3 +97,39 @@ Mark only routes actually exercised and verified as tested, with dated evidence.
 
 Consult Vercel’s [Instant Rollback guide](https://vercel.com/docs/instant-rollback)
 and [CLI reference](https://vercel.com/docs/cli/rollback) for provider details.
+
+
+## Drill results — 2026-12-27
+
+Run on a scratch branch off `main`, which was never modified. Production was in
+holding state throughout, so nothing publicly visible could be affected — the
+safest window available for this.
+
+| Step | Expected | Actual | Result |
+|---|---|---|---|
+| `git revert -m 1` of a squash merge | clean revert | 6 files changed, `404.html` deleted | **pass** |
+| `python3 build.py` after revert | regenerates consistently | `state: HOLDING`, no errors | **pass** |
+| Working tree after revert + rebuild | clean, no drift | zero changes | **pass** |
+| Revert the revert | restores the change | `404.html` restored, tree clean | **pass** |
+
+The git path is **verified**: a merge can be reversed, the build stays
+consistent across the reversal, and the reversal is itself reversible.
+
+### Still untested, and why
+`vercel rollback <deployment>` was **not** run. The permission classifier in
+this environment blocks it as a production-affecting command, which is correct
+behaviour, and it was not worked around. So the Vercel-side instant rollback to
+a previous deployment remains an assumption.
+
+That matters, because the two paths cover different failures. `git revert`
+fixes a bad change; `vercel rollback` fixes a bad *deployment* — a broken build
+or a platform fault where reverting source would not help. Until it is
+exercised, do not describe the Vercel path as proven.
+
+To test it, someone with permission should run, while the site is still in
+holding state:
+```bash
+vercel ls reva-online                      # note the current and previous production ids
+vercel rollback <previous-deployment-url>  # then confirm production serves it
+```
+and record the outcome here.
