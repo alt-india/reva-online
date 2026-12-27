@@ -183,6 +183,7 @@ details[open] summary{color:var(--red)}
 details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
 details p{color:var(--muted);font-size:15px;padding:0 0 22px;max-width:640px}
 .related{background:#fff;padding-top:0}
+section:has(+.related){padding-bottom:64px}
 .related h2{font-size:22px;margin-bottom:18px}
 .related ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:900px){.related ul{grid-template-columns:1fr}}
@@ -422,7 +423,7 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
 .p-hero-visual{grid-column:2;grid-row:1/3}
 .facts-bar{grid-column:1/-1;grid-row:3}
 .crumb{font-size:13px;color:rgba(255,255,255,.65);margin-bottom:18px}
-.p-hero .pill{margin-bottom:18px}
+.p-hero .kicker{color:rgba(255,255,255,.86);margin-bottom:16px}
 .crumb a:hover{color:#fff}
 .p-hero h1{font-size:clamp(38px,4.6vw,60px);font-weight:700;margin-bottom:18px}
 .p-hero h1 span{display:block;margin-top:8px;font-size:clamp(21px,2.3vw,30px);font-weight:600;line-height:1.25;letter-spacing:-.015em}
