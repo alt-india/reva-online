@@ -599,7 +599,7 @@ PROGRAMMES = {
     duration=("24 Months", "4 Sem"), elig=("Bachelor's Degree", "(Min. 50%)"), fee="₹1,40,000",
     about_h='What you study <em>in the MCA</em>', about_img="about-mca.webp",
     about=["Advanced Programming & Development", "Cloud Computing & AI Technologies", "Artificial Intelligence & Machine Learning",
-           "Database Design & Data Engineering", "Cyber Security & Secure Computing", "Industry Projects & Problem Solving"],
+           "Database Design & Data Engineering", "Cyber Security (elective)", "Industry Projects & Problem Solving"],
     curr_intro="Four semesters, with practical labs in the first three and a major project in the fourth.",
     sems=[
       ("Programming Foundations & Software Engineering", [("Mathematics for Computer Applications", 4), ("Object Oriented Programming using JAVA", 4), ("Relational Database Management Systems", 4), ("Operating Systems", 4), ("Software Engineering", 4), "Practical Courses", ("JAVA Lab", 2), ("RDBMS Lab", 2)], 24),

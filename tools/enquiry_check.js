@@ -62,7 +62,7 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       const target = new URL(req.url());
       if (target.pathname === '/api/lead') {
         s.sent.push(JSON.parse(req.postData()));
-        const answer = typeof s.reply === 'function' ? s.reply(s.sent.length) : s.reply;
+        const answer = await (typeof s.reply === 'function' ? s.reply(s.sent.length) : s.reply);
         if (answer === 'hang') return;
         if (answer === 'offline') return req.abort('internetdisconnected').catch(() => {});
         await wait(120);
@@ -409,6 +409,29 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       await settled(page);
       check((await state(page)).ok && s.sent[2].phone === '6999999988' && s.sent[2].submission_id !== s.sent[0].submission_id,
         at('a corrected number is a new submission, not a duplicate'), s.sent.map(lead => lead.submission_id));
+      await s.close();
+    }
+
+    // ---------------------------------------------------------- closing while it is still sending
+    for (const [name, edit] of [['unchanged', false], ['edited', true]]) {
+      let release;
+      const held = new Promise(resolve => { release = resolve; });
+      // Undo the shortened timeout, so the request is still waiting when the form reopens.
+      const setup = () => { const short = window.setTimeout; window.setTimeout = (fn, ms, ...rest) => short(fn, ms === 12000 ? 12001 : ms, ...rest); };
+      const s = await open(size, 'bca.html', { reply: () => held, setup }), { page } = s;
+      await openForm(page);
+      await fill(page);
+      await submit(page);
+      await page.keyboard.press('Escape');
+      await openForm(page);
+      if (edit) await page.$eval('#city', el => { el.value = 'Mysuru'; });
+      release(OK);
+      await page.waitForFunction(() => !document.querySelector('#leadSubmit[aria-disabled="true"]'));
+      await wait(100);
+      const now = await state(page);
+      const city = await page.$eval('#city', el => el.value);
+      if (edit) check(now.form && !now.ok && city === 'Mysuru', at('a late answer leaves a reopened, edited form alone'), { now, city });
+      else check(now.ok && !now.form, at('a late answer shows in a reopened, unchanged form'), now);
       await s.close();
     }
 

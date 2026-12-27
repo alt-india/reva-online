@@ -54,13 +54,15 @@ function previousForward(id) {
 // The script's success body is not documented here, so this does not demand one:
 // a wrong guess would reject every real enquiry. It refuses only what is clearly
 // a failure -- a Google sign-in page, an HTML page titled as an error, JSON that
-// says it failed, or plain text that opens with a failure -- and accepts anything
+// says it failed, or plain text that mentions a failure -- and accepts anything
 // else, including an empty body.
 //
 // One "Error" page is let through on purpose: "The script completed but did not
 // return anything". There the script ran to the end, so the row was very likely
 // saved, and a script with no return statement would answer that way every time.
-const FAILURE_TEXT = /^\W*(\w*(error|exception)|fail(ed|ure)?|could not|cannot|unable to|invalid|(access|permission) denied|unauthori[sz]ed)\b/i;
+const FAILURE = /\b(\w*(error|exception)|failed|failure|fail|false|could not|cannot|unable to|invalid|denied|rejected|unauthori[sz]ed|forbidden|not (saved|found|allowed|authori[sz]ed))\b/i;
+const NOT_A_FAILURE = /\b(no|without|zero|0) (any )?(errors?|failures?|exceptions?)\b/gi;
+const readsAsFailure = value => typeof value === 'string' && FAILURE.test(value.replace(NOT_A_FAILURE, ''));
 
 function upstreamProblem(url, text) {
   if (/^https:\/\/accounts\.google\.com\//.test(url)) return 'upstream_signin';
@@ -72,10 +74,10 @@ function upstreamProblem(url, text) {
   }
   let body;
   try { body = JSON.parse(text); } catch (err) { body = text; }
-  if (typeof body === 'string') return FAILURE_TEXT.test(body) ? 'upstream_rejected' : null;
+  if (body === false || readsAsFailure(body)) return 'upstream_rejected';
   if (!body || typeof body !== 'object') return null;
   const failed = body.ok === false || body.success === false || Boolean(body.error) ||
-    [body.status, body.result].some(value => /^(error|fail|failed|failure)$/i.test(value));
+    [body.status, body.result, body.message].some(value => value === false || readsAsFailure(value));
   return failed ? 'upstream_rejected' : null;
 }
 
@@ -131,9 +133,9 @@ const CAMPAIGN_FIELDS = [ // main.js holds the same list
 const FIELDS = ['name', 'phone', 'cc', 'country', 'email', 'programme', 'city', 'start_when',
   'source', 'consent_version', 'submission_id', ...CAMPAIGN_FIELDS];
 
-// A campaign tag is a short label. One holding a web address, a query string or an
+// A campaign tag is a short label. One holding a web address, a parameter or an
 // email address can carry something private, so it is dropped. main.js does the same.
-const PRIVATE_TAG = /:\/\/|%3a%2f%2f|@|%40|\?.*=/i;
+const PRIVATE_TAG = /:\/\/|%3a%2f%2f|[@=]|%40|%3d/i;
 
 // Consent texts this server accepts. When CONSENT_VERSION changes in build.py,
 // add the new value here and keep the old one for pages already open. The tests

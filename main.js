@@ -290,14 +290,14 @@ if (emailEl && emailHint) {
 const ATTRIBUTION_KEY = 'reva_attribution';
 const CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id',
   'utm_source_platform', 'utm_creative_format', 'utm_marketing_tactic', 'gclid', 'fbclid'];
-// A tag holding a web address, a query string or an email address can carry
+// A tag holding a web address, a parameter or an email address can carry
 // something private, so it is ignored. api/lead.js does the same.
-const PRIVATE_TAG = /:\/\/|%3a%2f%2f|@|%40|\?.*=/i;
+const PRIVATE_TAG = /:\/\/|%3a%2f%2f|[@=]|%40|%3d/i;
 function readAttribution() {
   let saved = {};
   try {
     const raw = JSON.parse(sessionStorage.getItem(ATTRIBUTION_KEY)) || {};
-    [...CAMPAIGN_KEYS, 'referrer'].forEach(k => { if (typeof raw[k] === 'string') saved[k] = raw[k]; });
+    [...CAMPAIGN_KEYS, 'referrer'].forEach(k => { if (typeof raw[k] === 'string' && (k === 'referrer' || !PRIVATE_TAG.test(raw[k]))) saved[k] = raw[k]; });
   } catch (err) { /* storage blocked or damaged: this page's values still apply */ }
 
   const here = {};
@@ -335,6 +335,17 @@ function submissionIdFor(answers) {
     submission = { answers, id: [...random].map(b => b.toString(16).padStart(2, '0')).join('') };
   }
   return submission.id;
+}
+
+// What the visitor has filled in, without the honeypot.
+function readAnswers(f) {
+  const { hp_ref, ...answers } = Object.fromEntries(new FormData(f));
+  const ccOpt = countryOpt();
+  answers.name = answers.name.trim();
+  answers.phone = cleanPhone(phoneEl.value);
+  answers.cc = ccOpt ? ccOpt.value.replace(/\D/g, '') : '';
+  answers.country = countryName(ccOpt);
+  return answers;
 }
 
 let sending = false;
@@ -407,14 +418,8 @@ $('#lead').addEventListener('submit', async e => {
   // whose browser autofilled it was told a counsellor would call and their
   // enquiry was discarded. The server answers 204 and stores nothing, and that
   // is shown below as a failure.
-  const ccOpt = countryOpt();
-  const data = Object.fromEntries(new FormData(f));
-  data.name = data.name.trim();
-  data.phone = cleanPhone(phoneEl.value);
-  data.cc = ccOpt.value.replace(/\D/g, '');
-  data.country = countryName(ccOpt);
-  const { hp_ref, ...answers } = data;   // the trap is not one of the answers
-  data.submission_id = submissionIdFor(JSON.stringify(answers));
+  const answers = JSON.stringify(readAnswers(f));
+  const data = { ...JSON.parse(answers), hp_ref: $('#hp_ref').value, submission_id: submissionIdFor(answers) };
   // The path only: a query string or fragment can carry something private. The
   // server adds the time.
   Object.assign(data, attribution, { source: 'reva-online-landing',
@@ -424,6 +429,10 @@ $('#lead').addEventListener('submit', async e => {
   setSending(button, true);
   const { delivered, status: lastStatus } = await sendLead(JSON.stringify(data));
   setSending(button, false);
+  // The form can be closed while this waits. If it was reopened and changed, this
+  // answer is about the old details, so what they are typing now is left alone.
+  const changed = JSON.stringify(readAnswers(f)) !== answers;
+  const open = modal.classList.contains('show');
   // Build the WhatsApp fallback link first: it is the student's route through
   // whether the submission succeeded or failed.
   const waMsg = (prefix) => 'Hi, ' + prefix
@@ -434,7 +443,7 @@ $('#lead').addEventListener('submit', async e => {
 
   const wa = $('#waBtn');
   if (wa) {
-    wa.href = waHref('I just submitted an enquiry on onlinereva.in');
+    if (open) wa.href = waHref('I just submitted an enquiry on onlinereva.in');
     if (!wa.dataset.tracked) {
       wa.dataset.tracked = '1';
       wa.addEventListener('click', () => track('whatsapp_click', { from: 'success' }));
@@ -469,12 +478,15 @@ $('#lead').addEventListener('submit', async e => {
       }
     }
     const fwa = $('#failedWa');
-    if (fwa) fwa.href = waHref('I tried to enquire on onlinereva.in but the form did not go through');
-    showResult('failed');
+    if (fwa && open) fwa.href = waHref('I tried to enquire on onlinereva.in but the form did not go through');
+    if (!changed) showResult('failed');
     track('enquiry_failed', { status: lastStatus || 0, programme: data.programme || 'unspecified' });
     return;   // the form stays filled in, so nothing the student typed is lost
   }
 
+  track('enquiry_submit', { programme: data.programme || 'unspecified' });
+  if (window.fbq) fbq('track', 'Lead');
+  if (changed) return;
   showResult('ok');
   // Phones and laptops are shared: the next person must not find these details, or
   // a consent they did not give. After a failure everything is kept.
@@ -484,8 +496,6 @@ $('#lead').addEventListener('submit', async e => {
   clearErrors();
   showEmailHint(false);
   submission = { answers: '', id: '' };
-  track('enquiry_submit', { programme: data.programme || 'unspecified' });
-  if (window.fbq) fbq('track', 'Lead');
 });
 
 /* ---------- elective and specialisation tabs ---------- */

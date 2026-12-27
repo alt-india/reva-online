@@ -272,9 +272,9 @@ test('cleaning keeps legitimate values and neutralises the rest', async () => {
   const phone = await deliver({ ...lead, cc: '91', phone: '+6999 999-987' });
   assert.equal(phone.phone, '+6999 999-987');
   const sent = await deliver({ ...lead, name: '-Ravi', city: ' \t@SUM(A1)', country: '+1+cmd',
-    programme: 'one\r\ntwo', utm_source: '=1+1' });
+    programme: 'one\r\ntwo', utm_source: '+1+cmd' });
   assert.deepEqual([sent.name, sent.city, sent.country, sent.programme, sent.utm_source],
-    ["'-Ravi", "'@SUM(A1)", "'+1+cmd", 'one two', "'=1+1"]);
+    ["'-Ravi", "'@SUM(A1)", "'+1+cmd", 'one two', "'+1+cmd"]);
 });
 
 test('consent must be affirmative and to a known wording', async () => {
@@ -346,7 +346,8 @@ test('a malformed submission_id is dropped, not the enquiry', async () => {
 });
 
 for (const text of ['ERROR: Could not save row', 'TypeError: x is not a function', 'Exception: no sheet',
-  'Failed', 'Unable to open the file', '"error"']) {
+  'Failed', 'Unable to open the file', '"error"', 'Internal Server Error', 'Submission failed', 'false',
+  '{"message":"Row could not be saved"}']) {
   test('plain-text upstream failure: ' + text, async () => {
     upstream = () => new Response(text);
     assert.equal((await request(lead)).status, 502);
@@ -354,9 +355,11 @@ for (const text of ['ERROR: Could not save row', 'TypeError: x is not a function
 }
 
 test('plain-text upstream success is accepted', async () => {
-  for (const text of ['Success', 'OK', 'Row saved, no errors', '']) {
+  let client = 100, forwarded;
+  for (const text of ['Success', 'OK', 'true', 'Row saved, no errors', 'Saved without error', '{"message":"Saved"}', '']) {
     upstream = () => new Response(text);
-    assert.equal((await request(lead)).status, 200);
+    forwarded = `192.0.2.${++client}`;   // a new visitor each time, clear of the rate limit
+    assert.equal((await request(lead, { forwarded })).status, 200, text);
   }
 });
 
@@ -375,7 +378,7 @@ test('concurrent retries of a failed enquiry send it only once more', async () =
 
 test('campaign tags holding an address or a query string are dropped', async () => {
   const { sent } = await request({ ...lead, utm_source: 'https://a.example/?k=private',
-    utm_content: 'someone@private.example', utm_term: 'a?k=private', utm_campaign: 'what is an online mba?', utm_medium: 'cpc' });
+    utm_content: 'someone@private.example', utm_term: 'token=private&student=1', utm_id: 'k%3Dprivate', utm_campaign: 'what is an online mba?', utm_medium: 'cpc' });
   const forwarded = JSON.parse(sent[0].body);
   assert.ok(!JSON.stringify(forwarded).includes('private'));
   assert.equal(forwarded.utm_campaign, 'what is an online mba?');
