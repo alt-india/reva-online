@@ -1,51 +1,50 @@
 # Design system
 
-**Owner:** `design-director` · **Read from:** `style.css`, `main.js`, `build.py` and rendered pages at `1c8de7b`, 2026-12-27 · **Issue:** #39
+**Owner:** `design-director` · **Read from:** `style.css`, `main.js`, `build.py`, `electives.py`, `home.html` and rendered pages at `000b235`, 2026-12-27 · **Issue:** #39
 
 This describes what the code does, including where it is inconsistent. `style.css` is the source of truth. If this page and the stylesheet disagree, fix this page.
-
-**In progress.** Branches `ws/1-homepage`, `ws/2-programmes`, `ws/3-form` and `ws/5-a11y` are changing parts of the site. Items marked **[changing]** will be out of date once those branches merge; update them then.
 
 ## Tokens
 
 | Token | Value | Use |
 |---|---|---|
 | `--red` | `#E22A27` | Primary buttons, heading emphasis, markers |
-| `--red-d` | `#C81F1C` | Red hover |
+| `--red-d` | `#C81F1C` | Red hover, small red text on pink |
 | `--red-glow` | `rgba(226,42,39,.35)` | Button shadow |
-| `--ink` | `#121212` | Text, dark sections |
-| `--ink-2` | `#191919` | Not used anywhere |
+| `--ink` | `#121212` | Text, header, dark sections |
+| `--ink-2` | `#191919` | Desktop menu panels |
 | `--cream` | `#F8F6F5` | Page background |
 | `--cream-2` | `#F1EEEC` | Image placeholders, table group rows |
 | `--pink` | `#FFECEC` | Chips, table totals, icon circles |
 | `--muted` | `#5F5F63` | Secondary text |
-| `--muted-2` | `#595960` | Card meta only; nearly the same as `--muted` |
+| `--muted-2` | `#595960` | Not used anywhere |
 | `--line` / `--line-d` | `#E7E3E0` / white at 10% | Borders on light / dark |
 | `--r-sm` / `--r` / `--r-lg` | 6 / 14 / 22px | Buttons and fields / small cards / large cards |
-| `--ease` | `cubic-bezier(.2,.7,.2,1)` | All transitions |
+| `--ease` | `cubic-bezier(.2,.7,.2,1)` | Transitions |
+| `--bar` | 72px; 64px below 1024px | Header height |
 
 ### Contrast
 WCAG AA needs 4.5:1 for body text and 3:1 for large text (24px, or 18.66px bold). Calculated from the hex values.
 
 | Pair | Ratio | Rule |
 |---|---|---|
-| White on `--red` | 4.57 | Passes, with almost no margin. Never lighten the red |
-| `--red` on white | 4.57 | Passes |
+| White on `--red`, or `--red` on white | 4.57 | Passes, with almost no margin. Never lighten the red |
 | `--red` on `--cream` | 4.24 | Large text only |
-| `--red` on `--pink` | 4.02 | **Fails** in `.spec-chip` at 12px. Use `--red-d` (5.03) |
+| `--red` on `--pink` | 4.02 | Large text only. For small text use `--red-d` (5.03), as `.spec-chip` does |
 | `--red` on `--ink` | 4.10 | Large text only. For small text use `#FF6B68` (6.74) |
 | `--muted` on `--cream` | 5.90 | Passes |
+| `#C62828` on white | 5.62 | Form errors |
 
 ## Type
-Plus Jakarta Sans from Google Fonts, weights 300 to 800, falling back to `system-ui`. Body line height is 1.6; headings are 1.14 with -0.025em tracking.
+Plus Jakarta Sans, weights 300 to 800, served from our own files: `plus-jakarta-sans.woff2`, and `plus-jakarta-sans-rupee.woff2` for the ₹ sign. The fallback is `system-ui`. Do not load fonts from another host. Body line height is 1.6; headings are 1.14 with -0.025em tracking.
 
 | Role | Size | Weight |
 |---|---|---|
 | Homepage h1 | `clamp(36px, 4.6vw, 60px)`; 34px at 560 and below | 700 |
-| Programme h1 | `clamp(34px, 4.2vw, 54px)` | 700 |
+| Programme h1 | `clamp(38px, 4.6vw, 60px)`; the second line is `clamp(21px, 2.3vw, 30px)` | 700 |
 | h2 | `clamp(28px, 3.4vw, 42px)`; 28px at 560 and below | 700 |
 | Card heading | 15 to 30px, usually 17 or 19 | 700 |
-| Hero lead | 17px | 300 |
+| Hero lead | 17px; 16px on the homepage at 560 and below | 300 |
 | `.lead`, body | 16px | 400 |
 | Card text, tables | 14px | 400 |
 | Labels, captions | 13px | 500 or 600 |
@@ -55,50 +54,75 @@ Plus Jakarta Sans from Google Fonts, weights 300 to 800, falling back to `system
 
 ## Layout
 - `.container`: up to 1240px, with 24px side margins; 18px at 900 and below.
-- Section padding: 104px top and bottom; 76px at 900 and below. Programme pages move to 84px and 60px **[changing]**.
+- Homepage sections: 104px top and bottom; 76px at 900 and below; 56px at 560 and below.
+- Programme sections: 84px; 60px at 900 and below. Neighbours on the same background share one gap.
 - Grid gaps: 16, 22 or 24px. Two-column text and image: 56 or 64px.
 - Backgrounds alternate cream, white and ink.
 
 ### Breakpoints
 | Width | What changes |
 |---|---|
-| 1100px | Steps go from six columns to three; footer to two |
-| 900px | The main mobile switch: single column, bottom action bar. `isMobile()` in `main.js` uses the same value, so change both together |
-| 560px | Smaller type, two-column steps, full-width buttons |
+| 1100px | Steps go to three columns, recognition logos to five, footer to two |
+| 1024px | The header: full bar from 1024, accordion below. `wideMenu` in `main.js` uses the same value, so change both together |
+| 900px | The main layout switch: mostly single column, bottom action bar. CSS only |
+| 600 to 900px | Some blocks stay in two columns, including the facts bar |
+| 560px | Smaller type, tighter sections, two-column logos |
 | 400px | Overflow fixes for narrow phones |
+| 480px high or less | The header stops sticking and the action bar is hidden |
+
+## Header
+`.site-header` is a dark sticky bar with the logo, six menus and "Apply Now".
+
+- Each menu heading is a button (`.nav-top`) with `aria-expanded` and `aria-controls`. It shows the `.drop` panel after it. Programmes is full width (`.wide`); the rest are narrow (`.slim`).
+- One panel is open at a time. Escape closes it and returns focus to its button. Pressing outside, choosing a link or crossing 1024px also closes it.
+- Below 1024px, `#menuToggle` opens a full-screen menu and the panels become an accordion. The page behind cannot scroll or take focus.
 
 ## Components
 
 | Component | Class | States and rules |
 |---|---|---|
-| Button | `.btn` with `.btn-red`, `.btn-dark`, `.btn-line` or `.btn-line-w` | Hover darkens and lifts 1px; the arrow moves 4px. Focus is a 2px red outline, 3px away. One red button per group |
-| Header | `.brand`, `.menu-toggle`, `.side-nav` | **[changing]** Today: a fixed tab and five red side tabs. They are being replaced by a normal header bar with logo, links and "Apply Now" |
-| Menu overlay | `.mega` | Full screen, six panels. Closes with the button or Escape |
-| Logo strip | `.marquee` | **[changing]** Today it scrolls. It is becoming a static row with alt text on each logo |
+| Button | `.btn` with `.btn-red`, `.btn-dark`, `.btn-line` or `.btn-line-w` | Hover darkens and lifts 1px; the arrow moves 4px. One red button per group |
+| Logo strip | `.logo-band`, `.logos` | Does not move. Every logo has alt text. Ten recognition logos, 44px high: five columns at 1100 and below, two at 560 and below. `.logos.partners` is 56px high |
 | Programme card | `.mba`, `.card` | Shows duration, credits, eligibility and "Total programme fee" |
-| Facts bar | `.facts-bar` | **[changing]** Moving to full container width, labelled "Total programme fee" |
+| Facts bar | `.facts-bar` | Full container width. Duration, eligibility, total programme fee, admission. Four columns; two from 600 to 900; one below |
 | Semester accordion | `details.sem` | First one open. Rows must add up to the stated total |
 | Table | `.ctable` | Header, group row, pink total row |
-| Tabs | `.el-tabs button` | `.on` is red. On mobile the row scrolls sideways. No `role="tab"` or `aria-selected` |
+| Tabs | `.el-tabs` | See below |
 | FAQ | `details` | The open question turns red |
-| Enquiry dialog | `.modal`, `.sheet` | Focus moves in, stays in, and returns on close. Closes with X, Escape or the backdrop |
-| Field | `.field` | Red border on focus; `#C62828` border and message on error. Labels stay visible |
-| Failed submit | `.failed` | Keeps what was typed; offers retry, phone and WhatsApp. Today it appears below the original Submit button, so two submit buttons show |
-| Success | `.ok` | Replaces the form, with a WhatsApp link |
-| Mobile action bar | `.m-bar` | At 900 and below, after 500px of scrolling. "Talk to a counsellor" and "Apply Now" **[changing]** |
+| Enquiry dialog | `.modal`, `.sheet` | See below |
+| Mobile action bar | `.m-bar` | At 900 and below, after 500px of scrolling. "Talk to a counsellor" and "Apply Now" |
 
-**Motion.** Sections marked `.rv` fade up 24px over .8s, only if `main.js` runs and they start below the fold. `prefers-reduced-motion` turns this off and stops the logo strip.
+**Focus.** One `:focus-visible` rule: a 3px solid ring, 3px away. It is ink on light backgrounds and white on dark ones. A new dark section must set `--focus:#fff`.
+
+**Motion.** Sections marked `.rv` fade up 24px over .8s, only if `main.js` runs and they start below the fold. `prefers-reduced-motion` turns off all animation and transitions.
+
+### Tabs
+Used for specialisation pairs on MBA and elective courses on MCA and BCA. The row is a `tablist`, each button a `tab` with `aria-selected`, each pane a `tabpanel`. Tab reaches the chosen tab only; Left, Right, Home and End move between them. The chosen tab is red. At 900 and below the row scrolls sideways. On MBA the choice is also kept in the page address.
+
+### Enquiry form
+- The title and the submit button both say "Request a callback".
+- The form, the success panel (`.ok`) and the failure panel (`.failed`) replace each other, so there is only ever one submit button. Focus moves to the panel that appears.
+- While sending, the button says "Sending…" and ignores further presses.
+- **Field focus is dark:** an ink border and a soft ink shadow. Error red (`#C62828`) is only for errors and the required star. The ticked consent box and the submit button stay brand red.
+- Errors for name, mobile and consent appear together beside their fields. Focus goes to the first.
+- The failure panel keeps what was typed. It offers Try again, Check my details, a phone call and WhatsApp.
+- Focus stays inside the dialog and returns on close. It closes with X, Escape or the backdrop.
 
 ## Inconsistencies to fix
 
-1. About 30 hex colours in `style.css` are not tokens. The ones worth adding: `#FF6B68` and `#FF8A87` (red on dark, two shades for one job), `#C62828` (error), `#F0413E` (button edge), `#F2B7B6` and `#FBD3D2` (pink borders).
-2. There are 20 fixed font sizes, including 12.5 and 13.5px.
-3. Radii of 8, 10, 12, 16, 20 and 28px sit outside the three tokens.
-4. `build.py` has 31 inline styles, mostly red words in headings. Use `h2 em`, or add a `.red` class.
-5. `.el-card h4 i` and `.career h4 em` no longer match, because those headings are now h3. The red marker and red emphasis are missing as a result. `ws/2-programmes` fixes both.
-6. The dark elective header on MCA and BCA (`style.css:596`).
-7. Unused styles are still in the code: `.tag`, and the hidden decoration `.dot`, `.ring`, `.grid-bg::before` and `.grid-dark::before`. `ws/1-homepage` removes some of it.
-8. Several rules are written twice, and later ones win: `.f-logo img`, `.adm-open`, `.hero-visual`. Edit the original rule, not the end of the file.
+**Still open**
+1. 24 hex colours in `style.css`, besides white, are not tokens. The ones worth adding: `#FF6B68` and `#FF8A87` (red on dark, two shades for one job), `#C62828` (error), `#F0413E` (button edge), `#F2B7B6` and `#FBD3D2` (pink borders).
+2. There are 21 fixed font sizes, including 12.5 and 13.5px.
+3. Radii of 4, 8, 9, 10, 12, 16, 20 and 28px sit outside the three tokens. Some 14 and 22px values are typed in instead of using the token.
+4. `build.py` has 13 inline styles and `electives.py` has one. Five are red words; use `h2 em`, or add a `.red` class.
+5. Unused styles: `.tag`, `.link-arrow`, `.p-hero-visual .dot`, `--muted-2`. The classes `grid-dark`, `grid-bg` and `abt` are in the markup but have no styles.
+6. At 900 and below, `.hero` top padding and `.p-hero-visual` order are each set twice, and `.f-bottom` is also repeated. The later rule wins. Edit the original.
+
+**Fixed since the first version**
+- The red markers and emphasis in elective and career cards show again.
+- The header row of the MCA and BCA elective tables is readable.
+- `.spec-chip` text passes contrast.
+- The rings and grid decoration are gone, and `.f-logo img` is one rule.
 
 ## Before you ship a visual change
-Look at it at 390 and 1280, tab through it with a keyboard, then run `python3 build.py` and `tools/visual_check.js`. New colour, size or radius: use a token, or add one here with the reason.
+Look at it at 390 and 1280, and tab through it with a keyboard. Then run `python3 build.py` and the browser checks in the [testing strategy](../testing/strategy.md). New colour, size or radius: use a token, or add one here with the reason.

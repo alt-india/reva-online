@@ -76,9 +76,9 @@ Keep these four apart. Mixing them is the quickest way to lose a careful reader.
 - A partner's logo or name in a way that suggests more than the agreement says.
 
 ## Waiting on the CEO or the university
-1. The heading "Recognised & Accredited by", which sits above rankings and a membership.
+1. The heading "Recognised & accredited by", which sits above rankings and a membership.
 2. Who the "Official Partner of REVA University" in the footer is.
 3. Whether to keep "75% Seats Filled", which is the same on all four programmes.
-4. "Two decades" beside "Established 2012", and the basis of the 2.4x salary figure.
+4. The basis of the 2.4x salary figure on the homepage.
 
 All four are explained in the [full-site critique](critiques/2026-12-27-full-site.md).
