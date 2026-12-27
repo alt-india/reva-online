@@ -164,9 +164,9 @@ for key in PROGRAMMES:
     titles.append(title)
     descs.append(desc)
 
-    bar = one(r'<div class="facts-bar">(.*?)<span class="adm-open">', source)
-    fact = {label: text(one(rf"<small>{label}</small>(.*?)</div>", bar)) for label in ("Duration", "Eligibility", "Programme Fee")}
-    fee = one(r"(₹[\d,]+)", fact["Programme Fee"])
+    bar = one(r'<div class="facts-bar">(.*?)<div class="adm-open">', source)
+    fact = {label: text(one(rf"<small>{label}</small>(.*?)</div>", bar)) for label in ("Duration", "Eligibility", "Total programme fee")}
+    fee = one(r"(₹[\d,]+)", fact["Total programme fee"])
     months, sems = re.findall(r"\d+", fact["Duration"])
     credits = sum(int(n) for n in re.findall(r"Total Credits</td><td>(\d+)</td>", source))
     facts[key] = dict(fee=fee, months=months, sems=sems, credits=str(credits), elig=criterion(fact["Eligibility"]))
@@ -185,7 +185,9 @@ for key in PROGRAMMES:
     p = nodes["EducationalOccupationalProgram"]
     check(key, "programme is also a Course", nodes.get("Course") is p)
     check(key, "name", p["name"], f"Online {code}")
-    check(key, "credential equals h1", p["educationalCredentialAwarded"], text(one(r"<h1[^>]*>(.*?)</h1>", source)))
+    h1 = one(r"<h1[^>]*>(.*?)</h1>", source)
+    check(key, "h1 names the programme", text(h1).startswith(f"Online {code} "))
+    check(key, "credential equals the full name in h1", p["educationalCredentialAwarded"].replace(f" ({code})", ""), text(one(r"<span[^>]*>(.*?)</span>", h1)))
     check(key, "description is the visible intro", p["description"], text(one(r'<p class="sub">(.*?)</p>', source)))
     check(key, "credits", p["numberOfCredits"], credits)
     check(key, "duration", p["timeToComplete"], f"P{months}M")
