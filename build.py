@@ -7,6 +7,7 @@ Run:  python3 build.py
 """
 import json
 import re
+import struct
 from html import escape as e, unescape
 from pathlib import Path
 from electives import electives_section
@@ -314,9 +315,7 @@ def head(title, desc, canonical, jsonld=None, image="og-home.jpg", image_alt="On
 <meta name="twitter:image:alt" content="{e(image_alt)}">
 <meta name="theme-color" content="#121212">
 <link rel="icon" href="reva-fab-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>window.CONSENT_VERSION="{CONSENT_VERSION}";</script>
 {verify}{analytics}
@@ -797,7 +796,7 @@ def programme_page(key, d):
 <section class="p-hero" id="top">
   {brand()}
   <div class="bg"></div>
-  <img class="knot" src="Banner-logo-gradint.webp" alt="" aria-hidden="true">
+  <img class="knot" src="Banner-logo-gradint.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="container p-hero-grid">
     <div class="p-hero-copy">
       <p class="crumb"><a href="/">Home</a> / <a href="/#programmes">Programmes</a> / {code}</p>
@@ -1151,6 +1150,136 @@ def vercel_config():
     return _json.dumps(cfg, indent=2) + "\n"
 
 
+# ------------------------------------------------------------------ image sizes
+# Intrinsic size of every image used in an <img>. Kept here, not read from the
+# files, so the build gives the same bytes with or without the images present.
+# When the image is present the build checks it against this table.
+IMG_SIZES = {
+    "about-bba.webp": (494, 324),
+    "about-bca.webp": (494, 324),
+    "about-mba.webp": (494, 324),
+    "about-mca.webp": (494, 324),
+    "admission-featured.webp": (566, 308),
+    "AI_Digital_Skills_icon.png": (22, 22),
+    "Banking-Case.svg": (20, 24),
+    "Banner-logo-gradint.webp": (655, 664),
+    "bba_reva_student.webp": (514, 612),
+    "bca_reva_student.webp": (512, 611),
+    "Business_Professional_Skills_icon.png": (22, 20),
+    "calling.svg": (20, 20),
+    "Career-Support.svg": (38, 38),
+    "Career_Industry_Readiness_icon.png": (22, 22),
+    "CCS.svg": (158, 74),
+    "Certiport.svg": (160, 74),
+    "check-red.svg": (20, 20),
+    "clock.svg": (24, 24),
+    "code-3.svg": (27, 20),
+    "Counselling.svg": (27, 27),
+    "csb.svg": (117, 74),
+    "Enrolment.svg": (28, 28),
+    "ESB.svg": (107, 74),
+    "Expert-Faculty.svg": (38, 38),
+    "facebook.svg": (12, 19),
+    "Fee-Payment.svg": (28, 26),
+    "Flexible-Learning.svg": (38, 38),
+    "footerApplication.webp": (503, 403),
+    "global-ler.svg": (27, 27),
+    "Industry-Aligned-Curriculum.svg": (29, 34),
+    "instagram.svg": (15, 15),
+    "IT_Specialist_Photoroom.svg": (160, 74),
+    "Learn-1.svg": (21, 13),
+    "Learn-2.svg": (23, 21),
+    "Learn-4.svg": (21, 17),
+    "Learn-5.svg": (23, 20),
+    "Learn-6.svg": (19, 18),
+    "Learn-7.svg": (20, 25),
+    "learning-bba-1.webp": (653, 402),
+    "learning-bba-2.webp": (555, 402),
+    "learning-bca-1.webp": (653, 402),
+    "learning-bca-2.webp": (555, 402),
+    "learning-mba-1.webp": (653, 402),
+    "learning-mba-2.webp": (555, 402),
+    "learning-mca-1.webp": (653, 402),
+    "learning-mca-2.webp": (555, 402),
+    "linkden.svg": (16, 15),
+    "location.svg": (20, 20),
+    "mail.svg": (20, 20),
+    "mba_reva_student.webp": (457, 578),
+    "MCA2.webp": (388, 241),
+    "mca_reva_student.webp": (481, 576),
+    "medal.svg": (18, 26),
+    "mentorship2.svg": (27, 22),
+    "microsoft-logo.png": (240, 78),
+    "Microsoft.svg": (158, 74),
+    "Pearson.svg": (158, 74),
+    "Pearson_logo.webp": (240, 78),
+    "PMI.svg": (160, 74),
+    "PrimeSol.svg": (160, 74),
+    "Registration.svg": (26, 27),
+    "resource-featured.webp": (560, 315),
+    "reva-certificates11.webp": (235, 186),
+    "reva-certificates12.webp": (384, 260),
+    "reva-certificates13.webp": (608, 260),
+    "reva-certificates14.webp": (690, 195),
+    "reva-certificates15.webp": (396, 260),
+    "reva-certificates16.webp": (474, 195),
+    "reva-certificates17.webp": (748, 260),
+    "reva-certificates19.webp": (368, 260),
+    "reva-certificates20.webp": (920, 260),
+    "reva-certificates8.svg": (68, 70),
+    "reva-logo-white.svg": (234, 57),
+    "Reva-logo.svg": (287, 37),
+    "REVA-University-student.webp": (613, 749),
+    "REVA_about_new.webp": (561, 256),
+    "step-1.svg": (23, 23),
+    "step-2.svg": (22, 22),
+    "step-3.svg": (23, 23),
+    "step-4.svg": (24, 22),
+    "step-5.svg": (24, 24),
+    "step-6.svg": (22, 22),
+    "student-corner-featured.webp": (560, 315),
+    "support-featured.webp": (560, 316),
+    "Upload.svg": (23, 28),
+    "Verification.svg": (23, 28),
+    "youtube.svg": (19, 15),
+}
+
+
+def image_size(name):
+    """Intrinsic (width, height) of a PNG, WebP or SVG in the site root."""
+    data = (ROOT / name).read_bytes()
+    if data[:4] == b"\x89PNG":
+        return struct.unpack(">II", data[16:24])
+    if data[8:12] == b"WEBP":
+        kind = data[12:16]
+        if kind == b"VP8X":
+            return tuple(int.from_bytes(data[i:i + 3], "little") + 1 for i in (24, 27))
+        if kind == b"VP8L":
+            bits = int.from_bytes(data[21:25], "little")
+            return (bits & 0x3FFF) + 1, (bits >> 14 & 0x3FFF) + 1
+        return tuple(n & 0x3FFF for n in struct.unpack("<HH", data[26:30]))
+    svg = re.search(rb'<svg[^>]*? width="(\d+)" height="(\d+)"', data)
+    if svg:
+        return int(svg[1]), int(svg[2])
+    raise ValueError(f"cannot read the size of {name}")
+
+
+def with_image_sizes(page):
+    """Give every <img> its width and height so the browser can reserve space."""
+    def add(match):
+        tag = match[0]
+        if " width=" in tag:
+            return tag
+        name = re.search(r' src="/?([^"]+)"', tag)[1]
+        size = IMG_SIZES.get(name)
+        if (ROOT / name).exists() and image_size(name) != size:
+            raise SystemExit(f'IMG_SIZES in build.py needs "{name}": {image_size(name)},')
+        if size is None:
+            raise SystemExit(f"IMG_SIZES in build.py has no entry for {name}")
+        return f'{tag[:-1]} width="{size[0]}" height="{size[1]}">'
+    return re.sub(r"<img [^>]*>", add, page)
+
+
 # Official programme totals, and any semester where the official page itself
 # prints a total its own rows do not reach: {("mba", 3): "reason and source URL"}.
 # None is known. Do not add one to get a build through; compare the course list
@@ -1176,12 +1305,12 @@ def check_credits():
 
 if __name__ == "__main__":
     check_credits()
-    (ROOT / "index.html").write_text(home_page())
+    (ROOT / "index.html").write_text(with_image_sizes(home_page()))
     for k, d in PROGRAMMES.items():
-        (ROOT / f"{k}.html").write_text(programme_page(k, d))
+        (ROOT / f"{k}.html").write_text(with_image_sizes(programme_page(k, d)))
     (ROOT / "robots.txt").write_text(robots_txt())
     (ROOT / "sitemap.xml").write_text(sitemap_xml())
-    (ROOT / "404.html").write_text(not_found_page())
+    (ROOT / "404.html").write_text(with_image_sizes(not_found_page()))
     (ROOT / "holding.html").write_text(holding_page())
     _vc = vercel_config()
     if _vc is None:
