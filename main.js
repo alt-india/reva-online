@@ -116,6 +116,18 @@ $$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; i
 
 /* ---------- enquiry modal ---------- */
 const modal = $('#modal'), prog = $('#programme');
+let modalOpener = null;
+
+function trapFocus(e) {
+  if (e.key !== 'Tab' || !modal.classList.contains('show')) return;
+  const focusables = $$('a[href], button, input, select, textarea', modal)
+    .filter(el => !el.disabled && el.tabIndex !== -1 && el.offsetParent !== null);
+  if (!focusables.length) return;
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+
 function openModal(p) {
   // Reset panels: reopening after a success or failure previously showed the
   // stale result instead of a fresh form.
@@ -123,12 +135,22 @@ function openModal(p) {
   if (fb) fb.style.display = '';
   if (okp) okp.style.display = 'none';
   if (fp) fp.hidden = true;
+  modalOpener = document.activeElement;
   if (p) prog.value = p;
   modal.classList.add('show');
+  document.addEventListener('keydown', trapFocus);
   document.body.style.overflow = 'hidden';
   setTimeout(() => $('#name').focus({ preventScroll: true }), 150);
 }
-const closeModal = () => { modal.classList.remove('show'); document.body.style.overflow = mega.classList.contains('show') ? 'hidden' : ''; };
+const closeModal = () => {
+  document.removeEventListener('keydown', trapFocus);
+  // Returning focus to whatever opened the modal is WCAG 2.4.3. Without it a
+  // keyboard user was dropped back at the top of the document.
+  if (modalOpener && typeof modalOpener.focus === 'function') {
+    try { modalOpener.focus({ preventScroll: true }); } catch (err) { /* element gone */ }
+  }
+  modalOpener = null;
+  modal.classList.remove('show'); document.body.style.overflow = mega.classList.contains('show') ? 'hidden' : ''; };
 $$('.js-enquire').forEach(b => b.addEventListener('click', e => {
   track('enquiry_open', {
     programme: b.dataset.prog || document.body.dataset.prog || 'unspecified',

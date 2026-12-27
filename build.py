@@ -137,6 +137,17 @@ def head(title, desc, canonical, jsonld=None):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE}{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REVA University Online">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{SITE}{canonical}">
+<meta property="og:image" content="{SITE}REVA-University-student.webp">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{SITE}REVA-University-student.webp">
 <meta name="theme-color" content="#121212">
 <link rel="icon" href="reva-fab-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -864,7 +875,7 @@ def not_found_page():
       <p class="lead" style="margin-bottom:28px">The link may be out of date, or the address
         mistyped. The programmes below are a good place to start.</p>
       <div class="btns" style="display:flex;gap:12px;flex-wrap:wrap">
-        <a href="index.html" class="btn btn-red">Go to the homepage {ARR}</a>
+        <a href="/" class="btn btn-red">Go to the homepage {ARR}</a>
         <a href="#" class="btn btn-line js-enquire">Talk to a counsellor</a>
       </div>
       <div style="margin-top:40px">
@@ -878,7 +889,7 @@ def not_found_page():
 </main>
 """
     links = "\n          ".join(
-        f'<li><a href="{k}.html" style="color:var(--red);font-weight:600">Online {v["code"]}</a></li>'
+        f'<li><a href="/{k}.html" style="color:var(--red);font-weight:600">Online {v["code"]}</a></li>'
         for k, v in PROGRAMMES.items()
     )
     body = body.replace("{ARR}", ARR).replace("{links}", links)
