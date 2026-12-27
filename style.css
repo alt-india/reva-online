@@ -318,7 +318,7 @@ footer li a:hover{color:var(--red)}
   .hero-meta b{font-size:26px}
   .hero-meta small{font-size:13px}
   .head{margin-bottom:28px}
-  .hero-visual{max-height:400px;overflow:hidden}
+  .hero-visual{max-height:400px;overflow:hidden;align-items:flex-start}
   .logo-band{padding:36px 0 40px}
   .counsel{margin-top:24px}
   .ben-grid,.faq-grid{gap:28px}
