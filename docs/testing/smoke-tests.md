@@ -6,7 +6,7 @@ From the repository root, run with Python 3 and its standard library.
 python3 tools/smoke_test.py
 ```
 
-The suite reads the existing output without rebuilding or writing files. Run it after generation to check a new build. Each check prints PASS or FAIL with the filename and reason. The final line totals the checks. Exit status 0 means all passed and 1 means at least one failed.
+The suite rebuilds the site in a temporary copy and compares all ten outputs with the committed files, then builds both launch states there. It never writes to the working tree. Each check prints PASS or FAIL with the filename and reason. The final line totals the checks. Exit status 0 means all passed and 1 means at least one failed.
 
 ## Coverage
 

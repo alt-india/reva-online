@@ -24,7 +24,7 @@ page = pathlib.Path(root / "index.html").read_text()
 failures = []
 
 for key, code in [("mca", "MCA"), ("bba", "BBA"), ("bca", "BCA")]:
-    i = page.find(f'href="{key}.html" class="btn btn-red btn-sm"')
+    i = page.find(f'href="{key}.html" class="btn btn-line btn-sm"')
     if i == -1:
         failures.append(f"{code}: card link not found on homepage")
         continue

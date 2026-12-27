@@ -36,13 +36,11 @@ The deployments were produced by CLI pushes (3s, no build step), not by the
 Git integration. Nothing in the repository describes or guards the hosting
 configuration, so a routing fault is invisible until someone loads the site.
 
-## Follow-up actions
-- [ ] Add an uptime check on the apex domain to CI so a recurrence is caught
-      by us, not by a prospective student. (Free: scheduled GitHub Action.)
-- [ ] Move deployment to the Git integration so production is reproducible from
-      `main` rather than from a local CLI push.
-- [ ] Add `robots.txt` and `sitemap.xml` — both currently 404 even when the
-      site is up.
+## Follow-up actions, as of 2026-12-27
+- [x] Uptime check on the apex and `www`, every six hours (`uptime.yml`). It also
+      checks that the expected page is served.
+- [x] Deployments from `main`. Vercel reports a deployment on each merge commit.
+- [x] `robots.txt` and `sitemap.xml` (PR #10).
 
 ## Rollback
 Not applicable: no change was deployed. Content was never at risk; only

@@ -65,6 +65,9 @@ jobs:
       - name: Smoke tests including internal links and fragments
         run: python3 tools/smoke_test.py
 
+      - name: Metadata, JSON-LD, cards and launch files must match PROGRAMMES
+        run: python3 tools/check_seo.py
+
       - name: Every agent must carry the site-status notice
         run: python3 tools/check_agent_notices.py
 
@@ -111,3 +114,32 @@ jobs:
             exit 1
           fi
           echo "No test references the live lead endpoint."
+
+  browser-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CHROME: /usr/bin/google-chrome
+      BASE: http://127.0.0.1:8899
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+
+      - name: Install the browser tools
+        run: npm ci --prefix tools --ignore-scripts
+
+      - name: Serve the site locally
+        run: |
+          python3 -m http.server 8899 --bind 127.0.0.1 >/dev/null 2>&1 &
+          curl --silent --fail --retry 10 --retry-connrefused --retry-delay 1 "$BASE/index.html" >/dev/null
+
+      - name: No sideways scrolling at sixteen widths
+        run: node tools/visual_check.js
+
+      - name: Accessibility (axe) on every page, menu and form state
+        run: node tools/a11y_check.js
+
+      - name: Enquiry form, with the lead endpoint mocked
+        run: node tools/enquiry_check.js

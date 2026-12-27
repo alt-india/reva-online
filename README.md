@@ -3,13 +3,13 @@
 Static site (HTML/CSS/JS, no framework). Pages: `index.html`, `mba.html`, `mca.html`, `bba.html`, `bca.html`.
 
 ## Editing
-- Shared pieces (side tabs, Programmes mega menu, footer, enquiry form) and all programme content live in **`build.py`**.
+- Shared pieces (header menus, footer, enquiry form) and all programme content live in **`build.py`**.
 - Home page body lives in **`home.html`**.
 - Styles: `style.css`. Scripts: `main.js`.
 - After editing `build.py` or `home.html`, run `python3 build.py` to regenerate the `.html` pages, then commit.
 
 ## Lead form
-Set `LEAD_ENDPOINT` at the top of `main.js` to your CRM/webhook URL. Leads POST as JSON with `name, phone, email, programme, city, source, page, ts` plus any `utm_*`, `fbclid`, `gclid`.
+The form posts to our own function, `api/lead.js`, which checks each enquiry and forwards it. The destination address is the `LEAD_ENDPOINT` environment variable in Vercel. **Never put that address in `main.js` or anywhere else in this repository**: the site and the repository are public. The fields sent on are listed in `FIELDS` in `api/lead.js`.
 
 ## MBA specialisations
 `mba.html#finance-marketing` (etc.) shows that specialisation in the hero title. Slugs are in `MBA_SPECS` in `build.py`.
