@@ -487,7 +487,7 @@ PROGRAMMES = {
     sems=[
       ("Management Foundations & Business Essentials", [("Management Principles & Organizational Behaviour", 4), ("Managerial Economics & Business Environment", 4), ("Accounting for Managers", 4), ("Quantitative Techniques for Business Decisions", 4), ("Digital Business & Enterprise Systems", 4), ("Business Communication & Managerial Skills", 3)], 23),
       ("Core Business Functions & Contemporary Practices", [("Marketing Management", 4), ("Human Resource Management", 4), ("Corporate Social Responsibility & Global Ethics", 4), ("Applied Business Research", 4), ("International Business Law & Regulatory Compliance", 4), ("Contemporary Business Case Studies", 3)], 23),
-      ("Strategy & Specialized Expertise", [("Strategic Management", 4), ("Indian Knowledge System", 2), ("Entrepreneurship and International Startup Ecosystem", 1), ("Specialization-1 Course-1", 3), ("Specialization-1 Course-2", 3), ("Specialization-1 Course-3", 3), ("Specialization-2 Course-1", 3), ("Specialization-2 Course-2", 3), ("Specialization-2 Course-3", 3)], 24),
+      ("Strategy & Specialized Expertise", [("Strategic Management", 4), ("Indian Knowledge System", 2), ("Specialization-1 Course-1", 3), ("Specialization-1 Course-2", 3), ("Specialization-1 Course-3", 3), ("Specialization-2 Course-1", 3), ("Specialization-2 Course-2", 3), ("Specialization-2 Course-3", 3)], 24),
       ("Advanced Practice & Industry Project", [("Major Project / Industry Project", 8), ("Specialization-1 Course-4", 3), ("Specialization-1 Course-5", 3), ("Specialization-1 Course-6", 3), ("Specialization-2 Course-4", 3), ("Specialization-2 Course-5", 3), ("Specialization-2 Course-6", 3)], 26),
     ],
     eval_intro="Build knowledge through business assessments, case studies, projects, and semester-end examinations.",
@@ -518,7 +518,7 @@ PROGRAMMES = {
       ("Business Economics & Banking Fundamentals", [("Macro Economics", 4), ("Cost Accounting for Executives", 4), ("Income Tax", 4), ("Indian Knowledge System", 2), ("Specialization-1 Course-1", 3), ("Specialization-2 Course-1", 3)], 20),
       ("Global Business & Banking Practice", [("Global Business Management", 4), ("Management Accounting", 4), ("Goods and Service Tax", 4), ("Capstone Project – I", 2), ("Specialization-1 Course-2", 3), ("Specialization-2 Course-2", 3)], 20),
       ("Business Research, Entrepreneurship & Banking Expertise", [("Business Research Methods", 4), ("Entrepreneurship and Startup Development", 4), ("Specialization-1 Course-3", 3), ("Specialization-1 Course-4", 3), ("Specialization-2 Course-3", 3), ("Specialization-2 Course-4", 3)], 20),
-      ("Capstone Project & Advanced Banking Practice", [("Capstone Project – II", 5), ("Indian Constitution", 1), ("Specialization-1 Course-5", 3), ("Specialization-1 Course-6", 3), ("Specialization-2 Course-5", 3), ("Specialization-2 Course-6", 3)], 17),
+      ("Capstone Project & Advanced Banking Practice", [("Capstone Project – II", 5), ("Specialization-1 Course-5", 3), ("Specialization-1 Course-6", 3), ("Specialization-2 Course-5", 3), ("Specialization-2 Course-6", 3)], 17),
     ],
     eval_intro="Your learning journey combines academic study with application-oriented activities designed to reinforce business and banking concepts.",
     learn_intro="Learn banking operations, corporate banking, investment banking, risk management, and banking technology.",
@@ -971,7 +971,31 @@ def vercel_config():
     return _json.dumps(cfg, indent=2) + "\n"
 
 
+# Official programme totals, and any semester where the official page itself
+# prints a total its own rows do not reach: {("mba", 3): "reason and source URL"}.
+# None is known. Do not add one to get a build through; compare the course list
+# with online.reva.edu.in first, because the usual cause is a wrong row here.
+PROGRAMME_CREDITS = {"mba": 96, "mca": 96, "bba": 120, "bca": 120}
+CREDIT_EXCEPTIONS = {}
+
+
+def check_credits():
+    """Stop the build if a semester's rows do not add up to its printed total."""
+    errors = []
+    for key, d in PROGRAMMES.items():
+        for n, (_, rows, total) in enumerate(d["sems"], 1):
+            got = sum(r[1] for r in rows if not isinstance(r, str))
+            if got != total and (key, n) not in CREDIT_EXCEPTIONS:
+                errors.append(f"{key} semester {n}: courses add up to {got}, total says {total}")
+        got = sum(s[2] for s in d["sems"])
+        if got != PROGRAMME_CREDITS.get(key):
+            errors.append(f"{key}: semesters add up to {got}, programme is {PROGRAMME_CREDITS.get(key)}")
+    if errors:
+        raise SystemExit("credit totals do not match:\n  " + "\n  ".join(errors))
+
+
 if __name__ == "__main__":
+    check_credits()
     (ROOT / "index.html").write_text(home_page())
     for k, d in PROGRAMMES.items():
         (ROOT / f"{k}.html").write_text(programme_page(k, d))
