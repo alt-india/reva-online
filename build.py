@@ -760,7 +760,7 @@ def home_page():
 # Flipping this flag alone does not make the site reachable. Re-attaching the
 # domains without flipping it leaves the site live but deindexed.
 # ---------------------------------------------------------------------------
-APPROVED_FOR_PUBLIC = False
+APPROVED_FOR_PUBLIC = True
 
 
 def robots_txt():
