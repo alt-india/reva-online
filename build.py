@@ -650,7 +650,7 @@ PROGRAMMES = {
     desc="A three-year online BBA in Finance and Banking, covering accounting, economics, marketing and business law alongside banking courses.",
     student="bba_reva_student.webp", microsoft=False, spec_chip="BBA – Finance and Banking",
     duration=("36 Months", "6 Sem"), elig=("10+2", "/ equivalent qualification"), fee="₹1,30,000",
-    about_h='What you study <em>in the BBA</em>', about_img="about-bba.webp",
+    about_h='What you study <em>in the BBA</em>', about_img="BBA-Finance-and-Banking.webp",
     about=["Banking Management", "International Banking Operations", "Corporate Banking", "Banking Technology & Operations", "Investment Banking", "Banking Regulation & Risk Management"],
     curr_intro="Six semesters. Banking and finance specialisation courses start in Semester 3 and continue to Semester 6.",
     sems=[
@@ -769,7 +769,8 @@ def programme_page(key, d):
     steps = [("Counselling", "Ask about programmes, fees and eligibility."), ("Registration", "Complete the online form. A registration fee applies."),
              ("Upload documents", "Submit your academic transcripts and government ID."), ("Document verification", "Your documents are checked."),
              ("Fee payment", "Pay by term or through an EMI plan."), ("Enrolment and LMS access", "Log in to the learning management system (LMS) and start classes.")]
-    steps_html = "".join(f'<div class="step rv"><div class="ic" data-n="0{i+1}"><img src="step-{i+1}.svg" alt="" loading="lazy"></div><h3>{t}</h3><p>{p}</p></div>' for i, (t, p) in enumerate(steps))
+    step_icons = ["Counselling", "Registration", "Upload", "Verification", "Fee-Payment", "Enrolment"]   # as on the homepage
+    steps_html = "".join(f'<div class="step rv"><div class="ic" data-n="0{i+1}"><img src="{step_icons[i]}.svg" alt="" loading="lazy"></div><h3>{t}</h3><p>{p}</p></div>' for i, (t, p) in enumerate(steps))
     check = '<img src="check-red.svg" alt="" loading="lazy">'
 
     body = f'''<body data-prog="{code}">
@@ -1135,6 +1136,7 @@ def vercel_config():
 # files, so the build gives the same bytes with or without the images present.
 # When the image is present the build checks it against this table.
 IMG_SIZES = {
+    "BBA-Finance-and-Banking.webp": (388, 241),
     "about-bba.webp": (494, 324),
     "about-bca.webp": (494, 324),
     "about-mba.webp": (494, 324),
@@ -1211,12 +1213,6 @@ IMG_SIZES = {
     "Reva-logo.svg": (287, 37),
     "REVA-University-student.webp": (613, 749),
     "REVA_about_new.webp": (561, 256),
-    "step-1.svg": (23, 23),
-    "step-2.svg": (22, 22),
-    "step-3.svg": (23, 23),
-    "step-4.svg": (24, 22),
-    "step-5.svg": (24, 24),
-    "step-6.svg": (22, 22),
     "student-corner-featured.webp": (560, 315),
     "support-featured.webp": (560, 316),
     "Upload.svg": (23, 28),

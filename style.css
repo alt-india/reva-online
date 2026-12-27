@@ -431,6 +431,11 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
 .p-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr auto auto;column-gap:30px;align-items:end}
 .p-hero-more{grid-column:1;grid-row:2;padding-bottom:48px}
 .p-hero-visual{grid-column:2;grid-row:1/3}
+/* the heading starts at the same height on every programme */
+@media (min-width:901px){
+  .p-hero-grid{grid-template-rows:auto 1fr auto}
+  .p-hero-copy,.p-hero-more{align-self:start}
+}
 .facts-bar{grid-column:1/-1;grid-row:3}
 .crumb{font-size:13px;color:rgba(255,255,255,.65);margin-bottom:18px}
 .p-hero .kicker{color:rgba(255,255,255,.86);margin-bottom:16px}
@@ -456,7 +461,7 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
 .p-hero-visual{position:relative;display:flex;justify-content:center}
 .p-hero-visual img{position:relative;z-index:2;width:min(470px,100%);filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
 .p-hero-visual .dot{z-index:1}
-.facts-bar{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr 1.3fr 1fr;padding:30px 0 34px;background:var(--ink);border-top:1px solid rgba(255,255,255,.16)}
+.facts-bar{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr 1.3fr 1fr;padding:30px 0 34px;border-top:1px solid rgba(255,255,255,.16)}
 .facts-bar>div{padding:0 28px;border-left:1px solid rgba(255,255,255,.14)}
 .facts-bar>div:first-child{border-left:0;padding-left:0}
 .facts-bar>div:last-child{padding-right:0}
@@ -474,6 +479,8 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
 .about-grid .spec-list{margin:26px 0 30px}
 .about-img{border-radius:var(--r-lg);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
 .about-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
+/* this photo has rounded corners in the file, so it is enlarged past them */
+body[data-prog="BBA"] .about-img img{object-position:left center;transform:scale(1.08)}
 .curr{margin-top:36px}
 .sem{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;transition:border-color .25s,box-shadow .25s}
 .sem:first-child{border-top:1px solid var(--line)}
