@@ -41,6 +41,11 @@ def one(pattern, source):
     return m.group(1) if m else ""
 
 
+def same_elig(s):
+    """'10+2 / Equivalent' and '10+2 or equivalent' are the same criterion."""
+    return " ".join(s.lower().replace("/", " or ").split())
+
+
 def digits(s):
     return re.sub(r"\D", "", s)
 
@@ -153,7 +158,7 @@ for key in PROGRAMMES:
     check(key, "description is the visible intro", p["description"], text(one(r'<p class="sub">(.*?)</p>', source)))
     check(key, "credits", p["numberOfCredits"], credits)
     check(key, "duration", p["timeToComplete"], f"P{months}M")
-    check(key, "prerequisites", p["programPrerequisites"], fact["Eligibility"])
+    check(key, "prerequisites", same_elig(p["programPrerequisites"]), same_elig(fact["Eligibility"]))
     check(key, "price", (p["offers"]["price"], p["offers"]["priceCurrency"]), (digits(fee), "INR"))
     check(key, "url", (p["url"], p["offers"]["url"]), (url, url))
 
@@ -198,7 +203,7 @@ for a, b in (("mba", "mca"), ("bba", "bca")):
     check("home", f"{names} length answer", re.search(rf"{names} take {f['months']} months .*?carry {f['credits']} credits",
           faq.get("How long are the programmes, and how many credits are they?", "")) is not None)
     for k in (a, b):
-        check("home", f"{k} eligibility on its card", facts[k]["elig"] in cards)
+        check("home", f"{k} eligibility on its card", same_elig(facts[k]["elig"]) in same_elig(cards))
 check("home", "cards mention no credit figure the programme pages lack",
       set(re.findall(r"(\d+) credits", cards)) <= {str(f["credits"]) for f in facts.values()})
 check("site", "titles and descriptions are unique", len({*titles, title}) + len({*descs, desc}), 10)
