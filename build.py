@@ -264,22 +264,23 @@ def footer():
       <div class="f-row"><img src="location.svg" alt="" loading="lazy"><span>Rukmini Knowledge Park, Kattigenahalli, Yelahanka, Bangalore, Karnataka, India, 560 064</span></div>
       <div class="f-row"><img src="calling.svg" alt="" loading="lazy"><a href="tel:+918951960141">+91 89519 60141</a></div>
       <div class="f-row"><img src="mail.svg" alt="" loading="lazy"><a href="mailto:admissions@revaonline.in">admissions@revaonline.in</a></div>
-      <h2 style="margin:22px 0 0">Follow Us</h2>
+      <h2 class="f-follow">Follow us</h2>
       <div class="f-social">
-        <a href="https://www.facebook.com/REVAUniversityofficial/" target="_blank" rel="noopener" aria-label="Facebook"><img src="facebook.svg" alt="" loading="lazy"></a>
-        <a href="https://www.youtube.com/@revauniversity_official" target="_blank" rel="noopener" aria-label="YouTube"><img src="youtube.svg" alt="" loading="lazy"></a>
-        <a href="https://www.instagram.com/revauniversity_online" target="_blank" rel="noopener" aria-label="Instagram"><img src="instagram.svg" alt="" loading="lazy"></a>
-        <a href="https://www.linkedin.com/in/reva-online-1426b1448" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="linkden.svg" alt="" loading="lazy"></a>
+        <a href="https://www.facebook.com/REVAUniversityofficial/" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)"><img src="facebook.svg" alt="" loading="lazy"></a>
+        <a href="https://www.youtube.com/@revauniversity_official" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"><img src="youtube.svg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/revauniversity_online" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><img src="instagram.svg" alt="" loading="lazy"></a>
+        <a href="https://www.linkedin.com/in/reva-online-1426b1448" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><img src="linkden.svg" alt="" loading="lazy"></a>
       </div>
     </div>
     <div>
       <h2>Programmes</h2>
-      <h3>Post Graduate</h3>
+      <h3>Postgraduate</h3>
       <ul>
-        <li><a href="mca.html">MCA</a></li>
+        <li><a href="mba.html">MBA</a></li>
 {mba}
+        <li><a href="mca.html">MCA</a></li>
       </ul>
-      <h3>Under Graduate</h3>
+      <h3>Undergraduate</h3>
       <ul><li><a href="bca.html">BCA</a></li><li><a href="bba.html">BBA – Finance and Banking</a></li></ul>
     </div>
     <div>
@@ -294,22 +295,27 @@ def footer():
     <div>
       <h2>Admissions</h2>
       <ul>
-        <li><a href="#" class="js-enquire">Apply Now</a></li>
-        <li><a href="#" class="js-enquire">Free Counselling</a></li>
-        <li><a href="#" class="js-enquire">Request a Call Back</a></li>
+        <li><button type="button" class="js-enquire">Apply Now</button></li>
+        <li><button type="button" class="js-enquire">Free Counselling</button></li>
+        <li><button type="button" class="js-enquire">Request a Call Back</button></li>
       </ul>
     </div>
   </div>
   <div class="container f-bottom">
     <span>© 2026 REVA University Online. All rights reserved.</span>
+    <ul>
+      <li>{official("privacy-policy", "Privacy policy")}</li>
+      <li>{official("terms-conditions", "Terms &amp; conditions")}</li>
+      <li>{official("mandatory-disclosures", "Mandatory disclosures")}</li>
+    </ul>
     <span><b>Official Partner of REVA University</b></span>
   </div>
 </footer>
 
-<div class="m-bar" id="mbar">
-  <a href="#" class="btn btn-line js-enquire">Free Counselling</a>
-  <a href="#" class="btn btn-red js-enquire">Apply Now</a>
-</div>
+<aside class="m-bar" id="mbar" aria-label="Enquire">
+  <button type="button" class="btn btn-line js-enquire">Free Counselling</button>
+  <button type="button" class="btn btn-red js-enquire">Apply Now</button>
+</aside>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">

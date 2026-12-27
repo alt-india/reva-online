@@ -131,7 +131,7 @@ section>.container{position:relative;z-index:1}
   .menu>.btn{width:100%;margin-top:24px}
 }
 /* A short window, such as a phone on its side or 400% zoom, cannot spare the bar. */
-@media (max-height:480px){.site-header:not(.menu-open){position:relative}}
+@media (max-height:480px){.site-header:not(.menu-open){position:relative} .m-bar{display:none!important}}
 
 /* ---------- hero ---------- */
 .hero{background:var(--ink);color:#fff;padding:148px 0 0;overflow:hidden;isolation:isolate}
@@ -319,21 +319,24 @@ details p{color:var(--muted);font-size:15px;padding:0 4px 22px;max-width:640px}
 /* ---------- footer ---------- */
 footer{background-color:var(--cream);border-top:1px solid var(--line);padding:72px 0 0;font-size:14px;color:var(--muted)}
 .f-grid{display:grid;grid-template-columns:1.3fr 1.2fr .9fr .9fr;gap:40px}
-.f-logo img{height:38px;width:auto;margin-bottom:18px}
+.f-logo{display:block;margin:-14px 0 14px -6px}   /* the file has blank space round the logo */
+.f-logo img{height:56px;width:auto}
 .f-about{max-width:280px;margin-bottom:20px}
 .f-row{display:flex;gap:12px;align-items:flex-start;max-width:280px}
 .f-row img{width:18px;height:18px;margin-top:2px;flex:none}
-.f-social{display:flex;gap:10px;margin-top:20px}
-.f-social a{width:38px;height:38px;border-radius:50%;border:1px solid #F2C4C3;display:grid;place-items:center;transition:.25s;background:#fff}
+.f-social{display:flex;gap:10px}
+footer .f-follow{margin:24px 0 12px}
+.f-social a{width:44px;height:44px;border-radius:50%;border:1px solid #F2C4C3;display:grid;place-items:center;transition:.25s;background:#fff}
 .f-social a:hover{background:var(--pink);border-color:var(--red);transform:translateY(-2px)}
-.f-social img{width:16px;height:16px}
-footer h5,footer h2{color:var(--ink);font-size:15px;font-weight:700;margin-bottom:16px}
-footer h6,footer h3{color:var(--ink);font-size:13px;font-weight:600;margin:10px 0 4px}
+.f-social img{width:18px;height:18px}
+footer h2{color:var(--ink);font-size:15px;font-weight:700;margin-bottom:16px}
+footer h3{color:var(--ink);font-size:13px;font-weight:600;margin:10px 0 4px}
 footer ul{list-style:none}
-footer li{padding:5px 0}
-footer li a{transition:color .2s}
-footer li a:hover{color:var(--red)}
+footer li a,footer li button{display:inline-block;padding:5px 0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:color .2s}
+footer li a:hover,footer li button:hover{color:var(--red)}
 .f-bottom{margin-top:56px;border-top:1px solid var(--line);padding:22px 0 26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
+.f-bottom ul{display:flex;flex-wrap:wrap;gap:0 24px}
+.f-bottom{align-items:center}
 .f-bottom b{color:var(--ink);font-weight:600}
 
 .m-bar{display:none}
@@ -378,6 +381,7 @@ footer li a:hover{color:var(--red)}
   .m-bar.show{transform:none;visibility:visible}
   .m-bar .btn{flex:1;padding:15px 10px}
   footer{padding-bottom:84px}
+  html{scroll-padding-bottom:88px}
   .track img{height:46px}.track{gap:48px;padding-right:48px}
   .partners .track img{height:36px}
 }
@@ -408,7 +412,10 @@ footer li a:hover{color:var(--red)}
   .steps{grid-template-columns:1fr 1fr;gap:34px 14px}
   .ben-cards{grid-template-columns:1fr}
   .bc.wide{grid-column:auto;display:block}.bc.wide .ic{margin-bottom:16px}
-  .f-grid{grid-template-columns:1fr;gap:34px}
+  .f-grid{grid-template-columns:1fr 1fr;gap:34px 24px}
+  .f-grid>:nth-child(-n+2){grid-column:1/-1}
+  footer li a,footer li button{padding:9px 0}
+  .f-bottom{flex-direction:column;align-items:flex-start;gap:10px;margin-top:36px}
   .two{grid-template-columns:1fr;gap:0}
   .counsel .btn,.cta .btn,.head>.btn{width:100%}
   .cta .btns{flex-direction:column}
@@ -421,6 +428,7 @@ footer li a:hover{color:var(--red)}
 .spec-chip{display:inline-flex;align-self:flex-start;font-size:12px;font-weight:600;color:var(--red);background:var(--pink);border:1px solid #FBD3D2;padding:5px 10px;border-radius:4px;margin:-8px 0 18px}
 .f-row a:hover{color:var(--red)}
 .f-row{margin-bottom:12px}
+.f-row a{padding:6px 0;margin:-6px 0}
 
 /* ---------- programme pages ---------- */
 .p-hero{background:var(--ink);color:#fff;padding:120px 0 0;overflow:hidden;isolation:isolate}
@@ -567,7 +575,6 @@ footer li a:hover{color:var(--red)}
   .tiles{grid-template-columns:repeat(3,1fr)}
   .fit{grid-template-columns:1fr}
 }
-.f-logo img{height:56px;margin-left:-6px}
 
 /* ---------- electives / specialisations ---------- */
 .electives{border-top:1px solid var(--line)}
