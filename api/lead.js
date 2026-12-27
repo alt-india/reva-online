@@ -53,7 +53,10 @@ module.exports = async (req, res) => {
   } catch (err) {
     return reply(400, 'parse', { error: 'invalid' });
   }
-  if (data && data.company) return reply(204, 'honeypot');
+  // Honeypot. Renamed from 'company', which browsers and password managers
+  // autofill as an organisation field -- a real student could trip it. Accept
+  // either name so an older cached page cannot bypass the trap.
+  if (data && (data.hp_ref || data.company)) return reply(204, 'honeypot');
   if (!data || !validLead(data)) return reply(400, 'validation', { error: 'invalid' });
 
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() ||
@@ -62,11 +65,25 @@ module.exports = async (req, res) => {
   if (data.dryRun === true) return reply(200, 'dry_run', { ok: true, dryRun: true, validated: true });
 
   try {
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(data)
-    });
+    // Without a timeout a hanging upstream holds the function open until the
+    // platform kills it, and the student sees nothing either way.
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), 10000);
+    let response;
+    try {
+      response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data),
+        signal: ac.signal
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+    // NOTE: this confirms the upstream accepted the HTTP request, not that it
+    // stored the lead. Google Apps Script can return 200 while failing
+    // internally, and we cannot see inside it. A 200 here means delivered as
+    // far as we can observe -- it is not proof of storage.
     if (!response.ok) return reply(502, 'upstream_status', { error: 'upstream failed' });
   } catch (err) {
     return reply(502, 'upstream_network', { error: 'upstream failed' });

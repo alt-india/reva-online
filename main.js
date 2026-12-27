@@ -8,6 +8,14 @@ const LEAD_ENDPOINT = '/api/lead';
 // every website enquiry hands off to Swathi on WhatsApp
 const WA_NUMBER = "918951960141";
 
+// Analytics. No-op until a GA4 id is configured, and never carries personal
+// data -- no name, phone, email or city is ever sent as an event parameter.
+const CONSENT_VERSION = window.CONSENT_VERSION || 'unversioned';
+
+function track(event, params) {
+  try { if (window.gtag) window.gtag('event', event, params || {}); } catch (err) { /* never break the form */ }
+}
+
 const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const isMobile = () => matchMedia('(max-width:900px)').matches;
@@ -35,6 +43,7 @@ const markTab = panel => $$('.side-nav>li').forEach(li => {
   $('.tab', li).setAttribute('aria-expanded', on);
 });
 function openMega(panel = 'programmes') {
+  track('menu_open', { panel: panel });
   showPanel(panel);
   mega.classList.add('show');
   document.body.style.overflow = 'hidden';
@@ -68,11 +77,16 @@ const preview = $('#pPreview');
 function setPreview(a) {
   if (!a || !preview) return;
   $$('.avail a').forEach(x => x.classList.toggle('on', x === a));
-  $('img', preview).src = a.dataset.img;
-  $('.pmeta', preview).textContent = a.dataset.meta;
-  $('h3', preview).textContent = a.dataset.title;
-  $('p', preview).textContent = a.dataset.desc;
-  $('.btn', preview).href = a.getAttribute('href');
+  const img = $('img', preview);
+  const meta = $('.pmeta', preview);
+  const title = $('.ptitle', preview);
+  const desc = $('.ptitle + p', preview);
+  const btn = $('.btn', preview);
+  if (img) img.src = a.dataset.img || '';
+  if (meta) meta.textContent = a.dataset.meta || '';
+  if (title) title.textContent = a.dataset.title || '';
+  if (desc) desc.textContent = a.dataset.desc || '';
+  if (btn) btn.href = a.getAttribute('href') || '#';
 }
 $$('.levels button').forEach(b => b.addEventListener('click', () => {
   $$('.levels button').forEach(x => x.classList.toggle('on', x === b));
@@ -103,6 +117,12 @@ $$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; i
 /* ---------- enquiry modal ---------- */
 const modal = $('#modal'), prog = $('#programme');
 function openModal(p) {
+  // Reset panels: reopening after a success or failure previously showed the
+  // stale result instead of a fresh form.
+  const fb = $('#formBody'), okp = $('#ok'), fp = $('#failed');
+  if (fb) fb.style.display = '';
+  if (okp) okp.style.display = 'none';
+  if (fp) fp.hidden = true;
   if (p) prog.value = p;
   modal.classList.add('show');
   document.body.style.overflow = 'hidden';
@@ -110,6 +130,10 @@ function openModal(p) {
 }
 const closeModal = () => { modal.classList.remove('show'); document.body.style.overflow = mega.classList.contains('show') ? 'hidden' : ''; };
 $$('.js-enquire').forEach(b => b.addEventListener('click', e => {
+  track('enquiry_open', {
+    programme: b.dataset.prog || document.body.dataset.prog || 'unspecified',
+    cta: (b.textContent || '').trim().slice(0, 40)
+  });
   e.preventDefault();
   if (mega.classList.contains('show')) closeMega();
   if (isMobile()) setTabs(false);
@@ -233,19 +257,26 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); close
 
 $('#lead').addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target;
+  const failedPanel = $('#failed');
+  if (failedPanel) failedPanel.hidden = true;
   const phoneDigits = cleanPhone(f.querySelector('#phone').value);
   const ccOpt = countryOpt();
   // never block the submit: the endpoint decides whether a lead is reachable
   if (ccOpt && phoneValid(phoneDigits)) hidePhoneError();
   const consentEl = f.querySelector('#consent');
-  if (consentEl && !consentEl.checked) { consentEl.reportValidity(); return; }
+  if (consentEl && !consentEl.checked) { consentEl.reportValidity(); track('enquiry_invalid', { field: 'consent' }); return; }
   const data = Object.fromEntries(new FormData(f));
   // honeypot: real people never fill this, bots usually do
-  if (data.company) { $('#formBody').style.display = 'none'; $('#ok').style.display = 'block'; return; }
+  // The honeypot is NOT handled here. Previously a filled field short-circuited
+  // straight to the thank-you screen without sending anything, so a student
+  // whose browser autofilled it was told a counsellor would call and their
+  // enquiry was discarded. The server absorbs honeypot hits instead, which
+  // still tells a bot nothing while keeping humans on a real code path.
   data.phone = phoneDigits;
   data.cc = ccOpt ? ccOpt.value.replace(/\D/g, '') : '91';
   data.country = ccOpt ? countryName(ccOpt) : '';
-  Object.assign(data, { source: 'reva-online-landing', page: location.href, ts: new Date().toISOString() });
+  Object.assign(data, { source: 'reva-online-landing', page: location.href,
+                      ts: new Date().toISOString(), consent_version: CONSENT_VERSION });
   new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith('utm_') || k === 'fbclid' || k === 'gclid') data[k] = v; });
 
   const payload = JSON.stringify(data);
@@ -256,22 +287,67 @@ $('#lead').addEventListener('submit', async e => {
   // 5xx or a dropped connection; beyond that the WhatsApp path below is the
   // student's route through, and it is shown either way.
   let delivered = false;
+  let lastStatus = 0;
   for (let attempt = 0; attempt < 2 && !delivered; attempt++) {
     try {
-      const response = await fetch(LEAD_ENDPOINT, request);
+      const ac = new AbortController();
+      const timer = setTimeout(() => ac.abort(), 12000);
+      let response;
+      try {
+        response = await fetch(LEAD_ENDPOINT, { ...request, signal: ac.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+      lastStatus = response.status;
       if (response.ok || response.status === 204) { delivered = true; break; }
       if (response.status < 500) break;   // 4xx is a rejection, not an outage
     } catch (err) { /* network failure -- retry once */ }
   }
-  if (!delivered) console.error('lead POST did not confirm delivery');
+  // Build the WhatsApp fallback link first: it is the student's route through
+  // whether the submission succeeded or failed.
+  const waMsg = (prefix) => 'Hi, ' + prefix
+    + (data.programme ? ' about the ' + data.programme + ' programme' : '')
+    + '. My name is ' + data.name + '.';
+  const waHref = (prefix) =>
+    'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waMsg(prefix));
 
   const wa = $('#waBtn');
   if (wa) {
-    const num = WA_NUMBER;
-    const msg = 'Hi, I just submitted an enquiry on revaonline.in' + (data.programme ? ' about the ' + data.programme + ' programme' : '') + '. My name is ' + data.name + '.';
-    wa.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+    wa.href = waHref('I just submitted an enquiry on onlinereva.in');
+    if (!wa.dataset.tracked) {
+      wa.dataset.tracked = '1';
+      wa.addEventListener('click', () => track('whatsapp_click', { from: 'success' }));
+    }
   }
+
+  if (!delivered) {
+    // Previously this only logged, then showed the thank-you screen anyway, so a
+    // student whose enquiry was rejected or lost was told a counsellor would
+    // call. They waited for a call that was never coming, and a Lead conversion
+    // fired for an enquiry nobody received.
+    const why = $('#failedWhy');
+    if (why) {
+      if (lastStatus === 429) {
+        why.textContent = 'That is a few attempts in a short time. Please wait a couple of '
+          + 'minutes and try again, or message us on WhatsApp and we will pick it up there.';
+      } else if (lastStatus >= 400 && lastStatus < 500) {
+        why.textContent = 'Some details could not be accepted. Please check your mobile number '
+          + 'and email, then try again.';
+      } else {
+        why.textContent = 'Something went wrong on our side. Your details are still in the '
+          + 'form, so you can try again.';
+      }
+    }
+    const fwa = $('#failedWa');
+    if (fwa) fwa.href = waHref('I tried to enquire on onlinereva.in but the form did not go through');
+    const failed = $('#failed');
+    if (failed) failed.hidden = false;
+    track('enquiry_failed', { status: lastStatus || 0, programme: data.programme || 'unspecified' });
+    return;   // the form stays filled in, so nothing the student typed is lost
+  }
+
   $('#formBody').style.display = 'none'; $('#ok').style.display = 'block';
+  track('enquiry_submit', { programme: data.programme || 'unspecified' });
   if (window.fbq) fbq('track', 'Lead');
 });
 

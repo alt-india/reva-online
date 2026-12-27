@@ -10,6 +10,27 @@ programmes, aimed primarily at Indian working professionals. Its job is to help
 a prospective student decide, honestly and quickly, whether a REVA online degree
 is right for them — and to capture a qualified enquiry when it is.
 
+## ⛔ THE SITE IS NOT LIVE — pending university approval
+
+**REVA University has not approved this site for public release.** Until they do:
+
+- Production serves a **holding page on every path**. The real pages are built
+  and deployed but unreachable. `robots.txt` disallows everything.
+- The only place the real site can be seen is the **protected review preview**:
+  `https://reva-online-git-review-alt-india.vercel.app` (behind Vercel login).
+- `build.py` carries `APPROVED_FOR_PUBLIC = False`. **Do not change it.**
+  Only the CEO decides when the site goes live, and only after the university
+  has reviewed it. Going live is done through the `/golive` skill.
+- No analytics is emitted while unapproved — an unapproved site should not be
+  sending measurement traffic anywhere.
+- **Never run `vercel domains remove`.** It strips the domain's ownership from
+  the Vercel team, not just its project assignment, and taking the site down
+  does not require it.
+
+Work continues normally: branch, PR, CI, review, merge. Merging to `main` is
+safe because production is masked. Nothing any agent does makes the site
+publicly visible — only flipping that one flag does, and that is the CEO's call.
+
 ## Stack — read this before proposing any change
 - **Static HTML/CSS/JS. No framework. No `package.json` at the site level.**
 - **`build.py` is the source of truth for page structure.** Shared fragments

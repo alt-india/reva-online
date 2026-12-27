@@ -696,3 +696,13 @@ footer li a:hover{color:var(--red)}
    unaffected -- which matters because this cannot be checked in a browser. */
 .hero-visual .ring{display:none}
 .grid-bg::before,.grid-dark::before{display:none}
+
+/* Submission failure state (found by product-manager audit, 2026-12-27).
+   A rejected or lost enquiry previously still showed the thank-you screen, so a
+   student waited for a call that was never coming. */
+.failed{text-align:center;padding:8px 0}
+.failed b{display:block;font-size:19px;margin:14px 0 8px}
+.failed span{display:block;color:var(--muted);font-size:14px;margin-bottom:20px;line-height:1.55}
+.failed .btn{width:100%;margin-bottom:10px}
+.tick-warn{display:grid;place-items:center;width:52px;height:52px;margin:0 auto;border-radius:50%;
+  background:#FDECEA;color:#C62828;font-size:26px;font-weight:800;line-height:1}
