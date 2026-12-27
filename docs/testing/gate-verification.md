@@ -85,3 +85,40 @@ tests in the same session counted against the same IP window.
 **Never exercised:** the real delivery path to the upstream Apps Script. It
 cannot be tested without sending an actual enquiry, so it stays untested by
 design. A genuine student submission is its first real execution.
+
+## Offline release gates · 27 December 2026
+
+I ran the workflow shell steps locally in temporary Git copies of the tracked
+files. The held checkout passed 260/260 smoke checks. A simulated review
+checkout with approval enabled and vercel.json removed from both disk and the
+temporary Git index passed 261/261. The quality steps passed in both copies.
+The lead API suite reported 40 passes, six TODOs and zero failures. All four
+eligibility checks and 32 agent definitions passed.
+
+Both workflows run on pull requests and pushes to main and review without path
+filters. Smoke compares all ten outputs before any checkout rebuild. It also
+builds held with a dummy analytics ID, then public without and with that ID in
+the same temporary directory. This tests removal of an existing mask. The
+fragment checks now run in smoke, replacing the separate file-only link job.
+
+Each row below produced a nonzero exit in a temporary copy. For generator
+mutations I rebuilt the copy before running smoke to test the policy independently
+of file drift.
+
+| Gate | Mutation | Observed rejection |
+|---|---|---|
+| Integrity | Deleted each of the seven HTML outputs, robots.txt, sitemap.xml and vercel.json separately while held | All ten deletions failed the clean build comparison |
+| Expected absence | Added an untracked vercel.json to the public copy | Unexpected file failed comparison |
+| Routing | Restored the API exception, then separately disabled deletion of the mask on approval | POST /api/lead escaped the held route simulation in the first case. Public routing retained the mask in the second |
+| Indexing | Reversed each robots policy separately, changed the canonical destination or changed sitemap locations | Each failed its corresponding policy check |
+| Analytics | Removed the approval condition or disabled injection entirely | Held analytics or missing configured public analytics failed |
+| Fragments | Renamed the admissions ID, broke a local curriculum link or changed the finance-marketing tab key | Cross-page, same-page and MBA target checks each failed |
+| Scanner | Added a synthetic password on line 2 of a tracked JS file, then removed the file from disk only | Reported filename and line without the synthetic value. The read error also failed the step |
+| Notices | Reversed the prohibition on changing approval while keeping SITE STATUS | Named the affected agent and failed |
+| Uptime | Stubbed curl for both hosts in each state with the opposite page at 200, a 404 page at 200, HTTP 503 or a transport failure | All failed. Only the expected page at 200 passed |
+
+Production uptime reads main even on manual dispatch from review. These tests
+used local responses only. They did not exercise incident creation, hosted CI,
+Vercel routing, real lead delivery or live production. The six MBA targets were
+checked statically. The sandbox denied local HTTP binding and Chrome failed to
+launch, so the visual matrix was not verified.

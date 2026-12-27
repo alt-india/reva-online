@@ -1,15 +1,27 @@
 """Read-only smoke checks for the generated site. Run from the repository root."""
 
+import ast
 import json
+import re
+import shutil
+import subprocess
+import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urljoin, urlsplit
 
 PAGES = ("index.html", "mba.html", "mca.html", "bba.html", "bca.html", "404.html")
 FORBIDDEN = {"aggregateRating", "review", "award", "ratingValue", "reviewCount"}
 ROOT = Path.cwd()
+SITE = "https://onlinereva.in/"
+OUTPUTS = PAGES + ("holding.html", "robots.txt", "sitemap.xml", "vercel.json")
+SPECIALISATIONS = ("finance-business-analytics", "finance-human-resource",
+                   "finance-international-business", "finance-marketing",
+                   "finance-operations-management", "hr-marketing")
 
 
 class Page(HTMLParser):
@@ -20,6 +32,8 @@ class Page(HTMLParser):
         self.links = set()
         self.ids = set()
         self.in_lead = False
+        self.spec_links = set()
+        self.in_specs = False
         self.form_ids = set()
         self.consent = []
         self.titles = []
@@ -37,6 +51,10 @@ class Page(HTMLParser):
                 self.links.add(a[key].strip())
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             self.headings.append((int(tag[1]), self.getpos()[0]))
+        if "specs-inline" in a.get("class", "").split():
+            self.in_specs = True
+        if self.in_specs and tag == "a":
+            self.spec_links.add(a.get("href"))
         if tag == "form":
             self.in_lead = ident == "lead"
         if self.in_lead:
@@ -55,10 +73,144 @@ class Page(HTMLParser):
             self.capture[-1] += data
 
     def handle_endtag(self, tag):
+        if tag == "div":
+            self.in_specs = False
         if tag in ("script", "title"):
             self.capture = None
         if tag == "form":
             self.in_lead = False
+
+
+def canonical(name):
+    return SITE + ("" if name == "index.html" else name)
+
+
+def canonicals(page):
+    return [a.get("href") for a in page.tags["link"]
+            if "canonical" in a.get("rel", "").lower().split()]
+
+
+def parse(source):
+    page = Page()
+    page.feed(source)
+    page.close()
+    return page
+
+
+@lru_cache(None)
+def destination(path):
+    return parse(path.read_text())
+
+
+def check_specialisations(page, check):
+    tabs = [a["data-t"] for a in page.tags["button"] if "data-t" in a]
+    panes = [a.get("data-t", "") for a in page.tags["div"]
+             if "el-pane" in a.get("class", "").split()]
+    for slug in SPECIALISATIONS:
+        check("#" + slug in page.spec_links and tabs.count(slug) == panes.count(slug) == 1,
+              f"specialisation #{slug} has link, tab and panel")
+    js = Path("main.js").read_text()
+    check(any(a.get("src", "").split("?")[0].lstrip("/") == "main.js"
+              for a in page.tags["script"]) and "location.hash" in js and "hashchange" in js,
+          "loads specialisation hash handler")
+
+
+def approved(source):
+    flags = re.findall(r"^APPROVED_FOR_PUBLIC = (True|False)$", source, re.M)
+    if len(flags) != 1:
+        raise ValueError("expected one literal APPROVED_FOR_PUBLIC assignment")
+    return flags[0] == "True"
+
+
+def check_identity(source, public):
+    page = parse(source)
+    holding = "This site is not yet available." in source
+    if public:
+        return (not holding and canonicals(page) == [SITE] and
+                len(page.tags["h1"]) == 1 and "lead" in page.ids and
+                page.titles == destination(ROOT / "index.html").titles)
+    return (holding and page.titles == ["REVA University Online"] and
+            "<h1>REVA University Online</h1>" in source and
+            not canonicals(page) and not page.tags["script"] and
+            any(a.get("name") == "robots" and "noindex" in a.get("content", "")
+                for a in page.tags["meta"]))
+
+
+def check_release(folder, public, measurement, check):
+    config = folder / "vercel.json"
+    if public:
+        check(not config.exists() and not config.is_symlink(), "no holding routes or vercel.json")
+        check(Path("api/lead.js").is_file(), "lead function available without route override")
+    else:
+        routes = [{"src": r"^/robots\.txt$", "dest": "/robots.txt"},
+                  {"src": "/(.*)", "dest": "/holding.html"}]
+        actual = json.loads(config.read_text())
+        check(actual == {"routes": routes}, "only robots.txt bypasses holding")
+        for path in ("/", "/mba.html", "/api/lead", "/api/lead/", "/nested/missing"):
+            target = next((r.get("dest") for r in actual["routes"]
+                           if re.fullmatch(r["src"], path) and "POST" in r.get("methods", ["POST"])), None)
+            check(target == "/holding.html", f"POST {path} masked")
+
+    policy = ["User-agent: *"] + (["Allow: /", "Sitemap: " + SITE + "sitemap.xml"]
+                                  if public else ["Disallow: /"])
+    lines = (folder / "robots.txt").read_text().splitlines()
+    check([s.strip() for s in lines if s.strip() and not s.startswith("#")] == policy,
+          "robots matches approval")
+    tree = ET.parse(folder / "sitemap.xml")
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    urls = [e.text for e in tree.findall(f"{ns}url/{ns}loc")]
+    check(tree.getroot().tag == ns + "urlset" and
+          sorted(urls) == sorted(map(canonical, PAGES[:-1])), "exact sitemap URLs")
+    for filename in PAGES + ("holding.html",):
+        html = (folder / filename).read_text()
+        if filename == "holding.html":
+            check(check_identity(html, False), "holding identity and noindex")
+        else:
+            page = parse(html)
+            check(canonicals(page) == [canonical(filename)], filename + " exact canonical")
+            if public and filename != "404.html":
+                check(not any(a.get("name") == "robots" and "noindex" in a.get("content", "").lower()
+                              for a in page.tags["meta"]), filename + " indexable")
+        if public and measurement and filename != "holding.html":
+            ok = ("googletagmanager.com/gtag/js?id=" + measurement in html and
+                  "gtag('config','" + measurement + "'" in html)
+        else:
+            ok = not re.search(r"googletagmanager|google-analytics|gtag\s*\(|fbq\s*\(|connect\.facebook", html, re.I)
+        check(ok, filename + " analytics policy")
+
+
+def check_builds(check):
+    source = Path("build.py").read_text()
+    current = approved(source)
+    with TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        for item in ("home.html", "electives.py"):
+            shutil.copyfile(item, folder / item)
+
+        def build(code):
+            (folder / "build.py").write_text(code)
+            subprocess.run([sys.executable, "-B", "build.py"], cwd=folder, check=True)
+
+        build(source)
+        configured = next(ast.literal_eval(node.value) for node in ast.parse(source).body
+                          if isinstance(node, ast.Assign) and
+                          any(getattr(t, "id", None) == "GA4_MEASUREMENT_ID" for t in node.targets))
+        check_release(folder, current, configured, check)
+        for filename in OUTPUTS:
+            local, fresh = Path(filename), folder / filename
+            expected = filename != "vercel.json" or not current
+            ok = (local.is_file() and fresh.is_file() and local.read_bytes() == fresh.read_bytes()
+                  if expected else not local.exists() and not fresh.exists())
+            check(ok and not local.is_symlink(), filename + " matches clean build including absence")
+
+        # Build held first so public mode must actively remove a stale mask.
+        for public, measurement in ((False, "G-OFFLINE123"), (True, ""), (True, "G-OFFLINE123")):
+            code = re.sub(r"^APPROVED_FOR_PUBLIC = .*", f"APPROVED_FOR_PUBLIC = {public}", source, flags=re.M)
+            code, count = re.subn(r"^GA4_MEASUREMENT_ID = .*", f'GA4_MEASUREMENT_ID = "{measurement}"',
+                                  code, flags=re.M)
+            check(count == 1, "configured temporary analytics fixture")
+            build(code)
+            check_release(folder, public, measurement, check)
 
 
 def resolves(name, link):
@@ -71,7 +223,14 @@ def resolves(name, link):
         path = (ROOT / unquote(url.path).lstrip("/")).resolve()
         if path.is_dir():
             path = (path / "index.html").resolve()
-        return ROOT in path.parents and path.is_file()
+        if ROOT not in path.parents or not path.is_file():
+            return False
+        if not url.fragment or path.suffix != ".html":
+            return True
+        fragment = unquote(url.fragment)
+        if path == ROOT / "mba.html" and fragment in SPECIALISATIONS:
+            return True  # The six tab targets are checked separately.
+        return fragment in destination(path).ids
     except (ValueError, OSError, RuntimeError):
         return False
 
@@ -81,9 +240,9 @@ def reject_constant(value):
 
 
 def check_page(name, source, check):
-    page = Page()
-    page.feed(source)
-    page.close()
+    page = parse(source)
+    if name == "mba.html":
+        check_specialisations(page, check)
     tags = page.tags
     for tag in ("h1", "main", "nav", "header"):
         count = len(tags[tag])
@@ -126,7 +285,7 @@ def check_page(name, source, check):
                   if a.get("fetchpriority", "").lower() != "high" and "knot" not in a.get("class", "").split()]
     check(not unexpected, "only hero images are non-lazy", unexpected)
     broken = sorted(link for link in page.links if not resolves(name, link))
-    check(not broken, "internal href/src files exist", broken)
+    check(not broken, "internal files and fragments resolve", broken)
     check(len(page.consent) == 1, "one consent checkbox in #lead")
     for checkbox in page.consent:
         check(checkbox.get("name", "").strip(), "consent has a name")
@@ -134,15 +293,6 @@ def check_page(name, source, check):
     check("failed" in page.form_ids, "failure panel #failed in #lead")
     check("ok" in page.form_ids, "success panel #ok in #lead")
     check("script.google.com" not in source, "no literal lead endpoint host")
-
-
-def absolute_https(value):
-    try:
-        url = urlsplit(value)
-        _ = url.port  # Validate any explicit port.
-        return url.scheme == "https" and url.hostname and not any(c.isspace() for c in value)
-    except ValueError:
-        return False
 
 
 def main():
@@ -157,28 +307,19 @@ def main():
         suffix = " — " + ", ".join(details) if details else ""
         print("PASS" if ok else "FAIL", name, reason + suffix)
 
-    for name in PAGES + ("sitemap.xml", "robots.txt"):
-        try:
-            source = Path(name).read_text(encoding="utf-8")
-            if name == "robots.txt":
-                check(source.strip(), "exists and is non-empty")
-            elif name == "sitemap.xml":
-                root = ET.fromstring(source)
-                check(True, "parses as XML")
-                locations = [(e.text or "").strip() for e in root.iter()
-                             if e.tag.split("}")[-1] == "loc"]
-                check(locations, "contains loc elements")
-                for i, value in enumerate(locations, 1):
-                    valid = absolute_https(value)
-                    check(valid, f"loc {i} is absolute HTTPS", [] if valid else [repr(value)])
-            else:
-                check_page(name, source, check)
-        except (OSError, ValueError, ET.ParseError, AssertionError) as exc:
-            check(False, f"cannot read or parse file ({exc})")
+    name = "release"
+    check_builds(check)
+    for name in PAGES:
+        if Path(name).is_file():
+            check_page(name, Path(name).read_text(), check)
 
     print(f"\n{passed + failed} checks: {passed} passed, {failed} failed")
     return 1 if failed else 0
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--uptime":
+        public = approved(Path("build.py").read_text())
+        print("expected", "public" if public else "holding")
+        raise SystemExit(0 if check_identity(Path(sys.argv[2]).read_text(), public) else 1)
     raise SystemExit(main())

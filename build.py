@@ -1126,8 +1126,8 @@ def vercel_config():
     rather than `rewrites` because routes are evaluated before the filesystem;
     a rewrite would be bypassed by the static files it is meant to mask.
 
-    /api/ is excluded so the lead function keeps working and does not need
-    reconfiguring on restore. It receives nothing while no page is reachable.
+    Only robots.txt bypasses the mask. POST /api/lead must never reach
+    the function while held, even from a previously loaded page.
     """
     import json as _json
     if APPROVED_FOR_PUBLIC:
@@ -1137,21 +1137,12 @@ def vercel_config():
         # search engines have already crawled. Going live must restore the exact
         # prior behaviour, not an approximation of it.
         return None
-    if False:
-        cfg = {}
-    else:
-        cfg = {
-            "routes": [
-                # robots.txt must stay readable: the holding page carries a
-                # noindex meta tag, but a crawler that cannot fetch robots.txt
-                # gets no directive at all. Belt and braces while unapproved.
-                {"src": "/robots.txt", "dest": "/robots.txt"},
-                # The lead function keeps working so it needs no reconfiguring
-                # on restore. It receives nothing while no page is reachable.
-                {"src": "/api/(.*)", "dest": "/api/$1"},
-                {"src": "/(.*)", "dest": "/holding.html"},
-            ]
-        }
+    cfg = {
+        "routes": [
+            {"src": r"^/robots\.txt$", "dest": "/robots.txt"},
+            {"src": "/(.*)", "dest": "/holding.html"},
+        ]
+    }
     return _json.dumps(cfg, indent=2) + "\n"
 
 
