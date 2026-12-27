@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Compare search metadata and JSON-LD with what each built page visibly says.
 
-Facts are read from the rendered HTML (facts bar, credit tables, breadcrumb,
-FAQ, homepage cards), never from build.py, so a bug in the generator cannot
-agree with itself. Launch files are checked for whichever state was built.
+The chain is: each programme page's facts bar and credit tables must equal
+PROGRAMMES in build.py, then every other statement of a fact (metadata, JSON-LD,
+FAQ answers, homepage cards, related links) must equal that programme's facts.
+Only the PROGRAMMES data is taken from build.py, none of the text it generates,
+so a bug in the generator cannot agree with itself. Launch files are checked for
+whichever state was built.
 
     python3 tools/check_seo.py              # this checkout
     python3 tools/check_seo.py --root DIR   # a go-live rehearsal copy
@@ -21,6 +24,9 @@ PROGRAMMES = ("mba", "mca", "bba", "bca")
 ap = argparse.ArgumentParser()
 ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
 root = ap.parse_args().root.resolve()
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(root))
+import build  # noqa: E402  (the build.py under test, which --root may move)
 
 count, failures = 0, []
 
@@ -41,9 +47,28 @@ def one(pattern, source):
     return m.group(1) if m else ""
 
 
-def same_elig(s):
-    """'10+2 / Equivalent' and '10+2 or equivalent' are the same criterion."""
-    return " ".join(s.lower().replace("/", " or ").split())
+def criterion(s):
+    """One spelling per eligibility rule, so wording may differ but the rule may not.
+
+    "Bachelor's Degree (Min. 50%)" and "a bachelor's degree with a minimum of 50%"
+    match; 60%, or a rule with the percentage missing, does not.
+    """
+    s = re.sub(r"\(min\. (\d+%)\)", r"with a minimum of \1", s.lower().replace("/", " or "))
+    s = re.sub(r"\b(?:a|an)\b", " ", s).replace("equivalent qualification", "equivalent")
+    return " ".join(s.split()).rstrip(".")
+
+
+def by_code(pattern, said):
+    """{'MBA': facts, 'MCA': facts} from a sentence naming "Online MBA and MCA".
+
+    A programme stated twice is reported as a conflict instead of overwritten.
+    """
+    out = {}
+    for m in re.finditer(pattern, said):
+        found = m.groupdict()
+        for code in found.pop("codes").split(" and "):
+            out[code] = tuple(found.values()) if code not in out else "stated twice"
+    return out
 
 
 def digits(s):
@@ -144,11 +169,17 @@ for key in PROGRAMMES:
     fee = one(r"(₹[\d,]+)", fact["Programme Fee"])
     months, sems = re.findall(r"\d+", fact["Duration"])
     credits = sum(int(n) for n in re.findall(r"Total Credits</td><td>(\d+)</td>", source))
-    rows = sum(int(n) for n in re.findall(r"<tr><td>\d+</td><td>[^<]*</td><td>(\d+)</td></tr>", one(r'id="curriculum">(.*?)</section>', source)))
-    facts[key] = dict(fee=fee, months=months, credits=credits, elig=fact["Eligibility"])
-    check(key, "facts bar was read", all([fee, months, sems, credits, fact["Eligibility"]]))
-    if rows != credits:                   # curriculum content, not metadata: warn
-        print(f"::warning::{key}: course rows add up to {rows} credits but the semester totals say {credits}")
+    facts[key] = dict(fee=fee, months=months, sems=sems, credits=str(credits), elig=criterion(fact["Eligibility"]))
+    d = build.PROGRAMMES[key]
+    check(key, "facts on the page equal PROGRAMMES", facts[key], dict(
+        fee=d["fee"], months=digits(d["duration"][0]), sems=digits(d["duration"][1]),
+        credits=str(sum(sem[2] for sem in d["sems"])), elig=criterion(" ".join(d["elig"]))))
+    tables = re.findall(r'<table class="ctable">(.*?)</table>', source, re.S)
+    check(key, "one credit table per semester", len(tables), int(sems))
+    for n, table in enumerate(tables, 1):
+        rows = [int(c) for c in re.findall(r"<tr><td>\d+</td><td>[^<]*</td><td>(\d+)</td></tr>", table)]
+        check(key, f"semester {n} course credits add up to its total", [str(sum(rows))],
+              re.findall(r"Total Credits</td><td>(\d+)</td>", table))
     check(key, "credits in the curriculum intro", f"{credits} credits in total." in text(source))
 
     p = nodes["EducationalOccupationalProgram"]
@@ -158,7 +189,7 @@ for key in PROGRAMMES:
     check(key, "description is the visible intro", p["description"], text(one(r'<p class="sub">(.*?)</p>', source)))
     check(key, "credits", p["numberOfCredits"], credits)
     check(key, "duration", p["timeToComplete"], f"P{months}M")
-    check(key, "prerequisites", same_elig(p["programPrerequisites"]), same_elig(fact["Eligibility"]))
+    check(key, "prerequisites", criterion(p["programPrerequisites"]), facts[key]["elig"])
     check(key, "price", (p["offers"]["price"], p["offers"]["priceCurrency"]), (digits(fee), "INR"))
     check(key, "url", (p["url"], p["offers"]["url"]), (url, url))
 
@@ -167,8 +198,6 @@ for key in PROGRAMMES:
     check(key, "breadcrumb equals the visible trail", marked, trail)
     check(key, "breadcrumb positions", [i["position"] for i in nodes["BreadcrumbList"]["itemListElement"]], [1, 2, 3])
 
-    percent = one(r"Min\. (\d+%)", fact["Eligibility"])
-    level = "bachelor's degree" if "Bachelor" in fact["Eligibility"] else "10+2"
     answers = {k: faq.get(q, "") for k, q in dict(
         fee=f"What is the total fee for the Online {code}?", elig=f"Who is eligible for the Online {code}?",
         length=f"How long is the Online {code}, and how many credits is it?").items()}
@@ -177,13 +206,13 @@ for key in PROGRAMMES:
     check(key, "fee answer semesters", f"all {sems} semesters" in answers["fee"])
     check(key, "length answer", re.findall(r"\d+", answers["length"]), [months, sems, str(credits)])
     check(key, "description months and credits", f"{months} months, {credits} credits" in desc)
-    for where, said in (("description", desc), ("eligibility answer", answers["elig"])):
-        check(key, f"{where} eligibility", level in said and percent in said and ("%" in said) == bool(percent))
+    check(key, "description eligibility", criterion(one(r"Eligibility: (.*)$", desc)), facts[key]["elig"])
+    check(key, "eligibility answer", criterion(one(r"^You need (.*)$", answers["elig"])), facts[key]["elig"])
 
 related = {k: re.findall(r'<li><a href="(\w+)\.html"><b>Online (\w+)</b><span>(\d+) Months · (\d+) credits · (₹[\d,]+) total fee',
                          one(r'<section class="related">(.*?)</section>', pages[k])) for k in PROGRAMMES}
 for key, items in related.items():
-    want = {(k, k.upper(), facts[k]["months"], str(facts[k]["credits"]), facts[k]["fee"]) for k in PROGRAMMES if k != key}
+    want = {(k, k.upper(), facts[k]["months"], facts[k]["credits"], facts[k]["fee"]) for k in PROGRAMMES if k != key}
     check(key, "related programmes match those programmes' pages", set(items), want)
 
 home = pages["index"]
@@ -192,20 +221,35 @@ faq = webpage_and_faq("home", home, nodes, title, desc, SITE)
 items = nodes["ItemList"]["itemListElement"]
 check("home", "ItemList positions and urls", (sorted(i["url"] for i in items), [i["position"] for i in items]),
       (sorted(f"{SITE}{k}.html" for k in PROGRAMMES), [1, 2, 3, 4]))
-cards = text(one(r'<section[^>]*id="programmes"[^>]*>(.*?)</section>', home))
-for a, b in (("mba", "mca"), ("bba", "bca")):
-    f = facts[a]
-    check("home", f"{a} and {b} can share a sentence", {k: f[k] for k in ("fee", "months", "credits")},
-          {k: facts[b][k] for k in ("fee", "months", "credits")})
-    names = f"Online {a.upper()} and {b.upper()}"
-    check("home", f"{names} in the description", f"{names}: total fee {f['fee']}, {f['months']} months, {f['credits']} credits." in desc)
-    check("home", f"{names} fee answer", f"{f['fee']} for the {names}" in faq.get("What is the total fee for each programme?", ""))
-    check("home", f"{names} length answer", re.search(rf"{names} take {f['months']} months .*?carry {f['credits']} credits",
-          faq.get("How long are the programmes, and how many credits are they?", "")) is not None)
-    for k in (a, b):
-        check("home", f"{k} eligibility on its card", same_elig(facts[k]["elig"]) in same_elig(cards))
-check("home", "cards mention no credit figure the programme pages lack",
-      set(re.findall(r"(\d+) credits", cards)) <= {str(f["credits"]) for f in facts.values()})
+
+# Homepage: each programme's own card, and its own entry in every shared sentence.
+articles = re.findall(r"<article.*?</article>", one(r'<section[^>]*id="programmes"[^>]*>(.*?)</section>', home), re.S)
+for key in PROGRAMMES:
+    own = [text(a) for a in articles if f'href="{key}.html"' in a]
+    check("home", f"{key} has one card", len(own), 1)
+    card = " ".join(own)
+    f = facts[key]
+    check("home", f"{key} card months", re.findall(r"(\d+) months", card), [f["months"]])
+    check("home", f"{key} card credits", re.findall(r"(\d+) credits", card), [f["credits"]])
+    check("home", f"{key} card fee", re.findall(r"₹[\d,]*\d", card), [f["fee"]])
+    stated = [text(x) for a in articles if f'href="{key}.html"' in a
+              for x in re.findall(r"Eligibility: ([^<]*)<|<small>Eligibility</small><b>([^<]*)<", a) for x in x if x]
+    check("home", f"{key} card eligibility", [criterion(x) for x in stated], [f["elig"]])
+
+CODES = r"(?P<codes>[A-Z]{3}(?: and [A-Z]{3})*)"
+for where, said, pattern, fields in (
+    ("description", desc, rf"Online {CODES}: total fee (?P<fee>₹[\d,]*\d), (?P<m>\d+) months, (?P<c>\d+) credits\.", ("fee", "months", "credits")),
+    ("fee answer", faq.get("What is the total fee for each programme?", ""), rf"(?P<fee>₹[\d,]*\d) for the Online {CODES}", ("fee",)),
+    ("eligibility answer", faq.get("Who is eligible to apply?", ""), rf"Online {CODES}: (?P<elig>.*?)\.(?= Online |$)", ("elig",)),
+    ("length answer", faq.get("How long are the programmes, and how many credits are they?", ""),
+     rf"Online {CODES} take (?P<m>\d+) months across (?P<s>\d+) semesters and carry (?P<c>\d+) credits each\.", ("months", "sems", "credits")),
+):
+    got = by_code(pattern, said)
+    if fields == ("elig",):
+        got = {c: tuple(map(criterion, v)) for c, v in got.items()}
+    for key in PROGRAMMES:
+        check("home", f"{key} in the {where}", got.get(key.upper()), tuple(facts[key][x] for x in fields))
+    check("home", f"{where} names only real programmes", sorted(got), sorted(k.upper() for k in PROGRAMMES))
 check("site", "titles and descriptions are unique", len({*titles, title}) + len({*descs, desc}), 10)
 
 nf = pages["404"]
@@ -219,7 +263,7 @@ for name in ("index",) + PROGRAMMES:
 locs = re.findall(r"<loc>(.*?)</loc>", (root / "sitemap.xml").read_text())
 check("sitemap", "exactly the canonicals", sorted(locs), sorted([SITE] + [f"{SITE}{k}.html" for k in PROGRAMMES]))
 
-public = re.search(r"^APPROVED_FOR_PUBLIC = (True|False)$", (root / "build.py").read_text(), re.M).group(1) == "True"
+public = build.APPROVED_FOR_PUBLIC
 rules = [line for line in (root / "robots.txt").read_text().splitlines() if line and not line.startswith("#")]
 config = root / "vercel.json"
 if public:
@@ -227,8 +271,11 @@ if public:
     check("launch", "vercel.json is gone", config.exists(), False)
 else:
     check("holding", "robots.txt", rules, ["User-agent: *", "Disallow: /"])
-    routes = json.loads(config.read_text())["routes"] if config.exists() else [{}]
-    check("holding", "last route masks everything", routes[-1], {"src": "/(.*)", "dest": "/holding.html"})
+    # The whole file, in order: an extra or earlier route could expose a page.
+    check("holding", "vercel.json", json.loads(config.read_text()) if config.exists() else None, {"routes": [
+        {"src": r"^/robots\.txt$", "dest": "/robots.txt"},
+        {"src": "/(.*)", "dest": "/holding.html"},
+    ]})
     check("holding", "holding page is noindex", "noindex" in (root / "holding.html").read_text())
 
 for f in failures:
