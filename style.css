@@ -563,6 +563,7 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
   .p-hero-copy{padding-bottom:40px}
   body[data-prog] main>section:not(.p-hero){padding-block:60px}
   body[data-prog] main>section.electives+.journey,body[data-prog] main>section.cta-wrap{padding-top:0}
+  body[data-prog] main>section:has(+.related){padding-bottom:0}
   body[data-prog] main>section.related{padding-top:44px}
   .p-hero-grid{grid-template-rows:none}
   .p-hero-visual,.p-hero-more,.facts-bar{grid-column:1;grid-row:auto}
