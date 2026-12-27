@@ -81,7 +81,7 @@ Then check what is served against **that commit**, because `main` still has the 
 .claude/skills/golive/verify.sh holding <commit-of-the-restored-deployment>   # or public
 ```
 
-`VERIFIED` here means the rollback worked. The `NOT FINISHED` line under it means `main`
+The rollback worked only if the tile shows that commit and this prints `VERIFIED`. The `NOT FINISHED` line under it means `main`
 still differs: the incident stays open until the section on closing, below, is done.
 
 If the site should be public, also check it by eye. In a fresh session check HTTPS on both
