@@ -413,7 +413,7 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
     }
 
     // ---------------------------------------------------------- closing while it is still sending
-    for (const [name, edit] of [['unchanged', false], ['edited', true]]) {
+    for (const [edit, answer] of [[false, OK], [true, OK], [true, { status: 400, body: '{}' }]]) {
       let release;
       const held = new Promise(resolve => { release = resolve; });
       // Undo the shortened timeout, so the request is still waiting when the form reopens.
@@ -425,12 +425,14 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       await page.keyboard.press('Escape');
       await openForm(page);
       if (edit) await page.$eval('#city', el => { el.value = 'Mysuru'; });
-      release(OK);
+      release(answer);
       await page.waitForFunction(() => !document.querySelector('#leadSubmit[aria-disabled="true"]'));
       await wait(100);
       const now = await state(page);
       const city = await page.$eval('#city', el => el.value);
-      if (edit) check(now.form && !now.ok && city === 'Mysuru', at('a late answer leaves a reopened, edited form alone'), { now, city });
+      const links = await page.$$eval('#waBtn, #failedWa', all => all.map(el => el.href));
+      if (edit) check(now.form && !now.ok && city === 'Mysuru' && !links.some(href => href.includes('text=')),
+        at('a late ' + answer.status + ' leaves a reopened, edited form and its WhatsApp links alone'), { now, city, links });
       else check(now.ok && !now.form, at('a late answer shows in a reopened, unchanged form'), now);
       await s.close();
     }

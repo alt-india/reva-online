@@ -347,16 +347,22 @@ test('a malformed submission_id is dropped, not the enquiry', async () => {
 
 for (const text of ['ERROR: Could not save row', 'TypeError: x is not a function', 'Exception: no sheet',
   'Failed', 'Unable to open the file', '"error"', 'Internal Server Error', 'Submission failed', 'false',
-  '{"message":"Row could not be saved"}']) {
-  test('plain-text upstream failure: ' + text, async () => {
+  '{"message":"Row could not be saved"}', '{"success":"false"}', '{"success":0}', '{"ok":"0"}', '{"ok":"no"}',
+  '{"status":"unsuccessful"}', '{"status":"FAILED"}', '{"status":500}', '{"result":"not_ok"}', 'Not submitted', "Row wasn't saved",
+  'The enquiry was not added', '{"ok":true,"status":"error"}', '{"ok":true,"error":"locked"}', '{"status":"Error: no sheet"}']) {
+  test('upstream failure: ' + text, async () => {
     upstream = () => new Response(text);
     assert.equal((await request(lead)).status, 502);
   });
 }
 
-test('plain-text upstream success is accepted', async () => {
+test('upstream success is accepted', async () => {
   let client = 100, forwarded;
-  for (const text of ['Success', 'OK', 'true', 'Row saved, no errors', 'Saved without error', '{"message":"Saved"}', '']) {
+  for (const text of ['Success', 'OK', 'true', 'Row saved, no errors', 'Saved without error', '{"message":"Saved"}', '',
+    '{"ok":true,"message":"Saved. Error count: 0"}', '{"success":true,"message":"Saved, duplicate: false"}',
+    '{"success":"true","error":false}', '{"success":1,"error":null}', '{"status":200,"error":""}', '{"status":0}',
+    '{"result":450}', '450', '{"status":"SUCCESS","message":"A previous failed row was replaced"}',
+    'Saved. Errors: 0, duplicate: false', 'Saved. This was not a duplicate.']) {
     upstream = () => new Response(text);
     forwarded = `192.0.2.${++client}`;   // a new visitor each time, clear of the rate limit
     assert.equal((await request(lead, { forwarded })).status, 200, text);
@@ -377,6 +383,11 @@ test('concurrent retries of a failed enquiry send it only once more', async () =
 });
 
 test('campaign tags holding an address or a query string are dropped', async () => {
+  for (const value of ['/reset?sample-private', '/reset/private', 'reset?private', 'reset#private', '%2Freset%3Fprivate', 'reset%253Fprivate']) {
+    const { sent } = await request({ ...lead, utm_term: value }, { forwarded: '192.0.2.' + value.length });
+    assert.equal(JSON.parse(sent.at(-1).body).utm_term, undefined, value);
+  }
+  calls.length = 0;
   const { sent } = await request({ ...lead, utm_source: 'https://a.example/?k=private',
     utm_content: 'someone@private.example', utm_term: 'token=private&student=1', utm_id: 'k%3Dprivate', utm_campaign: 'what is an online mba?', utm_medium: 'cpc' });
   const forwarded = JSON.parse(sent[0].body);

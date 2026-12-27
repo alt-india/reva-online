@@ -52,17 +52,29 @@ function previousForward(id) {
 // sign-in, so the status alone would thank a student for a lost enquiry.
 //
 // The script's success body is not documented here, so this does not demand one:
-// a wrong guess would reject every real enquiry. It refuses only what is clearly
-// a failure -- a Google sign-in page, an HTML page titled as an error, JSON that
-// says it failed, or plain text that mentions a failure -- and accepts anything
-// else, including an empty body.
+// a wrong guess would reject every real enquiry. In JSON, a clear yes or no in
+// ok, success, status or result decides, and a no wins over a yes. Words are read
+// only when nothing there is clear, because "Saved. Error count: 0" is a success.
+// Anything that does not read as a failure is accepted, including an empty body.
 //
 // One "Error" page is let through on purpose: "The script completed but did not
 // return anything". There the script ran to the end, so the row was very likely
 // saved, and a script with no return statement would answer that way every time.
-const FAILURE = /\b(\w*(error|exception)|failed|failure|fail|false|could not|cannot|unable to|invalid|denied|rejected|unauthori[sz]ed|forbidden|not (saved|found|allowed|authori[sz]ed))\b/i;
-const NOT_A_FAILURE = /\b(no|without|zero|0) (any )?(errors?|failures?|exceptions?)\b/gi;
+const NO = /^(false|no|ko|nok|fail(ed|ure|s)?|errors?|exception|unsuccessful|not ?ok|invalid|denied|rejected|unauthori[sz]ed|forbidden|aborted|cancell?ed|timeout|timed out)$/;
+const YES = /^(true|yes|ok|okay|success|successful|succeeded|done|saved|stored|added|created|received|submitted|accepted|completed?)$/;
+const FAILURE = /\b(\w*(error|exception)s?|fail(ed|ure|ures|s)?|false|unsuccessful(ly)?|couldn't|could not|cannot|can't|unable to|invalid|denied|rejected|unauthori[sz]ed|forbidden|timed out)\b|(\bnot|n't) (been |be )?(ok|saved?|stored?|add(ed)?|created?|record(ed)?|received?|submit(ted)?|sen[dt]|accept(ed)?|process(ed)?|completed?|successful|found|allowed|authori[sz]ed)\b/i;
+// Mentions of a failure that did not happen: "no errors", "Error count: 0", "duplicate: false".
+const NOT_A_FAILURE = /\b(no|without|zero|0) (any )?(errors?|failures?|exceptions?)\b|\b(errors?|failures?|failed|exceptions?)( count)?\s*[:=]\s*(0|none|no|null|false)(?=\s*([.,;)]|$))|\bduplicate\s*[:=]\s*false\b/gi;
 const readsAsFailure = value => typeof value === 'string' && FAILURE.test(value.replace(NOT_A_FAILURE, ''));
+
+// true for a clear yes, false for a clear no, undefined for anything else. A bare
+// number is not clear: in status or result it could be a code or a row number.
+function verdict(value) {
+  if (typeof value === 'boolean') return value;
+  if (typeof value !== 'string') return undefined;
+  const word = value.trim().toLowerCase().replace(/[_-]+/g, ' ').replace(/[.!]+$/, '');
+  return NO.test(word) ? false : YES.test(word) ? true : undefined;
+}
 
 function upstreamProblem(url, text) {
   if (/^https:\/\/accounts\.google\.com\//.test(url)) return 'upstream_signin';
@@ -74,11 +86,21 @@ function upstreamProblem(url, text) {
   }
   let body;
   try { body = JSON.parse(text); } catch (err) { body = text; }
-  if (body === false || readsAsFailure(body)) return 'upstream_rejected';
-  if (!body || typeof body !== 'object') return null;
-  const failed = body.ok === false || body.success === false || Boolean(body.error) ||
-    [body.status, body.result, body.message].some(value => value === false || readsAsFailure(value));
-  return failed ? 'upstream_rejected' : null;
+  if (!body || typeof body !== 'object') {
+    const answer = verdict(body);
+    return answer === false || (answer === undefined && readsAsFailure(body)) ? 'upstream_rejected' : null;
+  }
+  // ok and success are flags, so there 0 and 1 are a no and a yes.
+  const flag = value => /^[01]$/.test(value) ? Number(value) === 1 : value;
+  const outcomes = [flag(body.ok), flag(body.success), body.status, body.result];
+  const answers = outcomes.map(verdict);
+  if (/^[45]\d\d$/.test(body.status)) answers.push(false);
+  // An error field holding a reason is a no. false, 0, "" and "none" are not.
+  const error = body.error && !/^(false|0|none|no|null)$/i.test(String(body.error).trim());
+  if (error || answers.includes(false)) return 'upstream_rejected';
+  if (outcomes.some(readsAsFailure)) return 'upstream_rejected';
+  if (answers.includes(true)) return null;
+  return readsAsFailure(body.message) ? 'upstream_rejected' : null;
 }
 
 // Resolves to the log reason; 'forwarded' is the only success.
@@ -133,9 +155,9 @@ const CAMPAIGN_FIELDS = [ // main.js holds the same list
 const FIELDS = ['name', 'phone', 'cc', 'country', 'email', 'programme', 'city', 'start_when',
   'source', 'consent_version', 'submission_id', ...CAMPAIGN_FIELDS];
 
-// A campaign tag is a short label. One holding a web address, a parameter or an
-// email address can carry something private, so it is dropped. main.js does the same.
-const PRIVATE_TAG = /:\/\/|%3a%2f%2f|[@=]|%40|%3d/i;
+// A campaign tag is a short label. One holding a web address, a path, a parameter or
+// an email address can carry something private, so it is dropped. main.js does the same.
+const PRIVATE_TAG = /^\s*\/|:\/\/|[@=]|[?#]\S|%(25)*(2f|3f|23|40|3d)/i;
 
 // Consent texts this server accepts. When CONSENT_VERSION changes in build.py,
 // add the new value here and keep the old one for pages already open. The tests

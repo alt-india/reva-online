@@ -290,9 +290,9 @@ if (emailEl && emailHint) {
 const ATTRIBUTION_KEY = 'reva_attribution';
 const CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id',
   'utm_source_platform', 'utm_creative_format', 'utm_marketing_tactic', 'gclid', 'fbclid'];
-// A tag holding a web address, a parameter or an email address can carry
+// A tag holding a web address, a path, a parameter or an email address can carry
 // something private, so it is ignored. api/lead.js does the same.
-const PRIVATE_TAG = /:\/\/|%3a%2f%2f|[@=]|%40|%3d/i;
+const PRIVATE_TAG = /^\s*\/|:\/\/|[@=]|[?#]\S|%(25)*(2f|3f|23|40|3d)/i;
 function readAttribution() {
   let saved = {};
   try {
@@ -432,7 +432,8 @@ $('#lead').addEventListener('submit', async e => {
   // The form can be closed while this waits. If it was reopened and changed, this
   // answer is about the old details, so what they are typing now is left alone.
   const changed = JSON.stringify(readAnswers(f)) !== answers;
-  const open = modal.classList.contains('show');
+  // The WhatsApp links hold the name, so they too are left alone then, and once closed.
+  const linkable = modal.classList.contains('show') && !changed;
   // Build the WhatsApp fallback link first: it is the student's route through
   // whether the submission succeeded or failed.
   const waMsg = (prefix) => 'Hi, ' + prefix
@@ -443,7 +444,7 @@ $('#lead').addEventListener('submit', async e => {
 
   const wa = $('#waBtn');
   if (wa) {
-    if (open) wa.href = waHref('I just submitted an enquiry on onlinereva.in');
+    if (linkable) wa.href = waHref('I just submitted an enquiry on onlinereva.in');
     if (!wa.dataset.tracked) {
       wa.dataset.tracked = '1';
       wa.addEventListener('click', () => track('whatsapp_click', { from: 'success' }));
@@ -478,7 +479,7 @@ $('#lead').addEventListener('submit', async e => {
       }
     }
     const fwa = $('#failedWa');
-    if (fwa && open) fwa.href = waHref('I tried to enquire on onlinereva.in but the form did not go through');
+    if (fwa && linkable) fwa.href = waHref('I tried to enquire on onlinereva.in but the form did not go through');
     if (!changed) showResult('failed');
     track('enquiry_failed', { status: lastStatus || 0, programme: data.programme || 'unspecified' });
     return;   // the form stays filled in, so nothing the student typed is lost
