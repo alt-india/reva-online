@@ -391,10 +391,7 @@ addEventListener('hashchange', applySpec); applySpec();
 /* ---------- elective / specialisation tabs ---------- */
 function elTab(id) {
   const btn = $(`.el-tabs button[data-t="${id}"]`); if (!btn) return;
-  $$('.el-tabs button').forEach(b => { b.classList.toggle('on', b === btn); b.setAttribute('aria-pressed', b === btn); });
-  // On phones the tabs scroll sideways; bring the chosen one into the row.
-  const row = btn.parentNode;
-  row.scrollLeft += btn.getBoundingClientRect().left - row.getBoundingClientRect().left - 18;
+  $$('.el-tabs button').forEach(b => b.classList.toggle('on', b === btn));
   $$('.el-pane').forEach(p => p.classList.toggle('on', p.dataset.t === id));
 }
 $$('.el-tabs button').forEach(b => b.addEventListener('click', () => elTab(b.dataset.t)));

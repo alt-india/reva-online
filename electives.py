@@ -45,11 +45,11 @@ def electives_section(key, mba_specs):
     bridge = ""
     if key in ELECTIVES:
         tabs = ELECTIVES[key]
-        btns = "".join(f'<button type="button" class="{"on" if i == 0 else ""}" aria-pressed="{"true" if i == 0 else "false"}" data-t="t{i}">{e(t)}</button>' for i, (t, _) in enumerate(tabs))
+        btns = "".join(f'<button type="button" class="{"on" if i == 0 else ""}" role="tab" id="tab-t{i}" aria-controls="pane-t{i}" aria-selected="{"true" if i == 0 else "false"}" data-t="t{i}">{e(t)}</button>' for i, (t, _) in enumerate(tabs))
         panes = ""
         for i, (t, cs) in enumerate(tabs):
             rows = "".join(f"<tr><td>{j+1}</td><td>{e(c)}</td></tr>" for j, c in enumerate(cs))
-            panes += (f'<div class="el-pane{" on" if i == 0 else ""}" data-t="t{i}"><div class="el-card">'
+            panes += (f'<div class="el-pane{" on" if i == 0 else ""}" role="tabpanel" id="pane-t{i}" aria-labelledby="tab-t{i}" data-t="t{i}"><div class="el-card">'
                       f'<h3><i></i>{e(t)} <small>(Choose only one elective course)</small></h3>'
                       f'<table class="ctable el-t"><thead><tr><th scope="col">Sl. No</th><th scope="col">Course Title</th></tr></thead><tbody>{rows}</tbody></table></div></div>')
         if key in BRIDGE:
@@ -72,13 +72,16 @@ def electives_section(key, mba_specs):
                 "Add its specialisations here before generating its page -- "
                 "falling back to another programme's data would publish wrong facts."
             )
-        btns = "".join(f'<button type="button" class="{"on" if i == 0 else ""}" aria-pressed="{"true" if i == 0 else "false"}" data-t="{slug}">{e(n)}</button>' for i, (slug, n, _) in enumerate(tabs))
-        panes = "".join(f'<div class="el-pane{" on" if i == 0 else ""}" data-t="{slug}"><div class="el-two">{spec_table(a, SPEC_COURSES[a])}{spec_table(b, SPEC_COURSES[b])}</div></div>'
+        btns = "".join(f'<button type="button" class="{"on" if i == 0 else ""}" role="tab" id="tab-{slug}" aria-controls="pane-{slug}" aria-selected="{"true" if i == 0 else "false"}" data-t="{slug}">{e(n)}</button>' for i, (slug, n, _) in enumerate(tabs))
+        # A lone pane has no tab to be labelled by, so it is not a tabpanel.
+        pane_role = lambda slug: f' role="tabpanel" id="pane-{slug}" aria-labelledby="tab-{slug}"' if len(tabs) > 1 else ""
+        panes = "".join(f'<div class="el-pane{" on" if i == 0 else ""}"{pane_role(slug)} data-t="{slug}"><div class="el-two">{spec_table(a, SPEC_COURSES[a])}{spec_table(b, SPEC_COURSES[b])}</div></div>'
                         for i, (slug, n, (a, b)) in enumerate(tabs))
         kicker = "Specialization"
         intro = "Build focused expertise through a dual specialization aligned with your career goals."
     # One tab has nothing to switch to, so BBA shows its courses without a button.
-    tab_row = f'<div class="el-tabs rv">{btns}</div>' if len(tabs) > 1 else ""
+    tab_label = "Elective courses" if key in ELECTIVES else "Specializations"
+    tab_row = f'<div class="el-tabs rv" role="tablist" aria-label="{tab_label}">{btns}</div>' if len(tabs) > 1 else ""
     return f'''
 <section class="journey electives" id="electives">
   <div class="container">

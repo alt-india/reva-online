@@ -144,13 +144,22 @@
   <div class="container p-hero-grid">
     <div class="p-hero-copy">
       <p class="crumb"><a href="index.html">Home</a> / <a href="index.html#programmes">Programmes</a> / MCA</p>
-      <h1>Master of Computer Applications (MCA)</h1>
+      <span class="pill"><i></i>UGC Entitled · NAAC A+</span>
+      <h1>Online MCA <span>Master of Computer Applications</span></h1>
       
       <p class="sub">A two year online MCA designed to build future ready technology professionals through programming, cloud computing, AI driven learning, and industry focused projects.</p>
       <div class="hero-ctas">
         <a href="#" class="btn btn-red js-enquire">Apply Now <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
         <a href="#curriculum" class="link-u">View Curriculum</a>
       </div>
+    </div>
+    <div class="facts-bar">
+      <div><small>Duration</small><b>24 Months<span class="sep"></span>4 Sem</b></div>
+      <div><small>Eligibility</small><b>Bachelor&#x27;s Degree</b><i>(Min. 50%)</i></div>
+      <div><small>Total programme fee</small><b>₹1,40,000</b><i>With Free Gen AI certificate from Pearson / Free Microsoft AI certification</i></div>
+      <div class="adm-open"><small>Admission Open</small><b>75% Seats Filled</b><span class="sbar"><span></span></span></div>
+    </div>
+    <div class="p-hero-more">
       <div class="certs-row two"><div class="cchip"><span class="lg"><img src="Pearson_logo.webp" alt="Pearson" loading="lazy"></span><span><small>Free Certificate</small><b>Gen AI Certificate</b><i>from Pearson</i></span></div><span class="or">Or</span><div class="cchip"><span class="lg"><img src="microsoft-logo.png" alt="Microsoft" loading="lazy"></span><span><small>Free Certificate</small><b>AI Certification</b><i>from Microsoft</i></span></div></div>
       
     </div>
@@ -160,18 +169,7 @@
   </div>
 </section>
 
-<div class="facts-wrap">
-  <div class="container">
-    <div class="facts-bar">
-      <div><small>Duration</small><b>24 Months<span class="sep"></span>4 Sem</b></div>
-      <div><small>Eligibility</small><b>Bachelor&#x27;s Degree</b><i>(Min. 50%)</i></div>
-      <div><small>Programme Fee</small><b>₹1,40,000</b><i>With Free Gen AI certificate from Pearson / Free Microsoft AI certification</i></div>
-    </div>
-    <span class="adm-open"><i></i>Admission Open <span class="seats"><b>75%</b> Seats Filled<span class="sbar"><span></span></span></span></span>
-  </div>
-</div>
-
-<section class="benefits" style="border-top:0;padding-top:40px">
+<section class="benefits">
   <div class="container">
     <div class="rv"><p class="kicker">Programme Overview</p><h2>Why Learn with <span style="color:var(--red)">REVA</span> Online?</h2>
     <p class="lead" style="margin-top:12px">Experience flexible, industry-focused online learning designed to help you grow academically, professionally, and personally.</p></div>
@@ -232,8 +230,8 @@
   <div class="container">
     <div class="rv"><p class="kicker">Electives</p><h2>Explore Your <em>Elective Pathways</em></h2><p class="lead" style="margin-top:12px">Choose any one from focused electives designed to build advanced skills and align with your career goals.</p></div>
     <div class="bridge rv"><b>Bridge Courses</b><span>Data Structures using C</span><span>Basic Mathematics</span></div>
-    <div class="el-tabs rv"><button type="button" class="on" aria-pressed="true" data-t="t0">Elective Course–1</button><button type="button" class="" aria-pressed="false" data-t="t1">Elective Course–2</button><button type="button" class="" aria-pressed="false" data-t="t2">Elective Course–3</button></div>
-    <div class="el-body rv"><div class="el-pane on" data-t="t0"><div class="el-card"><h3><i></i>Elective Course–1 <small>(Choose only one elective course)</small></h3><table class="ctable el-t"><thead><tr><th scope="col">Sl. No</th><th scope="col">Course Title</th></tr></thead><tbody><tr><td>1</td><td>Advanced Software Engineering Principles</td></tr><tr><td>2</td><td>Advanced Database Management Systems</td></tr><tr><td>3</td><td>Advanced Computer Networks</td></tr><tr><td>4</td><td>UI / UX</td></tr></tbody></table></div></div><div class="el-pane" data-t="t1"><div class="el-card"><h3><i></i>Elective Course–2 <small>(Choose only one elective course)</small></h3><table class="ctable el-t"><thead><tr><th scope="col">Sl. No</th><th scope="col">Course Title</th></tr></thead><tbody><tr><td>1</td><td>Cloud AI</td></tr><tr><td>2</td><td>Business Intelligence</td></tr><tr><td>3</td><td>Cyber Security Analytics</td></tr></tbody></table></div></div><div class="el-pane" data-t="t2"><div class="el-card"><h3><i></i>Elective Course–3 <small>(Choose only one elective course)</small></h3><table class="ctable el-t"><thead><tr><th scope="col">Sl. No</th><th scope="col">Course Title</th></tr></thead><tbody><tr><td>1</td><td>Agile Project Management and Testing</td></tr><tr><td>2</td><td>Human Computer Interaction</td></tr><tr><td>3</td><td>Natural Language Processing</td></tr></tbody></table></div></div></div>
+    <div class="el-tabs rv" role="tablist" aria-label="Elective courses"><button type="button" class="on" role="tab" id="tab-t0" aria-controls="pane-t0" aria-selected="true" data-t="t0">Elective Course–1</button><button type="button" class="" role="tab" id="tab-t1" aria-controls="pane-t1" aria-selected="false" data-t="t1">Elective Course–2</button><button type="button" class="" role="tab" id="tab-t2" aria-controls="pane-t2" aria-selected="false" data-t="t2">Elective Course–3</button></div>
+    <div class="el-body rv"><div class="el-pane on" role="tabpanel" id="pane-t0" aria-labelledby="tab-t0" data-t="t0"><div class="el-card"><h3><i></i>Elective Course–1 <small>(Choose only one elective course)</small></h3><table class="ctable el-t"><thead><tr><th scope="col">Sl. No</th><th scope="col">Course Title</th></tr></thead><tbody><tr><td>1</td><td>Advanced Software Engineering Principles</td></tr><tr><td>2</td><td>Advanced Database Management Systems</td></tr><tr><td>3</td><td>Advanced Computer Networks</td></tr><tr><td>4</td><td>UI / UX</td></tr></tbody></table></div></div><div class="el-pane" role="tabpanel" id="pane-t1" aria-labelledby="tab-t1" data-t="t1"><div class="el-card"><h3><i></i>Elective Course–2 <small>(Choose only one elective course)</small></h3><table class="ctable el-t"><thead><tr><th scope="col">Sl. No</th><th scope="col">Course Title</th></tr></thead><tbody><tr><td>1</td><td>Cloud AI</td></tr><tr><td>2</td><td>Business Intelligence</td></tr><tr><td>3</td><td>Cyber Security Analytics</td></tr></tbody></table></div></div><div class="el-pane" role="tabpanel" id="pane-t2" aria-labelledby="tab-t2" data-t="t2"><div class="el-card"><h3><i></i>Elective Course–3 <small>(Choose only one elective course)</small></h3><table class="ctable el-t"><thead><tr><th scope="col">Sl. No</th><th scope="col">Course Title</th></tr></thead><tbody><tr><td>1</td><td>Agile Project Management and Testing</td></tr><tr><td>2</td><td>Human Computer Interaction</td></tr><tr><td>3</td><td>Natural Language Processing</td></tr></tbody></table></div></div></div>
   </div>
 </section>
 

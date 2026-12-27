@@ -594,7 +594,11 @@ def programme_page(key, d):
         specs = '<p class="specs-h">Specializations</p><div class="specs-inline">' + "".join(
             f'<a href="#{s}">{e(n)}</a>' for s, n, _, _ in MBA_SPECS) + '</div>'
     chip = f'<span class="spec-chip">{e(d["spec_chip"])}</span>' if d.get("spec_chip") else ""
-    title_html = f'<h1 id="specTitle">{e(d["title"])}</h1>' if key == "mba" else f'<h1>{e(d["title"])}</h1>'
+    full_name = d["title"].replace(f" ({code})", "")
+    # main.js rewrites #specTitle when an MBA specialisation is chosen.
+    spec_id = ' id="specTitle"' if key == "mba" else ""
+    title_html = (f'<h1>Online {code} <span{spec_id}>'
+                  f'{e(full_name)}</span></h1>')
     fee_note = "With Free Gen AI certificate from Pearson" + (" / Free Microsoft AI certification" if d["microsoft"] else "")
     # The data writes alternatives as "/ Equivalent". On its own line that slash is
     # orphaned, so the page reads it out as "or equivalent".
@@ -626,6 +630,7 @@ def programme_page(key, d):
   <div class="container p-hero-grid">
     <div class="p-hero-copy">
       <p class="crumb"><a href="index.html">Home</a> / <a href="index.html#programmes">Programmes</a> / {code}</p>
+      <span class="pill"><i></i>UGC Entitled · NAAC A+</span>
       {title_html}
       {chip}
       <p class="sub">{e(d["desc"])}</p>
@@ -633,6 +638,14 @@ def programme_page(key, d):
         <a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a>
         <a href="#curriculum" class="link-u">View Curriculum</a>
       </div>
+    </div>
+    <div class="facts-bar">
+      <div><small>Duration</small><b>{d["duration"][0]}<span class="sep"></span>{d["duration"][1]}</b></div>
+      <div><small>Eligibility</small><b>{e(d["elig"][0])}</b>{f"<i>{e(elig_note)}</i>" if elig_note else ""}</div>
+      <div><small>Total programme fee</small><b>{d["fee"]}</b><i>{fee_note}</i></div>
+      <div class="adm-open"><small>Admission Open</small><b>75% Seats Filled</b><span class="sbar"><span></span></span></div>
+    </div>
+    <div class="p-hero-more">
       <div class="certs-row{" two" if d["microsoft"] else ""}">{certs}</div>
       {specs}
     </div>
@@ -642,18 +655,7 @@ def programme_page(key, d):
   </div>
 </section>
 
-<div class="facts-wrap">
-  <div class="container">
-    <div class="facts-bar">
-      <div><small>Duration</small><b>{d["duration"][0]}<span class="sep"></span>{d["duration"][1]}</b></div>
-      <div><small>Eligibility</small><b>{e(d["elig"][0])}</b>{f"<i>{e(elig_note)}</i>" if elig_note else ""}</div>
-      <div><small>Programme Fee</small><b>{d["fee"]}</b><i>{fee_note}</i></div>
-    </div>
-    <span class="adm-open"><i></i>Admission Open <span class="seats"><b>75%</b> Seats Filled<span class="sbar"><span></span></span></span></span>
-  </div>
-</div>
-
-<section class="benefits" style="border-top:0;padding-top:40px">
+<section class="benefits">
   <div class="container">
     <div class="rv"><p class="kicker">Programme Overview</p><h2>Why Learn with <span style="color:var(--red)">REVA</span> Online?</h2>
     <p class="lead" style="margin-top:12px">Experience flexible, industry-focused online learning designed to help you grow academically, professionally, and personally.</p></div>
