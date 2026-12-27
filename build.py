@@ -810,6 +810,40 @@ def sitemap_xml():
     )
 
 
+def not_found_page():
+    body = """
+<main id="main">
+  <section class="section" style="padding:140px 0 100px">
+    <div class="container" style="max-width:620px">
+      <h1 style="font-size:clamp(30px,4vw,44px);margin-bottom:16px">This page does not exist</h1>
+      <p class="lead" style="margin-bottom:28px">The link may be out of date, or the address
+        mistyped. The programmes below are a good place to start.</p>
+      <div class="btns" style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="index.html" class="btn btn-red">Go to the homepage {ARR}</a>
+        <a href="#" class="btn btn-line js-enquire">Talk to a counsellor</a>
+      </div>
+      <nav aria-label="Programmes" style="margin-top:40px">
+        <h2 style="font-size:17px;margin-bottom:14px">Our programmes</h2>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">
+          {links}
+        </ul>
+      </nav>
+    </div>
+  </section>
+</main>
+"""
+    links = "\n          ".join(
+        f'<li><a href="{k}.html" style="color:var(--red);font-weight:600">Online {v["code"]}</a></li>'
+        for k, v in PROGRAMMES.items()
+    )
+    body = body.replace("{ARR}", ARR).replace("{links}", links)
+    return (head("Page not found | REVA University Online",
+                 "The page you are looking for does not exist. Explore REVA University Online "
+                 "programmes in business and computing.",
+                 "404.html")
+            + "<body>\n" + SKIP_LINK + "\n" + chrome_top() + body + footer())
+
+
 def holding_page():
     """Minimal page served on every path while awaiting university approval.
 
@@ -887,6 +921,7 @@ if __name__ == "__main__":
         (ROOT / f"{k}.html").write_text(programme_page(k, d))
     (ROOT / "robots.txt").write_text(robots_txt())
     (ROOT / "sitemap.xml").write_text(sitemap_xml())
+    (ROOT / "404.html").write_text(not_found_page())
     (ROOT / "holding.html").write_text(holding_page())
     _vc = vercel_config()
     if _vc is None:
@@ -895,5 +930,5 @@ if __name__ == "__main__":
         (ROOT / "vercel.json").write_text(_vc)
     state = "PUBLIC" if APPROVED_FOR_PUBLIC else "HOLDING (not publicly visible)"
     print("built:", "index.html", *[f"{k}.html" for k in PROGRAMMES],
-          "robots.txt", "sitemap.xml", "holding.html", "vercel.json")
+          "404.html", "robots.txt", "sitemap.xml", "holding.html", "vercel.json")
     print("state:", state)

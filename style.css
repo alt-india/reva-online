@@ -688,3 +688,11 @@ footer li a:hover{color:var(--red)}
 .skip-link{position:absolute;left:-9999px;top:0;z-index:999;padding:12px 18px;background:var(--red);
   color:#fff;font-weight:600;border-radius:0 0 var(--r-sm) 0;text-decoration:none}
 .skip-link:focus{left:0}
+
+/* Restraint pass round two (issue #22, brand critique finding 11).
+   The hero ring, its dashed inner circle and the grid texture were decoration
+   standing in for identity. Hidden rather than deleted so this is one line to
+   reverse. Both are absolutely positioned and aria-hidden, so layout flow is
+   unaffected -- which matters because this cannot be checked in a browser. */
+.hero-visual .ring{display:none}
+.grid-bg::before,.grid-dark::before{display:none}
