@@ -317,6 +317,14 @@ test('a delivered submission_id is not forwarded again, nor rate limited', async
   await deliver({ ...lead, submission_id });
 });
 
+test('a refused enquiry is sent again on retry, not called a duplicate', async () => {
+  upstream = () => new Response('{"status":"NOT_SAVED"}');
+  const body = { ...lead, submission_id: 'refused-then-retried-1' };
+  assert.equal((await request(body)).status, 502);
+  assert.equal((await request(body)).status, 502);
+  assert.equal(calls.length, 2);
+});
+
 test('a failed submission_id is forwarded on retry with the same id', async () => {
   const ok = upstream;
   upstream = () => new Response('', { status: 500 });
@@ -349,7 +357,8 @@ for (const text of ['ERROR: Could not save row', 'TypeError: x is not a function
   'Failed', 'Unable to open the file', '"error"', 'Internal Server Error', 'Submission failed', 'false',
   '{"message":"Row could not be saved"}', '{"success":"false"}', '{"success":0}', '{"ok":"0"}', '{"ok":"no"}',
   '{"status":"unsuccessful"}', '{"status":"FAILED"}', '{"status":500}', '{"result":"not_ok"}', 'Not submitted', "Row wasn't saved",
-  'The enquiry was not added', '{"ok":true,"status":"error"}', '{"ok":true,"error":"locked"}', '{"status":"Error: no sheet"}']) {
+  'The enquiry was not added', '{"ok":true,"status":"error"}', '{"ok":true,"error":"locked"}', '{"status":"Error: no sheet"}',
+  '{"status":"NOT_SAVED"}', '{"result":"not_submitted"}', '{"status":"SAVE_FAILED"}', '{"result":"notSaved"}', '{"status":"save-failed"}', 'ROW_NOT_ADDED']) {
   test('upstream failure: ' + text, async () => {
     upstream = () => new Response(text);
     assert.equal((await request(lead)).status, 502);
@@ -362,7 +371,7 @@ test('upstream success is accepted', async () => {
     '{"ok":true,"message":"Saved. Error count: 0"}', '{"success":true,"message":"Saved, duplicate: false"}',
     '{"success":"true","error":false}', '{"success":1,"error":null}', '{"status":200,"error":""}', '{"status":0}',
     '{"result":450}', '450', '{"status":"SUCCESS","message":"A previous failed row was replaced"}',
-    'Saved. Errors: 0, duplicate: false', 'Saved. This was not a duplicate.']) {
+    'Saved. Errors: 0, duplicate: false', 'Saved. This was not a duplicate.', '{"status":"ROW_SAVED"}', '{"result":"no_errors"}', 'error-free']) {
     upstream = () => new Response(text);
     forwarded = `192.0.2.${++client}`;   // a new visitor each time, clear of the rate limit
     assert.equal((await request(lead, { forwarded })).status, 200, text);

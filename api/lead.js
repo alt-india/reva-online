@@ -64,15 +64,17 @@ const NO = /^(false|no|ko|nok|fail(ed|ure|s)?|errors?|exception|unsuccessful|not
 const YES = /^(true|yes|ok|okay|success|successful|succeeded|done|saved|stored|added|created|received|submitted|accepted|completed?)$/;
 const FAILURE = /\b(\w*(error|exception)s?|fail(ed|ure|ures|s)?|false|unsuccessful(ly)?|couldn't|could not|cannot|can't|unable to|invalid|denied|rejected|unauthori[sz]ed|forbidden|timed out)\b|(\bnot|n't) (been |be )?(ok|saved?|stored?|add(ed)?|created?|record(ed)?|received?|submit(ted)?|sen[dt]|accept(ed)?|process(ed)?|completed?|successful|found|allowed|authori[sz]ed)\b/i;
 // Mentions of a failure that did not happen: "no errors", "Error count: 0", "duplicate: false".
-const NOT_A_FAILURE = /\b(no|without|zero|0) (any )?(errors?|failures?|exceptions?)\b|\b(errors?|failures?|failed|exceptions?)( count)?\s*[:=]\s*(0|none|no|null|false)(?=\s*([.,;)]|$))|\bduplicate\s*[:=]\s*false\b/gi;
-const readsAsFailure = value => typeof value === 'string' && FAILURE.test(value.replace(NOT_A_FAILURE, ''));
+const NOT_A_FAILURE = /\berrors? free\b|\b(no|without|zero|0) (any )?(errors?|failures?|exceptions?)\b|\b(errors?|failures?|failed|exceptions?)( count)?\s*[:=]\s*(0|none|no|null|false)(?=\s*([.,;)]|$))|\bduplicate\s*[:=]\s*false\b/gi;
+// NOT_SAVED, not-saved and notSaved all read as "not Saved".
+const spaced = value => value.replace(/[_-]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim();
+const readsAsFailure = value => typeof value === 'string' && FAILURE.test(spaced(value).replace(NOT_A_FAILURE, ''));
 
 // true for a clear yes, false for a clear no, undefined for anything else. A bare
 // number is not clear: in status or result it could be a code or a row number.
 function verdict(value) {
   if (typeof value === 'boolean') return value;
   if (typeof value !== 'string') return undefined;
-  const word = value.trim().toLowerCase().replace(/[_-]+/g, ' ').replace(/[.!]+$/, '');
+  const word = spaced(value).toLowerCase().replace(/[.!]+$/, '');
   return NO.test(word) ? false : YES.test(word) ? true : undefined;
 }
 
