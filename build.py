@@ -16,18 +16,18 @@ ARR = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 PLUS = '<span class="plus"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg></span>'
 
 MBA_SPECS = [
-    ("finance-business-analytics", "Finance & Business Analytics", "MBA-Finance-and-Business-Analytics.webp",
-     "Develop expertise in financial decision-making and data-driven business strategy through a flexible online MBA."),
-    ("finance-human-resource", "Finance & Human Resource", "MBA-Finance-and-HR.webp",
-     "An industry-focused MBA designed for careers in finance, HR, and business management."),
-    ("finance-international-business", "Finance & International Business", "MBA-Finance-and-International-Business.webp",
-     "Prepare for leadership roles with advanced knowledge in finance and international business."),
-    ("finance-marketing", "Finance & Marketing", "MBA-Finance-and-Marketing.webp",
-     "Master financial decision-making and brand growth in a competitive business environment."),
-    ("finance-operations-management", "Finance & Operations Management", "MBA-Finance-and-Operations-Management.webp",
-     "Optimize business growth through expertise in finance, operations, and strategy."),
-    ("hr-marketing", "Human Resource & Marketing", "MBA-HR-and-Marketing.webp",
-     "Drive organizational and brand growth through expertise in HR and marketing."),
+    ("finance-business-analytics", "Finance and Business Analytics", "MBA-Finance-and-Business-Analytics.webp",
+     "Financial decision-making combined with Python, SQL and predictive analytics."),
+    ("finance-human-resource", "Finance and Human Resource", "MBA-Finance-and-HR.webp",
+     "Finance combined with talent management, employment law and people analytics."),
+    ("finance-international-business", "Finance and International Business", "MBA-Finance-and-International-Business.webp",
+     "Finance combined with export-import management, trade policy and global marketing."),
+    ("finance-marketing", "Finance and Marketing", "MBA-Finance-and-Marketing.webp",
+     "Finance combined with brand management, consumer behaviour and marketing analytics."),
+    ("finance-operations-management", "Finance and Operations Management", "MBA-Finance-and-Operations-Management.webp",
+     "Finance combined with operations strategy, quality management and supply chains."),
+    ("hr-marketing", "Human Resource and Marketing", "MBA-HR-and-Marketing.webp",
+     "Talent management and people analytics combined with branding and consumer behaviour."),
 ]
 
 # ------------------------------------------------------------------ structured data
@@ -163,16 +163,16 @@ def head(title, desc, canonical, jsonld=None):
 def mega_menu():
     pg = ['<a href="mca.html" data-img="MCA2.webp" data-meta="MCA · 2 Years · Online" '
           'data-title="Master of Computer Applications" '
-          'data-desc="An AICTE-approved MCA programme designed for careers in software, AI, and technology.">MCA</a>']
+          'data-desc="An AICTE-approved MCA for careers in software, AI and technology.">MCA</a>']
     for slug, name, img, desc in MBA_SPECS:
         pg.append(f'<a href="mba.html#{slug}" data-img="{img}" data-meta="MBA · 2 Years · Online" '
                   f'data-title="MBA – {e(name)}" data-desc="{e(desc)}"><span>MBA</span>{e(name)}</a>')
     ug = ['<a href="bca.html" data-img="Bachelor-of-Computer-Applications.webp" data-meta="BCA · 3 Years · Online" '
           'data-title="Bachelor of Computer Applications" '
-          'data-desc="Build programming and software development skills through a flexible online BCA programme.">BCA</a>',
+          'data-desc="Programming, web and mobile development, cloud computing and machine learning.">BCA</a>',
           '<a href="bba.html" data-img="BBA-Finance-and-Banking.webp" data-meta="BBA · 3 Years · Online" '
-          'data-title="BBA – Finance &amp; Banking" '
-          'data-desc="Develop skills in finance, banking, and financial management for future careers."><span>BBA</span>Finance and Banking</a>']
+          'data-title="BBA – Finance and Banking" '
+          'data-desc="Business fundamentals with specialist courses in banking and finance from Semester 3."><span>BBA</span>Finance and Banking</a>']
 
     def simple(panel, links, img, title, desc, cta_href="#", cta="Know More", cta_cls=""):
         def link(t, h):
@@ -199,12 +199,12 @@ def mega_menu():
     <div class="mega-grid">
       <div class="mega-nav">
         <p class="mega-col-h">Navigate</p>
-        <button data-panel="programmes"><b>Programmes</b><small>Explore PG &amp; UG ↗</small></button>
-        <button data-panel="admissions"><b>Admissions</b><small>Apply now</small></button>
+        <button data-panel="programmes"><b>Programmes</b><small>MBA, MCA, BBA and BCA</small></button>
+        <button data-panel="admissions"><b>Admissions</b><small>How to apply</small></button>
         <button data-panel="about"><b>About</b><small>Who we are</small></button>
-        <button data-panel="student"><b>Student Corner</b><small>Services &amp; LMS</small></button>
-        <button data-panel="resources"><b>Resources</b><small>Blogs &amp; Guides</small></button>
-        <button data-panel="contact"><b>Support</b><small>Help &amp; Contact</small></button>
+        <button data-panel="student"><b>Student Corner</b><small>Calendar and LMS</small></button>
+        <button data-panel="resources"><b>Resources</b><small>Blogs and news</small></button>
+        <button data-panel="contact"><b>Support</b><small>Talk to a counsellor</small></button>
       </div>
       <div>
         <div class="panel" data-panel="programmes">
@@ -220,19 +220,19 @@ def mega_menu():
           </div>
           <div class="preview" id="pPreview">
             <div class="pimg"><img src="MCA2.webp" alt="" loading="lazy"></div>
-            <div><div class="pmeta"></div><p class="ptitle"></p><p></p><a href="mca.html" class="btn btn-red">Explore Program</a></div>
+            <div><div class="pmeta"></div><p class="ptitle"></p><p></p><a href="mca.html" class="btn btn-red">Explore programme</a></div>
           </div>
         </div>
-        {simple("admissions", [("Begin Your Admission", "#enquire"), ("Admission Process", "index.html#admissions"), ("Eligibility", "index.html#programmes")],
-                "admission-featured.webp", "Admissions, explained plainly.", "Transparent eligibility, a simple process, and counsellors who answer the question you actually asked.", "#", "Begin Application", "js-enquire")}
-        {simple("about", [("Discover REVA Online", "index.html#why"), ("Why REVA Online", "index.html#why"), ("Recognition &amp; Accreditation", "index.html#top"), ("AI Certifications", "index.html#certifications")],
-                "REVA_about_new.webp", "A modern online university.", "Built for learners who want flexibility without compromising on academic depth.", "index.html#why", "Know More")}
+        {simple("admissions", [("Apply Now", "#enquire"), ("Admission Process", "index.html#admissions"), ("Eligibility", "index.html#programmes")],
+                "admission-featured.webp", "Admissions, explained plainly.", "Check your eligibility, see the six steps, or ask a counsellor.", "#", "Apply Now", "js-enquire")}
+        {simple("about", [("About REVA Online", "index.html#why"), ("Why REVA Online", "index.html#why"), ("Recognition &amp; Accreditation", "index.html#top"), ("AI Certifications", "index.html#certifications")],
+                "REVA_about_new.webp", "Degrees you can study alongside work.", "REVA Online offers REVA University's MBA, MCA, BBA and BCA degrees online.", "index.html#why", "About REVA Online")}
         {simple("student", [("Academic Calendar", "R/academic-calendar"), ("LMS Access", "R/student-corner"), ("Examinations", "R/examinations"), ("Grievance Redressal", "R/grievance-redressal"), ("Referral Policy", "R/explore-referal-policy")],
-                "student-corner-featured.webp", "All your tools in one place.", "Stay informed with academic schedules, student services, and the dates and services you need during the programme.", "#", "Talk to a counsellor", "js-enquire")}
+                "student-corner-featured.webp", "For current students.", "The academic calendar, learning management system (LMS), examinations and grievance redressal are on the university's site.", "#", "Talk to a counsellor", "js-enquire")}
         {simple("resources", [("Blogs", "R/blog"), ("News", "R/news"), ("Mandatory Disclosures", "R/mandatory-disclosures"), ("Privacy Policy", "R/privacy-policy"), ("Terms &amp; Conditions", "R/terms-conditions")],
-                "resource-featured.webp", "Ideas, stories &amp; guides.", "Access essential resources, helpful guides, and academic support while you study.", "#", "Talk to a counsellor", "js-enquire")}
-        {simple("contact", [("Request a Call Back", "#enquire"), ("Talk to a Counsellor", "#enquire"), ("Help &amp; FAQs", "index.html#faq")],
-                "support-featured.webp", "Talk to a real human.", "Average response under 24 hours from our student success team for timely support and assistance.", "#", "Contact Us", "js-enquire")}
+                "resource-featured.webp", "Blogs, news and policies.", "Articles, announcements and official disclosures from REVA University Online.", "#", "Talk to a counsellor", "js-enquire")}
+        {simple("contact", [("Request a callback", "#enquire"), ("Talk to a counsellor", "#enquire"), ("Help &amp; FAQs", "index.html#faq")],
+                "support-featured.webp", "Talk to an admissions counsellor.", "Ask about programmes, eligibility, fees or the admission process.", "#", "Talk to a counsellor", "js-enquire")}
       </div>
     </div>
   </div>
@@ -266,10 +266,10 @@ def cta_block():
     <div class="cta rv">
       <div>
         <h2>Speak to a counsellor before you decide.</h2>
-        <p>Connect with our admissions counsellors to explore programmes and get guidance on your admission journey.</p>
+        <p>Ask about programmes, eligibility, fees and the admission process.</p>
         <div class="btns">
           <a href="#" class="btn btn-dark js-enquire">Apply Now {ARR}</a>
-          <a href="#" class="btn btn-line-w js-enquire">Talk to a Counsellor</a>
+          <a href="#" class="btn btn-line-w js-enquire">Talk to a counsellor</a>
         </div>
       </div>
       <div class="cta-img"><img src="footerApplication.webp" alt="REVA students collaborating in the library" loading="lazy"></div>
@@ -284,7 +284,7 @@ def footer():
   <div class="container f-grid">
     <div>
       <a href="index.html" class="f-logo"><img src="reva-logo-white.svg" alt="REVA University Online" loading="lazy"></a>
-      <p class="f-about">A future-focused, UGC-entitled online learning institution from REVA University, Bangalore.</p>
+      <p class="f-about">UGC-entitled online degrees from REVA University, Bangalore.</p>
       <div class="f-row"><img src="location.svg" alt="" loading="lazy"><span>Rukmini Knowledge Park, Kattigenahalli, Yelahanka, Bangalore, Karnataka, India, 560 064</span></div>
       <div class="f-row"><img src="calling.svg" alt="" loading="lazy"><a href="tel:+918951960141">+91 89519 60141</a></div>
       <div class="f-row"><img src="mail.svg" alt="" loading="lazy"><a href="mailto:admissions@revaonline.in">admissions@revaonline.in</a></div>
@@ -298,12 +298,12 @@ def footer():
     </div>
     <div>
       <h2>Programmes</h2>
-      <h3>Post Graduate</h3>
+      <h3>Postgraduate</h3>
       <ul>
         <li><a href="mca.html">MCA</a></li>
 {mba}
       </ul>
-      <h3>Under Graduate</h3>
+      <h3>Undergraduate</h3>
       <ul><li><a href="bca.html">BCA</a></li><li><a href="bba.html">BBA – Finance and Banking</a></li></ul>
     </div>
     <div>
@@ -319,8 +319,8 @@ def footer():
       <h2>Admissions</h2>
       <ul>
         <li><a href="#" class="js-enquire">Apply Now</a></li>
-        <li><a href="#" class="js-enquire">Free Counselling</a></li>
-        <li><a href="#" class="js-enquire">Request a Call Back</a></li>
+        <li><a href="#" class="js-enquire">Talk to a counsellor</a></li>
+        <li><a href="#" class="js-enquire">Request a callback</a></li>
       </ul>
     </div>
   </div>
@@ -331,7 +331,7 @@ def footer():
 </footer>
 
 <div class="m-bar" id="mbar">
-  <a href="#" class="btn btn-line js-enquire">Free Counselling</a>
+  <a href="#" class="btn btn-line js-enquire">Talk to a counsellor</a>
   <a href="#" class="btn btn-red js-enquire">Apply Now</a>
 </div>
 
