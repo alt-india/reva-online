@@ -1,11 +1,9 @@
 name: Quality gates
 
 on:
-  pull_request:
-    paths: ['**.py', '**.html', '**.css', '**.js', '.github/workflows/**', '.claude/agents/**']
   push:
-    branches: [main]
-    paths: ['**.py', '**.html', '**.css', '**.js', '.claude/agents/**']
+    branches: [main, review]
+  pull_request:
 
 concurrency:
   group: quality-${{ github.ref }}
@@ -24,8 +22,24 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
 
-      - name: Build site
-        run: python3 build.py
+      - name: Secret scan
+        run: |
+          python3 - <<'PYTHON'
+          import os, pathlib, re, subprocess, sys
+          pattern = re.compile(rb"""(api[_-]?key|client[_-]?secret|password|bearer |sk_live|rzp_live|AIza)["'=: ]+[A-Za-z0-9_-]{12,}""", re.I)
+          files = subprocess.check_output(['git', 'ls-files', '-z', '--', '*.js', '*.mjs', '*.html', '*.py', '*.json'])
+          failed = False
+          for raw in files.split(b'\0'):
+              path = pathlib.Path(os.fsdecode(raw))
+              if not raw or 'node_modules' in path.parts:
+                  continue
+              with path.open('rb') as source:
+                  for number, line in enumerate(source, 1):
+                      if pattern.search(line):
+                          print(f"Possible secret in {str(path)!r} line {number}")
+                          failed = True
+          sys.exit(int(failed))
+          PYTHON
 
       - name: HTML structure checks
         run: |
@@ -42,8 +56,17 @@ jobs:
           done
           exit $fail
 
-      - name: Smoke tests
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+
+      - name: Lead API tests (offline)
+        run: node --test tools/test_lead_api.mjs
+
+      - name: Smoke tests including internal links and fragments
         run: python3 tools/smoke_test.py
+
+      - name: Metadata, JSON-LD, cards and launch files must match PROGRAMMES
+        run: python3 tools/check_seo.py
 
       - name: Every agent must carry the site-status notice
         run: python3 tools/check_agent_notices.py
@@ -86,49 +109,8 @@ jobs:
 
       - name: No real lead endpoint in test or fixture files
         run: |
-          if grep -rn "script.google.com/macros" --include="*test*" --include="*spec*" . 2>/dev/null; then
+          if grep -rl "script.google.com/macros" --include="*test*" --include="*spec*" . 2>/dev/null; then
             echo "::error::A test file references the live lead endpoint. Tests must never submit real student data."
             exit 1
           fi
           echo "No test references the live lead endpoint."
-
-      - name: Secret scan
-        run: |
-          if grep -rnoiE "(api[_-]?key|client[_-]?secret|password|bearer |sk_live|rzp_live|AIza)[\"'=: ]+[A-Za-z0-9_-]{12,}" \
-               --include="*.js" --include="*.html" --include="*.py" --include="*.json" . 2>/dev/null | grep -v node_modules; then
-            echo "::error::Possible secret committed. Remove it and rotate the credential."
-            exit 1
-          fi
-          echo "No secrets detected."
-
-  internal-links:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - run: python3 build.py
-      - name: Check internal links and asset references resolve
-        run: |
-          python3 - <<'PY'
-          import re, pathlib, sys
-          root = pathlib.Path('.')
-          pages = ['index.html','mba.html','mca.html','bba.html','bca.html']
-          broken = []
-          for p in pages:
-              html = (root/p).read_text(encoding='utf-8', errors='ignore')
-              for attr in ('href','src'):
-                  for m in re.finditer(rf'{attr}="([^"]+)"', html):
-                      t = m.group(1)
-                      if t.startswith(('http://','https://','mailto:','tel:','#','data:','//')):
-                          continue
-                      target = (root / t.split('#')[0].split('?')[0]).resolve()
-                      if not target.exists():
-                          broken.append(f'{p}: {attr}="{t}"')
-          if broken:
-              print('::error::Broken internal references:')
-              for b in sorted(set(broken)): print('  ', b)
-              sys.exit(1)
-          print(f'All internal references resolve across {len(pages)} pages.')
-          PY

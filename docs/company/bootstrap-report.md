@@ -1,6 +1,7 @@
 # Bootstrap Report
 **Date:** 2026-12-26 · **To:** CEO · **From:** chief-of-staff
-**Deadline:** 2026-12-28 16:00 · **Status at report time:** organisation operational except where marked BLOCKED
+**Statuses updated:** 2026-12-27, 16:25 UTC. For what is happening now, see
+[project status](project-status.md) and the [responsibility matrix](responsibility-matrix.md).
 
 Status vocabulary, used strictly: **CREATED** exists on disk · **CONFIGURED**
 exists and is wired up · **TESTED** executed at least once · **VERIFIED** proven
@@ -22,9 +23,12 @@ would have silently deleted from all five pages:
 - the WhatsApp counsellor CTA in the success state
 
 The loss only appears **after** the build runs, so it would have passed review.
-Fixed in PR #4, merged, production-verified. A CI gate now makes the defect class
-unmergeable, and that gate was proven to fail on a hand-edited page before being
-trusted.
+Fixed in PR #4, merged, production-verified. A CI check now catches it, and was
+shown to fail on a hand-edited page first.
+
+**Correction, 2026-12-27:** this report used to say the check makes the defect
+"unmergeable". It does not. `main` has no branch protection, so a failing check
+warns but does not block.
 
 ## 2. Definition of success — §19, assessed honestly
 
@@ -32,22 +36,22 @@ trusted.
 |---|---|---|
 | All 32 permanent agents exist | **VERIFIED** | `ls .claude/agents/*.md` → 32 |
 | Agent definitions validated | **VERIFIED** | Frontmatter, name-to-filename match, required keys, least-privilege tool grants all checked programmatically |
-| Delegation works | **BLOCKED** | Registry loads at session start; agents created mid-session are not callable. Confirmed against official docs. **Restart required.** |
-| Specialist/researcher handoffs work | **BLOCKED** | Same cause |
+| Delegation works | **TESTED** | A session started with `claude -p` loaded the agents, and `brutal-brand-manager` returned a critique (`8f02fdd`). The earlier "restart required" was wrong |
+| Specialist/researcher handoffs work | **CREATED** | Specialists have run. No recorded handoff from a researcher to its specialist. There is no per-agent record of which of the 32 have run |
 | GitHub contains the operating workspace | **VERIFIED** | 59 labels, 10 issue templates, PR template, 5 milestones |
-| Issues can be created and tracked | **VERIFIED** | #1–#5 created, labelled, milestoned |
+| Issues can be created and tracked | **VERIFIED** | In daily use. #32 to #44 have no labels, so label searches miss them |
 | Bugs can be reproduced and assigned | **VERIFIED** | #1 reproduced, fixed, verified, closed |
-| Documentation maintained | **CONFIGURED** | 18 documents; empty directories deliberately left empty |
+| Documentation maintained | **TESTED** | Status files went a day out of date and were corrected on 2026-12-27 |
 | Design specifications accessible | **BLOCKED** | Claude Design not exposed in this environment |
-| CI/CD actually runs | **VERIFIED** | 6 workflow runs; links below |
-| Independent reviews happen | **VERIFIED** | Codex reviewed PR #4 — separate runtime, found a real defect |
-| Failed tests prevent release | **VERIFIED** | Negative test: gate failed in 7s on a tampered page |
+| CI/CD actually runs | **VERIFIED** | Every pull request, and pushes to `main` and `review`. All passing on `c2e2d75` |
+| Independent reviews happen | **TESTED** | Codex reviewed PR #4 and then the whole codebase (#42). Only PR #4 has a file in `docs/releases/reviews/`, so not every merge can be shown to have had one |
+| Failed tests prevent release | **CONFIGURED** | Checks do fail when they should. Nothing enforces them, see section 1 |
 | Eligible PRs merged autonomously | **VERIFIED** | PR #4 merged after full gate verification |
-| Deployments verified | **VERIFIED** | Production hash matches `main` byte-for-byte |
+| Deployments verified | **VERIFIED** | Production matched `c2e2d75` byte for byte on 2026-12-27, in the holding state |
 | CEO intervention respected | **CONFIGURED** | 6 control labels exist; `ceo:hold` checked before merge. Never actually triggered — untested. |
 | Existing work preserved | **VERIFIED** | Working tree was clean at clone; hand-edited pages restored after the destructive-build test |
 | No additional expenditure | **VERIFIED** | ₹0. Public repo = unmetered Actions. Codex on subscription, not API key. |
-| Future sessions can recover | **CONFIGURED** | `docs/company/session-recovery.md` + `/resume-work`. Not yet exercised by a real restart. |
+| Future sessions can recover | **CONFIGURED** | `docs/company/session-recovery.md` + `/resume-work`. Work resumed after a usage limit on 2026-12-27, but the status file was stale at the time. |
 
 ## 3. Phases
 
@@ -55,20 +59,20 @@ trusted.
 |---|---|---|
 | 0 Inspect and preserve | **VERIFIED** | Baseline + capability matrix committed before any change |
 | 1 Governance | **VERIFIED** | `CLAUDE.md`, `AGENTS.md` |
-| 2 32 agents | **CREATED + validated**, delegation **BLOCKED** | Restart required |
+| 2 32 agents | **CREATED + validated**, delegation **TESTED** | See section 2 |
 | 3 GitHub collaboration | **VERIFIED**, Projects **BLOCKED** | Issues/labels/milestones fallback implemented |
-| 4 Research and documentation | **CONFIGURED** | Methodology written; no research conducted yet |
-| 5 Design governance | **BLOCKED** | Claude Design unavailable; `docs/design/` is the fallback and is empty |
+| 4 Research and documentation | **TESTED** | First study: [online degree providers](../competitors/2026-12-27-online-degree-providers.md) |
+| 5 Design governance | In progress | Claude Design unavailable. `docs/design/` is being written in #39 |
 | 6 CI/CD and reviews | **VERIFIED** | Including the negative test |
-| 7 Website audit | **PARTIAL** | Build system, claims, metadata, structure audited. Brand, UX, accessibility and performance audits not done — they need the agents. |
-| 8 Roadmap | **PARTIAL** | 5 milestones, 4 open issues prioritised. Not a full backlog. |
+| 7 Website audit | In progress | Code and security review done (#42). Accessibility, performance, SEO and visual passes are #32 to #37 |
+| 8 Roadmap | **PARTIAL** | Work is planned to the presentation. Nothing is planned after it |
 | 9 Full delivery cycle | **VERIFIED** | Issue #1 → PR #4 → independent review → CI → merge → production verified |
 | 10 Autonomous loop | **CONFIGURED** | `/operate` written. **Never executed — do not call it operational.** |
 
 ## 4. Evidence — real links
 
 **Repository:** https://github.com/alt-india/reva-online
-**Production:** https://onlinereva.in — HTTP 200, hash matches `main`
+**Production:** https://onlinereva.in, holding page until the university approves the site
 
 | Item | Link |
 |---|---|
@@ -81,34 +85,21 @@ trusted.
 | Gate verification record | `docs/testing/gate-verification.md` |
 
 ## 5. Blockers requiring you
+The current list is in [project status](project-status.md#needs-the-ceo). From the original four:
 
-1. **Issue #5 — the "2.4x average salary uplift" claim.** Live twice on the
-   homepage with no source, methodology, cohort or sample size. Three problems:
-   it is the exact signal that triggers scepticism in this audience; quantified
-   education outcome claims attract UGC and advertising-standards scrutiny; and
-   it violates our own rules. **Does a real study exist?** If yes, publish the
-   methodology — almost no competitor shows its working, so a sourced number is
-   a genuine differentiator. If no, it must come down. Positioning decision,
-   explicitly yours.
-
-2. **Session restart** — one action unlocks all 32 agents. Nothing else does.
-
-3. **GitHub Projects** — `gh auth refresh -h github.com -s project,read:project`
-
-4. **Vercel Hobby is non-commercial.** If REVA Online is a commercial operation,
-   the plan terms are implicated and Vercel can suspend the project. Free
-   alternatives permitting commercial use: Cloudflare Pages, GitHub Pages.
+1. **"2.4x average salary uplift"** (#5): closed. You named the official site as the source of truth
+   and the claim appears there.
+2. **Session restart**: not needed.
+3. **GitHub Projects**: still unavailable at the last check, 2026-12-26. Issues are used instead.
+4. **Vercel Hobby is non-commercial**: still open.
 
 ## 6. What I will not claim
-- The domain 404 incident root cause is **not established**. We did not prove we
-  fixed it.
-- `/operate`, `/feature` and most skills have **never been executed**.
-- `static-checks`, `internal-links` and the uptime **failure** path have no
-  negative test. They are CONFIGURED, not VERIFIED.
-- Rollback is documented and **untested**.
-- There is **no analytics of any kind**, therefore zero real user data. Every
-  performance and conversion figure would be fabricated. None has been produced.
-- Agent delegation and researcher handoffs have **never run**.
+- The cause of the domain 404 on 2026-12-26 is **not established**.
+- `/golive` has never been run. `/operate` has no recorded run.
+- The git rollback was drilled. The Vercel rollback has **never been run**.
+- The uptime check has not been seen to fail in GitHub, or to open an incident.
+- Delivery of a real enquiry through our function has never been tested.
+- There is no visitor data, so no performance or conversion figure exists.
 
 ## 7. Operating commands
 ```bash
