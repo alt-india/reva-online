@@ -38,20 +38,20 @@ BRIDGE = {"mca": ["Data Structures using C", "Basic Mathematics"]}
 def spec_table(title, rows):
     body = "".join(f"<tr><td>{i+1}</td><td>{e(c)}</td><td>{sem}</td></tr>" for i, (c, sem) in enumerate(rows))
     return (f'<div class="el-card"><h3><i></i>{e(title.replace("BBA ", ""))}</h3>'
-            f'<table class="ctable el-t"><thead><tr><th>Sl. No</th><th>Course Title</th><th>Semester</th></tr></thead><tbody>{body}</tbody></table></div>')
+            f'<table class="ctable el-t"><thead><tr><th scope="col">Sl. No</th><th scope="col">Course Title</th><th scope="col">Semester</th></tr></thead><tbody>{body}</tbody></table></div>')
 
 
 def electives_section(key, mba_specs):
     bridge = ""
     if key in ELECTIVES:
         tabs = ELECTIVES[key]
-        btns = "".join(f'<button class="{"on" if i == 0 else ""}" data-t="t{i}">{e(t)}</button>' for i, (t, _) in enumerate(tabs))
+        btns = "".join(f'<button type="button" class="{"on" if i == 0 else ""}" aria-pressed="{"true" if i == 0 else "false"}" data-t="t{i}">{e(t)}</button>' for i, (t, _) in enumerate(tabs))
         panes = ""
         for i, (t, cs) in enumerate(tabs):
             rows = "".join(f"<tr><td>{j+1}</td><td>{e(c)}</td></tr>" for j, c in enumerate(cs))
             panes += (f'<div class="el-pane{" on" if i == 0 else ""}" data-t="t{i}"><div class="el-card">'
                       f'<h3><i></i>{e(t)} <small>(Choose only one elective course)</small></h3>'
-                      f'<table class="ctable el-t"><thead><tr><th>Sl. No</th><th>Course Title</th></tr></thead><tbody>{rows}</tbody></table></div></div>')
+                      f'<table class="ctable el-t"><thead><tr><th scope="col">Sl. No</th><th scope="col">Course Title</th></tr></thead><tbody>{rows}</tbody></table></div></div>')
         if key in BRIDGE:
             bridge = '<div class="bridge rv"><b>Bridge Courses</b>' + "".join(f"<span>{e(c)}</span>" for c in BRIDGE[key]) + "</div>"
         kicker, h = "Electives", 'Explore Your <em>Elective Pathways</em>'
@@ -72,17 +72,19 @@ def electives_section(key, mba_specs):
                 "Add its specialisations here before generating its page -- "
                 "falling back to another programme's data would publish wrong facts."
             )
-        btns = "".join(f'<button class="{"on" if i == 0 else ""}" data-t="{slug}">{e(n)}</button>' for i, (slug, n, _) in enumerate(tabs))
+        btns = "".join(f'<button type="button" class="{"on" if i == 0 else ""}" aria-pressed="{"true" if i == 0 else "false"}" data-t="{slug}">{e(n)}</button>' for i, (slug, n, _) in enumerate(tabs))
         panes = "".join(f'<div class="el-pane{" on" if i == 0 else ""}" data-t="{slug}"><div class="el-two">{spec_table(a, SPEC_COURSES[a])}{spec_table(b, SPEC_COURSES[b])}</div></div>'
                         for i, (slug, n, (a, b)) in enumerate(tabs))
         kicker = "Specialization"
         intro = "Build focused expertise through a dual specialization aligned with your career goals."
+    # One tab has nothing to switch to, so BBA shows its courses without a button.
+    tab_row = f'<div class="el-tabs rv">{btns}</div>' if len(tabs) > 1 else ""
     return f'''
 <section class="journey electives" id="electives">
   <div class="container">
     <div class="rv"><p class="kicker">{kicker}</p><h2>{h}</h2><p class="lead" style="margin-top:12px">{intro}</p></div>
     {bridge}
-    <div class="el-tabs rv">{btns}</div>
+    {tab_row}
     <div class="el-body rv">{panes}</div>
   </div>
 </section>'''
