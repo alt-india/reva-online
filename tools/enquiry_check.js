@@ -117,6 +117,7 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       const s = await open(size, file), { page } = s;
       const count = await page.$$eval('.js-enquire, .side-nav li[data-panel="apply"] .tab', els => els.length);
       let used = 0;
+      const hidden = [];
       for (let i = 0; i < count; i++) {
         // Bring the trigger on screen the way a visitor would.
         const where = await page.evaluate(i => {
@@ -150,6 +151,7 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
         const label = at(`${file} trigger ${i} ${await page.evaluate(() => window.trigger.textContent.trim().slice(0, 24))}`);
         if (!point.rendered) {
           await page.evaluate(() => { if (document.querySelector('#mega').classList.contains('show')) document.querySelector('#megaClose').click(); });
+          hidden.push(await page.evaluate(() => window.trigger.textContent.trim().replace(/\s+/g, ' ')));
           continue;   // not offered at this width
         }
         used++;
@@ -175,7 +177,7 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
         check(!closed.show, label + ': Escape closes');
         check(closed.back && closed.onScreen, label + ': focus returns somewhere visible', closed);
       }
-      console.log(at(`${file}: ${used} of ${count} triggers offered and opened`));
+      console.log(at(`${file}: ${used} of ${count} triggers offered and opened` + (hidden.length ? `; hidden at this width: ${hidden.join(', ')}` : '')));
       check(!s.errors.length, at(file + ': no page errors'), s.errors);
       await s.close();
     }
@@ -454,14 +456,16 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
         return [location.hash, document.querySelector('#specTitle').textContent, on('.specs-inline a').map(a => a.hash).join(),
           on('.el-tabs button').map(b => b.dataset.t).join(), on('.el-pane').map(p => p.dataset.t).join()].join(' | ');
       });
-      const expect = (id, title) => `#${id} | MBA – ${title} | #${id} | ${id} | ${id}`;
+      // Names come from the tabs, so a wording change does not look like a fault.
+      const names = await page.$$eval('.el-tabs button', els => Object.fromEntries(els.map(b => [b.dataset.t, b.textContent])));
+      const expect = id => `#${id} | MBA – ${names[id]} | #${id} | ${id} | ${id}`;
       const steps = [
-        ['a specialisation link', async () => {}, expect('finance-marketing', 'Finance & Marketing')],
-        ['another tab', () => page.evaluate(() => document.querySelector('.el-tabs [data-t="hr-marketing"]').click()), expect('hr-marketing', 'Human Resource & Marketing')],
-        ['a link under the heading', () => page.evaluate(() => document.querySelector('.specs-inline a[href="#finance-human-resource"]').click()), expect('finance-human-resource', 'Finance & Human Resource')],
-        ['back', () => page.evaluate(() => history.back()), expect('hr-marketing', 'Human Resource & Marketing')],
-        ['back again', () => page.evaluate(() => history.back()), expect('finance-marketing', 'Finance & Marketing')],
-        ['forward', () => page.evaluate(() => history.forward()), expect('hr-marketing', 'Human Resource & Marketing')]
+        ['a specialisation link', async () => {}, expect('finance-marketing')],
+        ['another tab', () => page.evaluate(() => document.querySelector('.el-tabs [data-t="hr-marketing"]').click()), expect('hr-marketing')],
+        ['a link under the heading', () => page.evaluate(() => document.querySelector('.specs-inline a[href="#finance-human-resource"]').click()), expect('finance-human-resource')],
+        ['back', () => page.evaluate(() => history.back()), expect('hr-marketing')],
+        ['back again', () => page.evaluate(() => history.back()), expect('finance-marketing')],
+        ['forward', () => page.evaluate(() => history.forward()), expect('hr-marketing')]
       ];
       for (const [name, act, want] of steps) {
         await act();
