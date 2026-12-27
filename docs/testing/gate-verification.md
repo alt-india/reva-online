@@ -25,6 +25,21 @@ result was recorded. Verified 2026-12-26.
 | Positive | PR #4, current pages | pass | **pass** | [run 51926323707](https://github.com/alt-india/reva-online/actions/runs/51926323707) |
 | Negative | — | fail | **NOT YET TESTED** | — |
 
+## `check_eligibility` and structured-data validation — VERIFIED 2026-12-27
+
+Negative-tested by Codex in an isolated scratch directory, against copies of the
+real files. The repository was not modified.
+
+| Test | Corruption introduced | Expected | Exit | Result |
+|---|---|---|---|---|
+| Eligibility mismatch | MCA card eligibility changed to disagree with `PROGRAMMES` | non-zero | 1 | **pass** — named MCA |
+| Missing structured data | JSON-LD block removed from a page | non-zero | 1 | **pass** |
+| Invalid JSON | closing brace deleted inside the block | non-zero | 1 | **pass** |
+| Unsourced assertion | `aggregateRating` / `ratingValue` injected | non-zero | 1 | **pass** |
+
+4/4 negative tests passed, plus 2/2 clean controls. Both gates move from
+`CONFIGURED` to **`VERIFIED`**.
+
 **Outstanding:** the negative cases for HTML structure, image alt text, internal
 link resolution and the secret scan have not been proven. Until they are, those
 checks are `CONFIGURED`, not `VERIFIED`. Do not describe them as working gates.
