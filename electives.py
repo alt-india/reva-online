@@ -37,7 +37,7 @@ BRIDGE = {"mca": ["Data Structures using C", "Basic Mathematics"]}
 
 def spec_table(title, rows):
     body = "".join(f"<tr><td>{i+1}</td><td>{e(c)}</td><td>{sem}</td></tr>" for i, (c, sem) in enumerate(rows))
-    return (f'<div class="el-card"><h4><i></i>{e(title.replace("BBA ", ""))}</h4>'
+    return (f'<div class="el-card"><h3><i></i>{e(title.replace("BBA ", ""))}</h3>'
             f'<table class="ctable el-t"><thead><tr><th>Sl. No</th><th>Course Title</th><th>Semester</th></tr></thead><tbody>{body}</tbody></table></div>')
 
 
@@ -50,7 +50,7 @@ def electives_section(key, mba_specs):
         for i, (t, cs) in enumerate(tabs):
             rows = "".join(f"<tr><td>{j+1}</td><td>{e(c)}</td></tr>" for j, c in enumerate(cs))
             panes += (f'<div class="el-pane{" on" if i == 0 else ""}" data-t="t{i}"><div class="el-card">'
-                      f'<h4><i></i>{e(t)} <small>(Choose only one elective course)</small></h4>'
+                      f'<h3><i></i>{e(t)} <small>(Choose only one elective course)</small></h3>'
                       f'<table class="ctable el-t"><thead><tr><th>Sl. No</th><th>Course Title</th></tr></thead><tbody>{rows}</tbody></table></div></div>')
         if key in BRIDGE:
             bridge = '<div class="bridge rv"><b>Bridge Courses</b>' + "".join(f"<span>{e(c)}</span>" for c in BRIDGE[key]) + "</div>"
