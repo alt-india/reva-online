@@ -628,8 +628,8 @@ footer li a:hover{color:var(--red)}
 /* website enquiry form additions */
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 #ok .wa{margin-top:16px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.field .err{color:#c62828;font-size:13px;line-height:1.35;margin-top:6px}
-.field input.invalid,.field input.invalid:focus{border-color:#c62828;outline-color:#c62828}
+.field .err,#consentErr{color:#c62828;font-size:13px;line-height:1.35;margin-top:6px}
+.field input.invalid,.field input.invalid:focus,.field select.invalid{border-color:#c62828;outline-color:#c62828}
 /* mandatory field marker */
 .field label .req{color:#c62828;font-weight:700;margin-left:3px}
 /* mobile field: fixed +91 prefix inside the box */
@@ -656,6 +656,9 @@ footer li a:hover{color:var(--red)}
 #lead .hint{margin-top:9px}
 #lead .err{margin-top:9px}
 #lead .consent{margin:24px 0 20px;line-height:1.55}
+#lead #consentErr{margin:-10px 0 20px}
+#lead .btn[aria-disabled="true"]{opacity:.7;cursor:progress}
+#ok:focus{outline:none}
 #lead .btn{padding:18px 20px}
 @media (max-width:900px){
   .modal{padding:14px}
