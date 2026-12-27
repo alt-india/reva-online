@@ -316,7 +316,11 @@ footer li a:hover,footer li button:hover{color:var(--red)}
    failure, a printout or a full-page capture never shows blank sections. */
 .rv.will-reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.will-reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv.will-reveal{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv.will-reveal{opacity:1;transform:none}
+}
 @media print{.rv.will-reveal{opacity:1;transform:none}}
 
 /* ---------- responsive ---------- */
@@ -437,7 +441,7 @@ footer li a:hover,footer li button:hover{color:var(--red)}
 .facts-bar b .sep{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin:0 10px;vertical-align:middle}
 .facts-bar i{display:block;font-style:normal;font-size:13px;color:rgba(255,255,255,.6);margin-top:6px}
 .adm-open{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0 calc(860px - 200px);background:#fff;border:1.5px solid var(--red);color:var(--red);font-weight:600;font-size:14px;padding:8px 14px;border-radius:0 0 10px 10px;position:relative;top:-14px}
-.adm-open i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(226,42,39,.18);animation:pulse 1.6s infinite}
+.adm-open i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(226,42,39,.18);animation:pulse 1.6s 3}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(226,42,39,0)}}
 .why4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px;padding-bottom:44px;border-bottom:1px solid var(--line)}
 .why4 div{text-align:center;padding:10px}
