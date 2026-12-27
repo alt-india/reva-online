@@ -183,7 +183,6 @@ details[open] summary{color:var(--red)}
 details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
 details p{color:var(--muted);font-size:15px;padding:0 0 22px;max-width:640px}
 .related{background:#fff;padding-top:0}
-section:has(+.related){padding-bottom:64px}
 .related h2{font-size:22px;margin-bottom:18px}
 .related ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:900px){.related ul{grid-template-columns:1fr}}
@@ -412,6 +411,8 @@ body[data-prog] main>section:not(.p-hero){padding-block:84px;scroll-margin-top:0
 /* neighbours on the same background share one gap instead of stacking two */
 body[data-prog] main>section.cta-wrap{padding-top:0}
 body[data-prog] main>section.electives+.journey{padding-top:0}
+body[data-prog] main>section:has(+.related){padding-bottom:0}
+body[data-prog] main>section.related{padding-top:64px}
 body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
 .p-hero{background:var(--ink);color:#fff;padding:120px 0 0;overflow:hidden;isolation:isolate}
 .p-hero .bg{position:absolute;inset:0;z-index:-1;background:url(mca-banner.webp) center/cover;opacity:.55}
@@ -562,6 +563,7 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
   .p-hero-copy{padding-bottom:40px}
   body[data-prog] main>section:not(.p-hero){padding-block:60px}
   body[data-prog] main>section.electives+.journey,body[data-prog] main>section.cta-wrap{padding-top:0}
+  body[data-prog] main>section.related{padding-top:44px}
   .p-hero-grid{grid-template-rows:none}
   .p-hero-visual,.p-hero-more,.facts-bar{grid-column:1;grid-row:auto}
   .p-hero .hero-ctas{margin-bottom:26px}
