@@ -2,10 +2,10 @@ name: Quality gates
 
 on:
   pull_request:
-    paths: ['**.py', '**.html', '**.css', '**.js', '.github/workflows/**', '.claude/agents/**']
+    paths: ['**.py', '**.html', '**.css', '**.js', '**.mjs', '.github/workflows/**', '.claude/agents/**']
   push:
     branches: [main]
-    paths: ['**.py', '**.html', '**.css', '**.js', '.claude/agents/**']
+    paths: ['**.py', '**.html', '**.css', '**.js', '**.mjs', '.claude/agents/**']
 
 concurrency:
   group: quality-${{ github.ref }}
@@ -41,6 +41,12 @@ jobs:
             [ "$n" -eq 1 ] || { echo "::error file=$f::expected exactly one <h1>, found $n"; fail=1; }
           done
           exit $fail
+
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+
+      - name: Lead API tests (offline)
+        run: node --test tools/test_lead_api.mjs
 
       - name: Smoke tests
         run: python3 tools/smoke_test.py
