@@ -1,8 +1,8 @@
 # Production takedown and restore
 
-**State on 2026-12-27, 16:20 UTC: held.** The university has not approved the site.
-Every path on `onlinereva.in` except `/robots.txt` serves the holding page.
-Checked with `verify.sh holding` against commit `c2e2d75`.
+**State on 2026-12-27: held.** The university has not approved the site. `onlinereva.in` is
+configured to serve the holding page on every path except `/robots.txt`. The
+[paths checked](golive-check.md#what-was-checked-on-production) all did.
 
 ## How it is held
 `APPROVED_FOR_PUBLIC = False` in `build.py` makes the build write a `vercel.json`
@@ -10,8 +10,9 @@ that sends every path to `holding.html`, and a `robots.txt` that disallows
 everything. The real pages are deployed but cannot be reached. Domains stay
 attached and DNS is unchanged.
 
-**Enquiries are off while held.** Since `c2e2d75`, `/api/lead` shows the holding page
-too, so a page loaded before the takedown cannot send one either. Between the
+**Enquiries are off while held.** Since `c2e2d75` the routes in `vercel.json` cover
+`/api/lead` too, for every method, so a page loaded before the takedown cannot send one
+either. We confirmed a GET shows the holding page. We never send a test POST. Between the
 takedown and that commit the function was still reachable. Confirm that no
 advertising points at these domains.
 
@@ -34,10 +35,11 @@ go-live, the previous deployment is also public and this **does not** take the s
 down.
 
 This has never been tried here. It also stops later merges reaching the domains. Read
-[rollback](rollback.md) first, and still make the takedown commit.
+[rollback](rollback.md) first, make the takedown commit, and promote its
+deployment before closing.
 
 ## Check the current state
-From a clean checkout of `origin/main`:
+From any checkout. It compares with `origin/main`:
 ```bash
 .claude/skills/golive/verify.sh holding
 ```

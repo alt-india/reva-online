@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Check that production serves exactly what this checkout contains.
-# Usage: verify.sh public | verify.sh holding
-# Read-only GET requests. Never submits an enquiry. Exits 0 only when every
-# check passed in one round. Network errors, empty pages and stale pages fail.
+# Check that production serves the files in one commit.
+# Usage: verify.sh public|holding [expected-sha]     (default: origin/main)
+# Give expected-sha after a Vercel rollback, when production is meant to differ
+# from main. Read-only GET requests: it never submits an enquiry. Exits 0 only when
+# every check passed in one round. Network errors, empty and stale pages fail.
 set -uo pipefail
-die() { echo "STOP: $*" >&2; exit 2; }
+source "$(dirname "${BASH_SOURCE[0]}")/lib.sh" || exit 1
 
 want=${1:-}
 prod=https://onlinereva.in
@@ -13,18 +14,24 @@ tries=${TRIES:-20}; pause=${PAUSE:-15}
 case "$want" in
   public)  flag=True ;;
   holding) flag=False ;;
-  *) die "usage: verify.sh public|holding" ;;
+  *) die "usage: verify.sh public|holding [expected-sha]" ;;
 esac
 
 cd "$(git rev-parse --show-toplevel)" || die "not in a checkout"
 git fetch -q origin || die "could not fetch origin"
-[ -z "$(git status --porcelain)" ] || die "checkout is not clean"
-[ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || die "HEAD is not origin/main"
-grep -qx "APPROVED_FOR_PUBLIC = $flag" build.py || die "main is not in the $want state"
+main=$(git rev-parse origin/main) || die "origin/main was not found"
+expected=${2:-$main}
+is_commit "$expected"
+switch_is "$expected" "$flag" || die "$expected is not in the $want state"
 [ "$base" = "$prod" ] || echo "NOTE: testing $base, not production"
 
-tmp=$(mktemp) || die "no temporary file"
-trap 'rm -f "$tmp"' EXIT
+# Compare with the commit itself, so the state of this checkout does not matter.
+dir=$(mktemp -d) || die "no temporary directory"
+trap 'rm -rf "$dir"' EXIT
+tmp=$dir/response
+mkdir "$dir/site" && git archive "$expected" | tar -x -C "$dir/site" && cd "$dir/site" ||
+  die "could not read the files in $expected"
+
 failed=0
 fail() { echo "  FAIL $*"; failed=1; }
 
@@ -53,7 +60,8 @@ round() {
   failed=0
   same /robots.txt 200 robots.txt
   if [ "$want" = holding ]; then
-    # /api/lead must show the holding page too, so no enquiry can be sent.
+    # A GET cannot show what a POST would do. Enquiries are blocked by the routes
+    # in vercel.json, which ignore the method. No POST is ever sent from here.
     for p in / /index.html /mba.html /mca.html /bba.html /bca.html /sitemap.xml /api/lead /no-such-page; do
       same "$p" 200 holding.html
     done
@@ -74,7 +82,10 @@ round() {
 for ((i = 1; i <= tries; i++)); do
   echo "Round $i of $tries, $(date -u +%H:%M:%SZ)"
   if round; then
-    echo "VERIFIED: $base is $want and matches $(git rev-parse HEAD)"
+    echo "VERIFIED: every GET check on $base matched the $want files in $expected"
+    echo "Not shown by this: which deployment is serving. Confirm its commit in Vercel."
+    [ "$expected" = "$main" ] ||
+      echo "NOT FINISHED: main is at $main, which is not what was checked. See rollback.md."
     exit 0
   fi
   [ "$i" = "$tries" ] || sleep "$pause"

@@ -13,7 +13,8 @@ steps does not count as a test.
 2. **It stops later merges reaching the domains.** Vercel turns off automatic
    assignment of production domains after a rollback, so a later fix, go-live or
    takedown on `main` has no public effect until someone promotes a deployment.
-   Undo the rollback as soon as the fix is ready.
+   Vercel calls that "undoing" the rollback, and you choose which deployment. Promote the
+   corrected one, **never the one you rolled back from**.
 
 Source: [Vercel, Instant Rollback](https://vercel.com/docs/instant-rollback), read
 2026-12-27. Neither has been exercised here.
@@ -73,8 +74,17 @@ target differs or the operation fails, stop and record the error without secrets
 
 ## Verify production immediately
 
-Confirm the active ID in Vercel. If the site should be held, run
-`.claude/skills/golive/verify.sh holding` and stop there. Otherwise, in a fresh session check HTTPS on both
+Confirm the active deployment and its commit on the Production Deployment tile in Vercel.
+Then check what is served against **that commit**, because `main` still has the bad release:
+
+```sh
+.claude/skills/golive/verify.sh holding <commit-of-the-restored-deployment>   # or public
+```
+
+`VERIFIED` here means the rollback worked. The `NOT FINISHED` line under it means `main`
+still differs: the incident stays open until the section on closing, below, is done.
+
+If the site should be public, also check it by eye. In a fresh session check HTTPS on both
 `onlinereva.in` and `www.onlinereva.in`. Follow redirects and verify the final
 host, HTTP 200 and recognisable restored content. Compare a specific changed
 heading or asset with the intended deployment to detect stale or incorrect HTML.
@@ -106,9 +116,24 @@ run `python3 build.py` and include regenerated changes with their sources.
 Never hand-edit generated pages or rewrite shared history.
 
 Require CI, independent review and QA before merging the recovery change.
-Have the releaser confirm which deployment serves production after the next
-merge and repeat the production checks. Record operator, UTC times,
-target IDs, revert reference, checks, failures and remaining gaps in the issue.
+
+If the rollback took a public site back to the holding page, the correction is the
+takedown commit: `prepare.sh holding`, review, then `merge.sh holding`, as in
+[`/golive`](../../.claude/skills/golive/SKILL.md). Without it `main` still says public, and
+the next promotion puts the site back up.
+
+## Close the incident: all four, in order
+
+1. The correction is merged to `main`.
+2. **The corrected deployment is promoted.** After a Vercel rollback the merge alone does
+   not reach the domains. On the Production Deployment tile choose **Manage**, select the
+   deployment built from the current `main` commit, and confirm. This also turns automatic
+   domain assignment back on.
+3. The tile shows the current `main` commit, and `verify.sh holding` (or `public`) prints
+   `VERIFIED` **with no commit given** and no `NOT FINISHED` line.
+4. The issue records the operator, UTC times, deployment IDs, correction, checks,
+   failures and remaining gaps.
+
 Mark only routes actually exercised and verified as tested, with dated evidence.
 
 Consult Vercel’s [Instant Rollback guide](https://vercel.com/docs/instant-rollback)
