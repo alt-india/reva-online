@@ -39,7 +39,7 @@ These need the university or the CEO. Nothing here has been resolved by assumpti
 | F6 | The registration fee amount, and whether it sits outside the programme fee | University |
 | P9 | BCA Semester 6 has the same title as Semester 5 on the official page | University |
 | O1 | No source, cohort or method is published for the 2.4x figure | University |
-| I2 | "Two decades" and "Established 2012" appear on the same page | University |
+| I2 | "two decades of academic rigour" | Removed 2026-12-27: it contradicts I3 on the same page | [Home](https://online.reva.edu.in/) "Who we are" | `DISPUTED` against I3, not used |
 | R6 | The strip is headed "Recognised & Accredited by", but most of its logos are rankings or a membership | CEO |
 
 ## Recognition
@@ -61,7 +61,7 @@ text for this strip names the wrong bodies for several logos, so it is not a sou
 | # | Claim on our site | Where | Official source | Status |
 |---|---|---|---|---|
 | I1 | 16,000+ on-campus students | Homepage About | [Home](https://online.reva.edu.in/) "Who we are". The [About](https://online.reva.edu.in/about-us) page says "15,000+ Learners" | `VERIFIED` |
-| I2 | "two decades of academic rigour" | Homepage About | [Home](https://online.reva.edu.in/) "Who we are" | `VERIFIED`, and `DISPUTED` against I3 |
+| I2 | "two decades of academic rigour" | Removed 2026-12-27: it contradicts I3 on the same page | [Home](https://online.reva.edu.in/) "Who we are" | `DISPUTED` against I3, not used |
 | I3 | Established 2012 | Homepage hero | [Home](https://online.reva.edu.in/) hero | `VERIFIED` |
 | I4 | Postal address, Rukmini Knowledge Park | Footer | [Home](https://online.reva.edu.in/) footer | `VERIFIED` |
 | I5 | Photographs show REVA students | Image descriptions | CEO, 2026-12-27 (issue #18) | `CEO` |

@@ -635,7 +635,7 @@ PROGRAMMES = {
     fit=[("Working professionals", "Advance your technology career while you work."), ("Future founders", "Launch technology products."), ("IT graduates", "Strengthen your software development skills."),
          ("Career switchers", "Move into a technology career."), ("Specialists", "Go deeper into AI, cloud computing or cybersecurity."), ("Remote students", "Study from anywhere with an internet connection.")],
     faqs=[("Does the curriculum include practical learning?", "Yes. You work on projects, programming exercises, labs and industry applications."),
-          ("Are emerging technologies covered?", "Yes. The programme includes AI, machine learning, cloud computing and cybersecurity."),
+          ("Are emerging technologies covered?", "Yes. The programme includes AI, machine learning and cloud computing, and cybersecurity is available as an elective."),
           ("Can MCA graduates pursue technical leadership roles?", "Yes. The programme prepares you for both technical specialist and leadership positions.")]),
  "mba": dict(
     code="MBA", title="Master of Business Administration", meta_title="Online MBA | REVA University Online",
@@ -718,10 +718,10 @@ PROGRAMMES = {
     fit=[("Class 12 graduates", "Start a career in computing."), ("Aspiring software developers", "Learn to design, write and test code."), ("Future IT professionals", "Prepare for a career in technology."),
          ("Technology enthusiasts", "Turn an interest in technology into working skills."), ("Problem solvers", "Create software for real problems."), ("Future innovators", "Study machine learning, blockchain and generative AI.")],
     faqs=[("Who should take the Online BCA?", "Students interested in programming, software development and technology."),
-          ("Which technologies are covered?", "Programming, databases, web technologies, cloud computing, cybersecurity, AI and machine learning."),
+          ("Which technologies are covered?", "Programming, databases, web technologies, cloud computing, AI and machine learning. Cybersecurity is available as an elective."),
           ("Does the BCA include practical learning?", "Yes. The programme includes coding exercises, projects, labs and practical assignments."),
-          ("Can I take an MCA after the BCA?", "Yes. The BCA is a foundation for postgraduate study such as the MCA."),
-          ("Are emerging technologies included?", "Yes. You are introduced to AI, cloud computing, cybersecurity, blockchain and generative AI.")]),
+          ("Can I take an MCA after the BCA?", "The BCA prepares you for postgraduate study such as the MCA. Our MCA asks for a bachelor's degree with at least 50% marks, so check your eligibility with an admissions counsellor."),
+          ("Are emerging technologies included?", "Yes. You are introduced to AI, cloud computing, blockchain and generative AI, and can choose electives in cybersecurity.")]),
 }
 
 ORD = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth"]
