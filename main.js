@@ -77,11 +77,16 @@ const preview = $('#pPreview');
 function setPreview(a) {
   if (!a || !preview) return;
   $$('.avail a').forEach(x => x.classList.toggle('on', x === a));
-  $('img', preview).src = a.dataset.img;
-  $('.pmeta', preview).textContent = a.dataset.meta;
-  $('h3', preview).textContent = a.dataset.title;
-  $('p', preview).textContent = a.dataset.desc;
-  $('.btn', preview).href = a.getAttribute('href');
+  const img = $('img', preview);
+  const meta = $('.pmeta', preview);
+  const title = $('.ptitle', preview);
+  const desc = $('.ptitle + p', preview);
+  const btn = $('.btn', preview);
+  if (img) img.src = a.dataset.img || '';
+  if (meta) meta.textContent = a.dataset.meta || '';
+  if (title) title.textContent = a.dataset.title || '';
+  if (desc) desc.textContent = a.dataset.desc || '';
+  if (btn) btn.href = a.getAttribute('href') || '#';
 }
 $$('.levels button').forEach(b => b.addEventListener('click', () => {
   $$('.levels button').forEach(x => x.classList.toggle('on', x === b));
@@ -112,6 +117,12 @@ $$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; i
 /* ---------- enquiry modal ---------- */
 const modal = $('#modal'), prog = $('#programme');
 function openModal(p) {
+  // Reset panels: reopening after a success or failure previously showed the
+  // stale result instead of a fresh form.
+  const fb = $('#formBody'), okp = $('#ok'), fp = $('#failed');
+  if (fb) fb.style.display = '';
+  if (okp) okp.style.display = 'none';
+  if (fp) fp.hidden = true;
   if (p) prog.value = p;
   modal.classList.add('show');
   document.body.style.overflow = 'hidden';
@@ -256,7 +267,11 @@ $('#lead').addEventListener('submit', async e => {
   if (consentEl && !consentEl.checked) { consentEl.reportValidity(); track('enquiry_invalid', { field: 'consent' }); return; }
   const data = Object.fromEntries(new FormData(f));
   // honeypot: real people never fill this, bots usually do
-  if (data.company) { $('#formBody').style.display = 'none'; $('#ok').style.display = 'block'; return; }
+  // The honeypot is NOT handled here. Previously a filled field short-circuited
+  // straight to the thank-you screen without sending anything, so a student
+  // whose browser autofilled it was told a counsellor would call and their
+  // enquiry was discarded. The server absorbs honeypot hits instead, which
+  // still tells a bot nothing while keeping humans on a real code path.
   data.phone = phoneDigits;
   data.cc = ccOpt ? ccOpt.value.replace(/\D/g, '') : '91';
   data.country = ccOpt ? countryName(ccOpt) : '';
@@ -275,7 +290,14 @@ $('#lead').addEventListener('submit', async e => {
   let lastStatus = 0;
   for (let attempt = 0; attempt < 2 && !delivered; attempt++) {
     try {
-      const response = await fetch(LEAD_ENDPOINT, request);
+      const ac = new AbortController();
+      const timer = setTimeout(() => ac.abort(), 12000);
+      let response;
+      try {
+        response = await fetch(LEAD_ENDPOINT, { ...request, signal: ac.signal });
+      } finally {
+        clearTimeout(timer);
+      }
       lastStatus = response.status;
       if (response.ok || response.status === 204) { delivered = true; break; }
       if (response.status < 500) break;   // 4xx is a rejection, not an outage
@@ -292,7 +314,10 @@ $('#lead').addEventListener('submit', async e => {
   const wa = $('#waBtn');
   if (wa) {
     wa.href = waHref('I just submitted an enquiry on onlinereva.in');
-    wa.addEventListener('click', () => track('whatsapp_click', { from: 'success' }), { once: true });
+    if (!wa.dataset.tracked) {
+      wa.dataset.tracked = '1';
+      wa.addEventListener('click', () => track('whatsapp_click', { from: 'success' }));
+    }
   }
 
   if (!delivered) {
@@ -302,9 +327,16 @@ $('#lead').addEventListener('submit', async e => {
     // fired for an enquiry nobody received.
     const why = $('#failedWhy');
     if (why) {
-      why.textContent = lastStatus >= 400 && lastStatus < 500
-        ? 'Some details could not be accepted. Please check your mobile number and email, then try again.'
-        : 'Something went wrong on our side. Your details are still in the form, so you can try again.';
+      if (lastStatus === 429) {
+        why.textContent = 'That is a few attempts in a short time. Please wait a couple of '
+          + 'minutes and try again, or message us on WhatsApp and we will pick it up there.';
+      } else if (lastStatus >= 400 && lastStatus < 500) {
+        why.textContent = 'Some details could not be accepted. Please check your mobile number '
+          + 'and email, then try again.';
+      } else {
+        why.textContent = 'Something went wrong on our side. Your details are still in the '
+          + 'form, so you can try again.';
+      }
     }
     const fwa = $('#failedWa');
     if (fwa) fwa.href = waHref('I tried to enquire on onlinereva.in but the form did not go through');

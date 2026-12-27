@@ -329,7 +329,7 @@ def footer():
     <button class="close" id="mClose" aria-label="Close">×</button>
     <form id="lead" novalidate>
       <div id="formBody">
-        <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="hp" aria-hidden="true"><label for="hp_ref">Leave this field empty</label><input id="hp_ref" name="hp_ref" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
 
         <h3 id="mTitle">Begin Your Application</h3>
         <p class="sub">Share your details and an admissions counsellor will call you back.</p>
@@ -867,12 +867,12 @@ def not_found_page():
         <a href="index.html" class="btn btn-red">Go to the homepage {ARR}</a>
         <a href="#" class="btn btn-line js-enquire">Talk to a counsellor</a>
       </div>
-      <nav aria-label="Programmes" style="margin-top:40px">
+      <div style="margin-top:40px">
         <h2 style="font-size:17px;margin-bottom:14px">Our programmes</h2>
         <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">
           {links}
         </ul>
-      </nav>
+      </div>
     </div>
   </section>
 </main>
@@ -885,7 +885,7 @@ def not_found_page():
     return (head("Page not found | REVA University Online",
                  "The page you are looking for does not exist. Explore REVA University Online "
                  "programmes in business and computing.",
-                 "404.html")
+                 "404.html", home_jsonld())
             + "<body>\n" + SKIP_LINK + "\n" + chrome_top() + body + footer())
 
 
