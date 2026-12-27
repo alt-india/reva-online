@@ -1,14 +1,21 @@
 // Drives the enquiry form in the installed Chrome at phone and desktop sizes.
-//   python3 -m http.server 8913 &   then   BASE=http://127.0.0.1:8913 node tools/enquiry_check.js
-// OUT=<dir> also saves screenshots.
+//   node tools/enquiry_check.js
+// OUT=<dir> also saves screenshots. VERBOSE=1 lists passes too.
+//
+// It serves this checkout itself on a free port. A shared fixed port once meant
+// another checkout's pages were being tested.
 //
 // Nothing real is sent: /api/lead is answered here, and every request to another
 // host is blocked. The page's 12 second timeout is shortened so a run is quick.
 const puppeteer = require('puppeteer-core');
 const path = require('path');
+const fs = require('fs');
+const http = require('http');
 
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const BASE = process.env.BASE || 'http://127.0.0.1:8913';
+const ROOT = path.join(__dirname, '..');
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
+  '.webp': 'image/webp', '.png': 'image/png' };
 const OUT = process.env.OUT;
 const PAGES = ['index.html', 'mba.html', 'mca.html', 'bba.html', 'bca.html', '404.html'];
 const SIZES = [
@@ -31,6 +38,15 @@ const OK = { status: 200, contentType: 'application/json', body: '{"ok":true}' }
 const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"upstream failed"}' };
 
 (async () => {
+  const server = http.createServer((req, res) => {
+    const file = path.join(ROOT, path.basename(new URL(req.url, 'http://x').pathname));   // the site is flat
+    fs.readFile(file, (err, body) => {
+      res.writeHead(err ? 404 : 200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
+      res.end(body);
+    });
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const BASE = 'http://127.0.0.1:' + server.address().port;
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] });
 
   // reply: a response, 'hang', 'offline', or a function of the attempt number.
@@ -83,8 +99,8 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
     return {
       ok: seen('#ok'), failed: seen('#failed'), form: seen('#formBody'), why: document.querySelector('#failedWhy').textContent,
       focus: document.activeElement.id || document.activeElement.className || document.activeElement.tagName,
-      busy: document.querySelector('#leadSubmit').getAttribute('aria-disabled') === 'true',
-      label: document.querySelector('#leadSubmitLabel').textContent
+      submits: [...document.querySelectorAll('#lead [type="submit"]')].filter(el => el.getClientRects().length)
+        .map(el => el.textContent.trim() + (el.getAttribute('aria-disabled') === 'true' ? ' (busy)' : '')).join()
     };
   });
   const settled = page => page.waitForFunction(() =>
@@ -106,7 +122,6 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
         const where = await page.evaluate(i => {
           const el = document.querySelectorAll('.js-enquire, .side-nav li[data-panel="apply"] .tab')[i];
           window.trigger = el;
-          document.querySelector('#programme').value = '';
           const panel = el.closest('.mega .panel');
           return { panel: panel && panel.dataset.panel, tab: !!el.closest('.side-nav'), bar: !!el.closest('.m-bar') };
         }, i);
@@ -162,6 +177,34 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       }
       console.log(at(`${file}: ${used} of ${count} triggers offered and opened`));
       check(!s.errors.length, at(file + ': no page errors'), s.errors);
+      await s.close();
+    }
+
+    // ---------------------------------------------------------- programme from one opener to the next
+    for (const [file, own] of [['index.html', ''], ['mca.html', 'MCA']]) {
+      const s = await open(size, file), { page } = s;
+      const openWith = async named => {
+        await page.evaluate(named => {
+          const real = named && document.querySelector(`.js-enquire[data-prog="${named}"]`);
+          const el = real || document.querySelector('main .js-enquire:not([data-prog])');
+          // Only the homepage has a button that names a programme; elsewhere lend it to one.
+          if (named && !real) el.dataset.prog = named;
+          el.click();
+          if (named && !real) delete el.dataset.prog;
+        }, named);
+        await page.waitForFunction(() => document.activeElement.id === 'name');
+        return page.$eval('#programme', el => el.value);
+      };
+      const close = () => page.keyboard.press('Escape');
+      const named = await openWith('MBA'); await close();
+      const general = await openWith(); await close();
+      check(named === 'MBA' && general === own, at(file + ': a named opener does not carry over to a general one'), { named, general });
+      await openWith(); await page.select('#programme', 'BBA'); await close();
+      const kept = await openWith(); await close();
+      check(kept === 'BBA', at(file + ': a programme the visitor chose is kept'), kept);
+      const latest = await openWith('MBA'); await close();
+      const after = await openWith(); await close();
+      check(latest === 'MBA' && after === own, at(file + ': a later named opener wins'), { latest, after });
       await s.close();
     }
 
@@ -277,7 +320,7 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       await fill(page);
       await page.click('#leadSubmit', { count: 2, delay: 5 });
       const busy = await state(page);
-      check(busy.busy && busy.label !== 'Submit' && busy.focus === 'leadSubmit', at('button shows it is sending'), busy);
+      check(busy.submits === 'Sending… (busy)' && busy.focus === 'leadSubmit', at('button shows it is sending'), busy);
       await page.keyboard.press('Enter');
       await settled(page);
       const done = await state(page);
@@ -294,7 +337,7 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       await openForm(page);
       const again = await page.evaluate(() => ['name', 'phone', 'email', 'city', 'startWhen'].map(id => document.getElementById(id).value).join('')
         + (document.querySelector('#consent').checked ? 'consent' : '') + '|' + document.querySelector('#programme').value);
-      check(again === '|MBA' && (await state(page)).form, at('reopened form is empty with the programme set'), again);
+      check(again === '|MBA' && (await state(page)).form && (await state(page)).submits === 'Request a callback', at('reopened form is empty with the programme set'), again);
       await s.close();
     }
 
@@ -317,7 +360,8 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       await submit(page);
       await settled(page);
       const f = await state(page);
-      check(f.failed && !f.ok && message.test(f.why), at(name + ': honest failure message'), f);
+      check(f.failed && !f.ok && !f.form && message.test(f.why) && f.focus === 'failed' && f.submits === 'Try again',
+        at(name + ': failure replaces the form, with one submit button'), f);
       check(s.sent.length === attempts, at(name + ': number of attempts'), s.sent.length);
       check(await page.$eval('#name', el => el.value) === PERSON.name, at(name + ': details are kept'));
       const visible = await page.$eval('#failedWhy', el => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
@@ -325,10 +369,16 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       if (name === '502') await shot(page, size, 'failed');
 
       await page.setOfflineMode(false);
+      if (name === '502') {
+        await page.click('#failedRetry');
+        check((await state(page)).submits === 'Sending… (busy)', at('Try again shows it is sending'));
+        await page.waitForFunction(() => document.activeElement.id === 'failed');
+        check((await state(page)).submits === 'Try again', at('a second failure is announced again'));
+      }
       s.reply = OK;
       await page.click('#failed button[type="submit"]');
-      check((await state(page)).focus === 'leadSubmit', at(name + ': focus is kept during Try again'));
-      await settled(page);
+      check((await state(page)).focus === 'failedRetry', at(name + ': focus is kept during Try again'));
+      await page.waitForFunction(() => document.activeElement.id === 'ok');
       check((await state(page)).ok, at(name + ': Try again succeeds'));
       const ids = new Set(s.sent.map(lead => lead.submission_id));
       check(ids.size === 1, at(name + ': same submission id throughout'), [...ids]);
@@ -350,9 +400,13 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       await fill(page);
       await submit(page);
       await settled(page);
+      await page.click('#failedEdit');
+      const editing = await state(page);
+      check(editing.form && !editing.failed && editing.focus === 'name' && editing.submits === 'Request a callback',
+        at('Check my details returns to the form'), editing);
       await fill(page, { phone: '6999999988' });
       s.reply = OK;
-      await page.click('#failed button[type="submit"]');
+      await submit(page);
       await settled(page);
       check((await state(page)).ok && s.sent[2].phone === '6999999988' && s.sent[2].submission_id !== s.sent[0].submission_id,
         at('a corrected number is a new submission, not a duplicate'), s.sent.map(lead => lead.submission_id));
@@ -413,11 +467,25 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
         const got = await spec();
         check(got === want, at('MBA page agrees after ' + name), got);
       }
+      const before = await page.evaluate(() => { document.querySelector('.el-tabs .on').focus(); return history.length; });
+      for (const [key, want] of [['ArrowRight', 'finance-business-analytics'], ['ArrowLeft', 'hr-marketing'],
+        ['Home', 'finance-business-analytics'], ['ArrowRight', 'finance-human-resource'], ['End', 'hr-marketing']]) {
+        await page.keyboard.press(key);
+        const got = await page.evaluate(() => ({
+          focus: document.activeElement.dataset.t, hash: location.hash.slice(1), history: history.length,
+          pane: [...document.querySelectorAll('.el-pane')].filter(p => p.getClientRects().length).map(p => p.dataset.t).join(),
+          selected: [...document.querySelectorAll('.el-tabs [aria-selected="true"]')].map(b => b.dataset.t).join(),
+          stops: [...document.querySelectorAll('.el-tabs button')].filter(b => b.tabIndex === 0).map(b => b.dataset.t).join()
+        }));
+        check([got.focus, got.hash, got.pane, got.selected, got.stops].every(v => v === want) && got.history === before,
+          at('tabs: ' + key + ' moves to ' + want), got);
+      }
       await s.close();
     }
   }
 
   await browser.close();
+  server.close();
   console.log(`\n${passed + failed} checks: ${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
 })().catch(err => { console.error('ERROR', err); process.exit(2); });

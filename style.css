@@ -658,7 +658,7 @@ footer li a:hover{color:var(--red)}
 #lead .consent{margin:24px 0 20px;line-height:1.55}
 #lead #consentErr{margin:-10px 0 20px}
 #lead .btn[aria-disabled="true"]{opacity:.7;cursor:progress}
-#ok:focus{outline:none}
+#ok:focus,#failed:focus{outline:none}
 #lead .btn{padding:18px 20px}
 @media (max-width:900px){
   .modal{padding:14px}
@@ -710,7 +710,7 @@ footer li a:hover{color:var(--red)}
    student waited for a call that was never coming. */
 .failed{text-align:center;padding:8px 0}
 .failed b{display:block;font-size:19px;margin:14px 0 8px}
-.failed span{display:block;color:var(--muted);font-size:14px;margin-bottom:20px;line-height:1.55}
+.failed>span{display:block;color:var(--muted);font-size:14px;margin-bottom:20px;line-height:1.55}
 .failed .btn{width:100%;margin-bottom:10px}
 .tick-warn{display:grid;place-items:center;width:52px;height:52px;margin:0 auto;border-radius:50%;
   background:#FDECEA;color:#C62828;font-size:26px;font-weight:800;line-height:1}

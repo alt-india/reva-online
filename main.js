@@ -125,6 +125,10 @@ $$('.rv').forEach((el, i) => {
 /* ---------- enquiry modal ---------- */
 const modal = $('#modal'), prog = $('#programme');
 let modalOpener = null;
+// True once the visitor picks a programme or sends one. Until then the field only
+// holds our own guess, which must not carry over from one button to the next.
+let programmeChosen = false;
+prog.addEventListener('change', () => { programmeChosen = true; });
 
 function trapFocus(e) {
   if (e.key !== 'Tab' || !modal.classList.contains('show')) return;
@@ -144,17 +148,15 @@ function openModal(opener) {
   track('enquiry_open', { programme: programme || 'unspecified', cta: opener.textContent.trim().slice(0, 40) });
   if (mega.classList.contains('show')) closeMega();
   if (isMobile()) setTabs(false);
-  // Reset panels: reopening after a success or failure previously showed the
-  // stale result instead of a fresh form.
-  const fb = $('#formBody'), okp = $('#ok'), fp = $('#failed');
-  if (fb) fb.style.display = '';
-  if (okp) okp.style.display = 'none';
-  if (fp) fp.hidden = true;
+  // Reopening after a success or failure starts from the form, not the old result.
+  showResult('form');
   clearErrors();
   modalOpener = opener;   // not activeElement: Safari does not focus a clicked link
-  if (programme) prog.value = programme;
+  // A button naming a programme always wins: it is the latest thing they chose.
+  if (opener.dataset.prog) programmeChosen = false;
+  if (!programmeChosen) prog.value = programme;
   modal.classList.add('show');
-  $('.sheet', modal).scrollTop = 0;
+  $('.sheet', modal).scrollTop = 0;   // cannot be scrolled while hidden
   document.addEventListener('keydown', trapFocus);
   document.body.style.overflow = 'hidden';
   setTimeout(() => $('#name').focus({ preventScroll: true }), 150);
@@ -377,13 +379,26 @@ function submissionIdFor(answers) {
 }
 
 let sending = false;
-function setSending(on) {
+function setSending(btn, on) {
+  const label = $('span', btn);
   sending = on;
-  const btn = $('#leadSubmit'), label = $('#leadSubmitLabel');
   // aria-disabled, not disabled: a disabled button drops keyboard focus.
   btn.setAttribute('aria-disabled', on);
-  label.textContent = on ? 'Sending\u2026' : 'Submit';
+  if (on) btn.dataset.label = label.textContent;
+  label.textContent = on ? 'Sending\u2026' : btn.dataset.label;
 }
+
+// The form, the failure panel and the thank-you panel replace one another, so
+// the result cannot be missed below the form and only one submit button shows.
+function showResult(name) {
+  $('#formBody').style.display = name === 'form' ? '' : 'none';
+  $('#failed').hidden = name !== 'failed';
+  $('#ok').style.display = name === 'ok' ? 'block' : 'none';
+  $('.sheet', modal).scrollTop = 0;
+  // The button that had focus has gone. Moving focus also announces the result.
+  if (name !== 'form' && modal.classList.contains('show')) $('#' + name).focus();
+}
+$('#failedEdit').addEventListener('click', () => { showResult('form'); nameEl.focus({ preventScroll: true }); });
 
 // Fetch rather than sendBeacon: a beacon only confirms queueing, while fetch
 // lets us tell an outage apart from a rejection. One retry covers a transient
@@ -417,18 +432,16 @@ async function sendLead(payload) {
 $('#lead').addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target;
   if (sending) return;
-  const failedPanel = $('#failed');
-  const retrying = failedPanel.contains(document.activeElement);
-  failedPanel.hidden = true;
+  const button = $('#failed').hidden ? $('#leadSubmit') : $('#failedRetry');
   const bad = invalidFields();
   if (bad.length) {
+    showResult('form');
     bad.forEach(el => track('enquiry_invalid', { field: el === ccMore ? 'country' : el.id }));
     // Centre the whole field, so its label and message are both visible.
     bad[0].focus({ preventScroll: true });
     bad[0].closest('.field, .consent').scrollIntoView({ block: 'center' });
     return;
   }
-  if (retrying) $('#leadSubmit').focus();   // "Try again" has just been hidden
 
   // The honeypot is NOT handled here. Previously a filled field short-circuited
   // straight to the thank-you screen without sending anything, so a student
@@ -448,9 +461,10 @@ $('#lead').addEventListener('submit', async e => {
   Object.assign(data, attribution, { source: 'reva-online-landing',
     page: location.origin + location.pathname, consent_version: CONSENT_VERSION });
 
-  setSending(true);
+  programmeChosen = true;
+  setSending(button, true);
   const { delivered, status: lastStatus } = await sendLead(JSON.stringify(data));
-  setSending(false);
+  setSending(button, false);
   // Build the WhatsApp fallback link first: it is the student's route through
   // whether the submission succeeded or failed.
   const waMsg = (prefix) => 'Hi, ' + prefix
@@ -479,43 +493,38 @@ $('#lead').addEventListener('submit', async e => {
         why.textContent = 'That is a few attempts in a short time. Please wait a couple of '
           + 'minutes and try again, or message us on WhatsApp and we will pick it up there.';
       } else if (lastStatus >= 400 && lastStatus < 500) {
-        why.textContent = 'Some details could not be accepted. Please check your mobile number '
-          + 'and email, then try again.';
+        why.textContent = 'Some details could not be accepted. Please check them, then try '
+          + 'again.';
       } else if (lastStatus === 204) {
         // Honeypot. Autofill is the likely cause for a real person, so empty the
         // field: a deliberate second press then goes through.
         $('#hp_ref').value = '';
         why.textContent = 'We could not confirm that your enquiry reached us. Your details are '
-          + 'still in the form, so please try again, or message us on WhatsApp.';
+          + 'kept, so please try again, or message us on WhatsApp.';
       } else if (!navigator.onLine) {
-        why.textContent = 'You seem to be offline. Your details are still in the form, so you '
-          + 'can try again once you are connected.';
+        why.textContent = 'You seem to be offline. Your details are kept, so you can try '
+          + 'again once you are connected.';
       } else {
-        why.textContent = 'Something went wrong on our side. Your details are still in the '
-          + 'form, so you can try again.';
+        why.textContent = 'Something went wrong on our side. Your details are kept, so you can '
+          + 'try again.';
       }
     }
     const fwa = $('#failedWa');
     if (fwa) fwa.href = waHref('I tried to enquire on onlinereva.in but the form did not go through');
-    const failed = $('#failed');
-    if (failed) {
-      failed.hidden = false;
-      failed.scrollIntoView({ block: 'nearest' });   // it opens below the visible part of the sheet
-    }
+    showResult('failed');
     track('enquiry_failed', { status: lastStatus || 0, programme: data.programme || 'unspecified' });
     return;   // the form stays filled in, so nothing the student typed is lost
   }
 
-  $('#formBody').style.display = 'none'; $('#ok').style.display = 'block';
+  showResult('ok');
   // Phones and laptops are shared: the next person must not find these details, or
   // a consent they did not give. After a failure everything is kept.
   f.reset();
+  programmeChosen = false;
   syncCountry();
   clearErrors();
   showEmailHint(false);
   submission = { answers: '', id: '' };
-  // The button that had focus has gone. Moving focus also announces the result.
-  if (modal.classList.contains('show')) $('#ok').focus();
   track('enquiry_submit', { programme: data.programme || 'unspecified' });
   if (window.fbq) fbq('track', 'Lead');
 });
@@ -530,7 +539,11 @@ function showElective(id) {
   const chosen = elTabs.find(b => b.dataset.t === id);
   const tab = chosen || elTabs[0];
   if (!tab) return;
-  elTabs.forEach(b => b.classList.toggle('on', b === tab));
+  elTabs.forEach(b => {
+    b.classList.toggle('on', b === tab);
+    b.setAttribute('aria-selected', b === tab);
+    b.tabIndex = b === tab ? 0 : -1;   // Tab reaches the chosen tab, arrows the others
+  });
   $$('.el-pane').forEach(p => p.classList.toggle('on', p.dataset.t === tab.dataset.t));
   if (!specTitle) return;
   $$('.specs-inline a').forEach(a => a.classList.toggle('on', !!chosen && a.hash === '#' + id));
@@ -541,9 +554,23 @@ function syncElective() {
   // Other fragments, such as #curriculum, leave the choice alone.
   if (elTabs.some(b => b.dataset.t === id) || (!id && specTitle)) showElective(id);
 }
-elTabs.forEach(b => b.addEventListener('click', () => {
-  const hash = '#' + b.dataset.t;
-  if (specTitle && location.hash !== hash) history.pushState(null, '', hash);
-  showElective(b.dataset.t);
-}));
-addEventListener('hashchange', syncElective); syncElective();
+elTabs.forEach((b, i) => {
+  b.addEventListener('click', () => {
+    const hash = '#' + b.dataset.t;
+    if (specTitle && location.hash !== hash) history.pushState(null, '', hash);
+    showElective(b.dataset.t);
+  });
+  b.addEventListener('keydown', e => {
+    const last = elTabs.length - 1;
+    const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+    if (next === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const id = elTabs[next].dataset.t;
+    // Replace, so arrowing past several tabs does not fill the Back button.
+    if (specTitle) history.replaceState(null, '', '#' + id);
+    showElective(id);
+    elTabs[next].focus();
+  });
+});
+addEventListener('hashchange', syncElective);
+showElective(''); syncElective();
