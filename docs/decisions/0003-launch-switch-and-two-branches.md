@@ -14,7 +14,7 @@ Work had to continue, and the university still needed to see the real site.
 
 ## Alternatives rejected
 - **Detaching the domains.** This was the first plan. `vercel domains remove` removes a
-  domain from the team, not just the project, and would have made returning slower.
+  domain from the team, not just the project, and Vercel does not let an agent approve it.
 - **`rewrites` in `vercel.json`.** Vercel checks the filesystem before rewrites, so the real
   pages would still have been served. `routes` run first.
 
