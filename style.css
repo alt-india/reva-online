@@ -107,7 +107,7 @@ section>.container{position:relative;z-index:1}
   .nav-top{gap:4px;padding:0 7px;font-size:14px!important}
   .nav-top::after{left:7px;right:7px}
 }
-@media (max-width:1023px){
+@media (max-width:1023.98px){
   :root{--bar:64px}
   .logo img{height:30px}
   .menu{display:none;position:fixed;inset:var(--bar) 0 0;overflow-y:auto;overscroll-behavior:contain;background:var(--ink);padding:8px max(18px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
@@ -144,6 +144,7 @@ section>.container{position:relative;z-index:1}
 .hero-meta div:last-child{padding-right:0}
 .hero-meta b{display:block;font-size:32px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
 .hero-meta small{display:block;font-size:14px;line-height:1.4;color:rgba(255,255,255,.7);margin-top:8px}
+.hero-meta div:not(:last-child) small{white-space:nowrap}
 .hero-visual{position:relative;align-self:end;display:flex}
 .hero-visual::before{content:"";position:absolute;inset:-6% -34% 0 -34%;background:radial-gradient(ellipse 50% 50% at 46% 56%,rgba(226,42,39,.4),rgba(140,25,22,.18) 52%,transparent)}
 .hero-visual img.student{position:relative;width:min(520px,100%);height:auto}
@@ -379,6 +380,7 @@ footer li a:hover,footer li button:hover{color:var(--red)}
   .hero-meta div{padding:0 16px}
   .hero-meta b{font-size:26px}
   .hero-meta small{font-size:13px}
+  .hero-meta div:not(:last-child) small{white-space:normal}
   .head{margin-bottom:28px}
   .hero-visual{max-height:400px;overflow:hidden;align-items:flex-start}
   .logo-band{padding:36px 0 40px}
@@ -681,8 +683,8 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
 /* website enquiry form additions */
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 #ok .wa{margin-top:16px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.field .err{color:#c62828;font-size:13px;line-height:1.35;margin-top:6px}
-.field input.invalid,.field input.invalid:focus{border-color:#c62828;outline-color:#c62828}
+.field .err,#consentErr{color:#c62828;font-size:13px;line-height:1.35;margin-top:6px}
+.field input.invalid,.field input.invalid:focus,.field select.invalid{border-color:#c62828;outline-color:#c62828}
 /* mandatory field marker */
 .field label .req{color:#c62828;font-weight:700;margin-left:3px}
 /* mobile field: fixed +91 prefix inside the box */
@@ -709,11 +711,16 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
 #lead .hint{margin-top:9px}
 #lead .err{margin-top:9px}
 #lead .consent{margin:24px 0 20px;line-height:1.55}
+#lead #consentErr{margin:-10px 0 20px}
+#lead .btn[aria-disabled="true"]{opacity:.7;cursor:progress}
+#ok:focus,#failed:focus{outline:none}
 #lead .btn{padding:18px 20px}
 @media (max-width:900px){
   .modal{padding:14px}
   .sheet{padding:30px 20px 24px;border-radius:20px}
   #lead .field{margin-bottom:18px}
+  /* iOS zooms the page when a field with text under 16px takes focus */
+  .field .phone-box select.cc{font-size:16px;width:106px;max-width:106px}
 }
 
 /* Eligibility and total-fee clarity on programme cards (issue #9).
@@ -746,13 +753,14 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
    student waited for a call that was never coming. */
 .failed{text-align:center;padding:8px 0}
 .failed b{display:block;font-size:19px;margin:14px 0 8px}
-.failed span{display:block;color:var(--muted);font-size:14px;margin-bottom:20px;line-height:1.55}
+.failed>span{display:block;color:var(--muted);font-size:14px;margin-bottom:20px;line-height:1.55}
 .failed .btn{width:100%;margin-bottom:10px}
 .tick-warn{display:grid;place-items:center;width:52px;height:52px;margin:0 auto;border-radius:50%;
   background:#FDECEA;color:#C62828;font-size:26px;font-weight:800;line-height:1}
 
 /* Narrow phones: the MBA card was wider than the screen. */
 @media (max-width:400px){
+  .sheet h3{font-size:20px} /* clears the close button */
   .mba>*{min-width:0}
   .ev-h b{font-size:36px}
   .adm-open b{font-size:16px;white-space:nowrap}

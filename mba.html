@@ -315,9 +315,9 @@
       <div id="formBody">
         <div class="hp" aria-hidden="true"><label for="hp_ref">Leave this field empty</label><input id="hp_ref" name="hp_ref" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
 
-        <h3 id="mTitle">Begin Your Application</h3>
+        <h3 id="mTitle">Request a callback</h3>
         <p class="sub">Share your details and an admissions counsellor will call you back.</p>
-        <div class="field"><label for="name">Full Name <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" placeholder="Enter your full name"></div>
+        <div class="field"><label for="name">Full Name <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" placeholder="Enter your full name" required aria-describedby="nameErr"><div class="err" id="nameErr" hidden></div></div>
           <div class="field"><label for="phone">Mobile Number <span class="req" aria-hidden="true">*</span></label><div class="phone-box" id="phoneBox"><select class="cc" id="cc" name="cc" aria-label="Country code">
               <option value="91" data-name="India" data-min="10" data-max="10" data-start="[6-9][0-9]{9}" selected>+91 India</option>
               <option value="971" data-name="United Arab Emirates" data-min="9" data-max="9">+971 UAE</option>
@@ -334,7 +334,7 @@
               <option value="61" data-name="Australia" data-min="9" data-max="9">+61 Australia</option>
               <option value="other">Other</option>
             </select><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required maxlength="10" aria-describedby="phoneHint phoneErr"></div>
-          <select id="ccMore" class="cc-more" aria-label="Country" hidden>
+          <select id="ccMore" class="cc-more" aria-label="Country" aria-describedby="phoneErr" hidden>
               <option value="">Select country</option>
               <option value="54" data-name="Argentina" data-min="10" data-max="10">+54 Argentina</option>
               <option value="43" data-name="Austria" data-min="10" data-max="11">+43 Austria</option>
@@ -386,25 +386,27 @@
               <option value="263" data-name="Zimbabwe" data-min="9" data-max="9">+263 Zimbabwe</option>
           </select>
           <div class="hint" id="phoneHint">10 digit mobile number</div>
-          <div class="err" id="phoneErr" role="alert" hidden>Enter a 10-digit number starting with 6-9.</div></div>
-          <div class="field"><label for="email">Email <span class="req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" aria-describedby="emailHint"><div class="hint" id="emailHint" hidden>That email looks incomplete. We will still call you on your mobile.</div></div>
+          <div class="err" id="phoneErr" role="alert" hidden></div></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com"><div class="hint" id="emailHint" hidden>That email looks incomplete. We will still call you on your mobile.</div></div>
           <div class="field"><label for="programme">Programme</label>
             <select id="programme" name="programme"><option value="">Select</option><option>MBA</option><option>MCA</option><option>BBA</option><option>BCA</option></select></div>
           <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" placeholder="Your city"></div>
         <div class="field"><label for="startWhen">When would you like to start?</label>
           <select id="startWhen" name="start_when"><option value="">Select</option><option value="immediately">Immediately</option><option value="within_1_month">Within a month</option><option value="within_3_months">Within 3 months</option><option value="undecided">Not decided yet</option></select></div>
-        <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes" required> I authorise REVA University and its official partner to contact me via call, SMS, email or WhatsApp.</label>
-        <button class="btn btn-red" type="submit">Submit <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="consentErr"> I authorise REVA University and its official partner to contact me via call, SMS, email or WhatsApp.</label>
+        <div class="err" id="consentErr" hidden></div>
+        <button class="btn btn-red" type="submit" id="leadSubmit"><span>Request a callback</span> <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
       </div>
-      <div class="failed" id="failed" role="alert" hidden>
-        <div class="tick tick-warn">!</div>
-        <b>We could not submit that</b>
-        <span id="failedWhy">Something went wrong on our side. Your details are still in the form, so you can try again.</span>
-        <button type="submit" class="btn btn-red">Try again</button>
+      <div class="failed" id="failed" tabindex="-1" role="group" aria-labelledby="failedTitle" aria-describedby="failedWhy" hidden>
+        <div class="tick tick-warn" aria-hidden="true">!</div>
+        <b id="failedTitle">Your request did not go through</b>
+        <span id="failedWhy">Something went wrong on our side. Your details are kept, so you can try again.</span>
+        <button type="submit" class="btn btn-red" id="failedRetry"><span>Try again</span></button>
+        <button type="button" class="btn btn-line" id="failedEdit">Check my details</button>
         <a class="btn btn-line" id="failedCall" href="tel:+918951960141">Call an admissions counsellor</a>
         <a class="btn btn-line" id="failedWa" href="#" target="_blank" rel="noopener">Message on WhatsApp</a>
       </div>
-      <div class="ok" id="ok"><div class="tick">✓</div><b>Thank you!</b><span>Our admissions counsellor will call you shortly.</span><a class="btn btn-red wa" id="waBtn" href="https://wa.me/918951960141" target="_blank" rel="noopener">Chat with a counsellor on WhatsApp</a></div>
+      <div class="ok" id="ok" tabindex="-1" role="group" aria-labelledby="okTitle" aria-describedby="okText"><div class="tick" aria-hidden="true">✓</div><b id="okTitle">Request sent</b><span id="okText">An admissions counsellor will call you back on the mobile number you gave.</span><a class="btn btn-red wa" id="waBtn" href="https://wa.me/918951960141" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
     </form>
   </div>
 </div>

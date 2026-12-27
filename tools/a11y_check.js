@@ -72,7 +72,12 @@ async function states(page) {
   }
   const tabs = await page.$$eval('.el-tabs button', bs => bs.map(b => b.dataset.t));
   for (const t of tabs.slice(1)) {
-    list.push([`elective tab ${t}`, p => p.$eval(`.el-tabs button[data-t="${t}"]`, b => b.click())]);
+    list.push([`elective tab ${t}`, async p => {
+      await p.$eval(`.el-tabs button[data-t="${t}"]`, b => b.click());
+      await mustShow(p, `.el-pane[data-t="${t}"]`, 'elective panel');
+      const selected = await p.$$eval('.el-tabs [aria-selected="true"]', bs => bs.map(b => b.dataset.t).join());
+      if (selected !== t) throw new Error(`tab ${t} opened but "${selected}" is marked selected`);
+    }]);
   }
   return list;
 }

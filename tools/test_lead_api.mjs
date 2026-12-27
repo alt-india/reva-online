@@ -3,11 +3,17 @@ import { beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { format } from 'node:util';
+import { readFileSync } from 'node:fs';
 
 const require = createRequire(import.meta.url);
 const path = require.resolve('../api/lead.js');
 const endpoint = 'https://relay.invalid/private-canary';
-const lead = { name: 'Synthetic Canary', phone: '6999999987', email: 'canary@example.invalid' };
+// The version the built page really sends, so a consent wording change that is
+// not also accepted by api/lead.js fails here.
+const consent_version = /CONSENT_VERSION="([^"]+)"/.exec(
+  readFileSync(new URL('../index.html', import.meta.url), 'utf8'))[1];
+const lead = { name: 'Synthetic Canary', phone: '6999999987', email: 'canary@example.invalid',
+  consent: 'yes', consent_version };
 const ip = '192.0.2.17';
 const sensitive = [endpoint, ...Object.values(lead), ip].join(' ');
 let handler, calls, logs, upstream;
@@ -127,7 +133,7 @@ for (const [field, values] of Object.entries(invalid)) {
 
 test('domestic prefix bounds, numeric phone, formatting and one-character name', async () => {
   for (const phone of [6000000000, '7000000000', '80000-00000', '9999999999']) {
-    await deliver({ name: ' A ', phone });
+    await deliver({ ...lead, name: ' A ', phone });
   }
 });
 
@@ -154,6 +160,7 @@ test('optional email and suspect flag', async () => {
 
 test('only boolean true bypasses forwarding after validation', async () => {
   await local({ dryRun: true }, 400);
+  await local({ ...lead, consent: '', dryRun: true }, 400);
   const result = await local({ ...lead, dryRun: true }, 200);
   assert.deepEqual(result.body, { ok: true, dryRun: true, validated: true });
   for (const dryRun of [false, 'true', 1]) await deliver({ ...lead, dryRun });
@@ -208,7 +215,7 @@ test('hanging fetch aborts at ten seconds', { timeout: 2000 }, async t => {
 });
 
 for (const encoding of ['text', 'buffer', 'parsed']) {
-  test('oversized ' + encoding + ' body', { todo: 'No request size check before forwarding' }, async () => {
+  test('oversized ' + encoding + ' body', async () => {
     const body = { ...lead, notes: 'x'.repeat(1024 * 1024) };
     const json = JSON.stringify(body);
     await local(encoding === 'parsed' ? body : encoding === 'buffer' ? Buffer.from(json) : json, 413);
@@ -219,7 +226,7 @@ for (const [field, value, unsafe] of [
   ['email', lead.email + '\r\nBcc: canary@example.invalid', /[\r\n]/],
   ['name', '=1+1', /^\s*[=+@-]/]
 ]) {
-  test('prevent injection through ' + field, { todo: 'Forwards unsanitized ' + field }, async () => {
+  test('prevent injection through ' + field, async () => {
     const result = await request({ ...lead, [field]: value });
     if (result.status === 400) return assert.equal(result.sent.length, 0);
     assert.equal(result.status, 200);
@@ -228,8 +235,149 @@ for (const [field, value, unsafe] of [
   });
 }
 
-test('HTML error page with HTTP 200', { todo: 'Only checks response.ok' }, async () => {
+test('HTML error page with HTTP 200', async () => {
   upstream = () => new Response('<!doctype html><title>Error</title>' + sensitive,
     { headers: { 'Content-Type': 'text/html;charset=utf-8' } });
   await deliver(lead, 502);
+});
+
+for (const [label, body, status] of [
+  ['sign-in page', '<html><head><title>Sign in - Google Accounts</title>', 502],
+  ['missing deployment page', '<!DOCTYPE html><title>Page Not Found</title>', 502],
+  ['JSON ok false', '{"ok":false}', 502],
+  ['JSON result error', '{"result":"error","message":"no sheet"}', 502],
+  ['JSON error field', '{"error":"locked"}', 502],
+  ['JSON success', '{"result":"success","row":12}', 200],
+  ['plain text', 'OK', 200],
+  ['empty body', '', 200],
+  ['HTML success page', '<html><title>Thanks</title><body>Saved, no error', 200],
+  ['script with no return value',
+    '<!doctype html><title>Error</title>The script completed but did not return anything.', 200]
+]) {
+  test('upstream 200 with ' + label + ' gives ' + status, async () => {
+    upstream = () => new Response(body);
+    await deliver(lead, status);
+  });
+}
+
+test('sign-in redirect is a failure', async () => {
+  upstream = () => Object.defineProperty(new Response('anything'), 'url',
+    { value: 'https://accounts.google.com/v3/signin' });
+  await deliver(lead, 502);
+});
+
+test('cleaning keeps legitimate values and neutralises the rest', async () => {
+  const kept = await deliver({ ...lead, cc: '+91', city: 'Hubballi-Dharwad', name: "D'Souza" });
+  assert.deepEqual([kept.cc, kept.city, kept.name], ['+91', 'Hubballi-Dharwad', "D'Souza"]);
+  const phone = await deliver({ ...lead, cc: '91', phone: '+6999 999-987' });
+  assert.equal(phone.phone, '+6999 999-987');
+  const sent = await deliver({ ...lead, name: '-Ravi', city: ' \t@SUM(A1)', country: '+1+cmd',
+    programme: 'one\r\ntwo', utm_source: '=1+1' });
+  assert.deepEqual([sent.name, sent.city, sent.country, sent.programme, sent.utm_source],
+    ["'-Ravi", "'@SUM(A1)", "'+1+cmd", 'one two', "'=1+1"]);
+});
+
+test('consent must be affirmative and to a known wording', async () => {
+  for (const change of [{ consent: undefined }, { consent: '' }, { consent: 'no' }, { consent: false },
+    { consent_version: undefined }, { consent_version: 'unversioned' }]) {
+    await local({ ...lead, ...change }, 400);
+  }
+  assert.equal((await deliver({ ...lead, consent: true })).consent, 'yes');
+});
+
+test('only allowed fields go upstream, with the server time', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: 1000000 });
+  const extra = { country: 'India', cc: '91', programme: 'MBA', city: 'Pune', start_when: 'undecided',
+    source: 'reva-online-landing', utm_source: 'google', utm_medium: 'cpc', gclid: 'g1', fbclid: 'f1' };
+  const sent = await deliver({ ...lead, ...extra, ts: '1999-01-01', hp_ref: '', email_suspect: 'x',
+    page: 'https://onlinereva.in/mba.html?token=private&utm_source=google#secret',
+    referrer: 'https://www.google.com/search?q=private', token: 'private', utm_private: 'x', nested: { a: 1 } });
+  assert.deepEqual(sent, { ...lead, ...extra, ts: new Date(1000000).toISOString(),
+    page: 'https://onlinereva.in/mba.html', referrer: 'https://www.google.com' });
+  const odd = await deliver({ ...lead, page: 'javascript:alert(1)', referrer: { a: 1 } });
+  assert.ok(!('page' in odd) && !('referrer' in odd));
+});
+
+test('an ordinary large enquiry is under the size limit', async () => {
+  await deliver({ ...lead, page: 'x'.repeat(20 * 1024) });
+});
+
+const submission_id = 'a1b2c3d4e5f60718293a4b5c6d7e8f90';
+const duplicate = { ok: true, duplicate: true };
+
+test('a delivered submission_id is not forwarded again, nor rate limited', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: 1000000 });
+  const sent = await deliver({ ...lead, submission_id });
+  assert.equal(sent.submission_id, submission_id);
+  for (let i = 0; i < 6; i++) {
+    assert.deepEqual((await local({ ...lead, submission_id }, 200)).body, duplicate);
+  }
+  await deliver({ ...lead, submission_id: submission_id + 'b' });
+  t.mock.timers.tick(600000);
+  await deliver({ ...lead, submission_id });
+});
+
+test('a failed submission_id is forwarded on retry with the same id', async () => {
+  const ok = upstream;
+  upstream = () => new Response('', { status: 500 });
+  await deliver({ ...lead, submission_id }, 502);
+  upstream = ok;
+  assert.equal((await deliver({ ...lead, submission_id })).submission_id, submission_id);
+  assert.deepEqual((await local({ ...lead, submission_id }, 200)).body, duplicate);
+});
+
+test('a retry joins the same enquiry while it is still being sent', async () => {
+  let release;
+  upstream = () => new Promise(resolve => { release = () => resolve(new Response('OK')); });
+  const first = request({ ...lead, submission_id });
+  const second = request({ ...lead, submission_id });
+  await new Promise(setImmediate);
+  assert.equal(calls.length, 1);
+  release();
+  assert.deepEqual((await first).body, { ok: true });
+  assert.deepEqual((await second).body, duplicate);
+});
+
+test('a malformed submission_id is dropped, not the enquiry', async () => {
+  for (const bad of [42, {}, 'short', 'x'.repeat(65), 'has spaces in it']) {
+    const sent = await deliver({ ...lead, submission_id: bad }, 200, { forwarded: '192.0.2.' + (50 + calls.length) });
+    assert.ok(!('submission_id' in sent));
+  }
+});
+
+for (const text of ['ERROR: Could not save row', 'TypeError: x is not a function', 'Exception: no sheet',
+  'Failed', 'Unable to open the file', '"error"']) {
+  test('plain-text upstream failure: ' + text, async () => {
+    upstream = () => new Response(text);
+    assert.equal((await request(lead)).status, 502);
+  });
+}
+
+test('plain-text upstream success is accepted', async () => {
+  for (const text of ['Success', 'OK', 'Row saved, no errors', '']) {
+    upstream = () => new Response(text);
+    assert.equal((await request(lead)).status, 200);
+  }
+});
+
+test('concurrent retries of a failed enquiry send it only once more', async () => {
+  let attempt = 0;
+  upstream = async () => {
+    const first = ++attempt === 1;
+    await new Promise(resolve => setTimeout(resolve, 5));
+    return first ? new Response('', { status: 500 }) : Response.json({ ok: true });
+  };
+  const body = { ...lead, submission_id: 'concurrent-retry-1' };
+  const statuses = (await Promise.all([request(body), request(body), request(body), request(body)])).map(r => r.status);
+  assert.deepEqual(statuses.sort(), [200, 200, 200, 502]);
+  assert.equal(calls.length, 2);
+});
+
+test('campaign tags holding an address or a query string are dropped', async () => {
+  const { sent } = await request({ ...lead, utm_source: 'https://a.example/?k=private',
+    utm_content: 'someone@private.example', utm_term: 'a?k=private', utm_campaign: 'what is an online mba?', utm_medium: 'cpc' });
+  const forwarded = JSON.parse(sent[0].body);
+  assert.ok(!JSON.stringify(forwarded).includes('private'));
+  assert.equal(forwarded.utm_campaign, 'what is an online mba?');
+  assert.equal(forwarded.utm_medium, 'cpc');
 });
