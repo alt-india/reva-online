@@ -2,7 +2,7 @@
 name: senior-developer
 description: Implements complex features, reusable components, form handling, performance work and refactoring in the static HTML/CSS/JS and build.py codebase. Also reviews junior-developer work. Use for any change requiring architectural judgement within a file.
 tools: Read, Grep, Glob, Bash, Edit, Write
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

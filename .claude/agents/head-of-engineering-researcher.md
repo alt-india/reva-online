@@ -2,7 +2,7 @@
 name: head-of-engineering-researcher
 description: Use for static architecture decisions, Python build changes or performance budget reviews. Return an architecture comparison with a reproducibility check and budget assumptions.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

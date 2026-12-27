@@ -1,89 +1,93 @@
 # Testing strategy
 
-There is no installed test framework, linter or type checker, and no baseline
-for performance, visual comparisons or test coverage. Start with manual checks
-on the generated site. Record the revision, page, browser, device, viewport,
-steps, expected result and observation. Distinguish emulation from real hardware.
+Automated checks cover the build, facts, enquiry form, layout and machine-detectable accessibility. People still need to check real phones, screen readers and whether the page makes sense.
 
 ## Keep enquiries local
 
-**Never submit to the live Google Apps Script endpoint in main.js line 3.**
-Use synthetic data only. Never copy the address into a test or fixture.
-Do not submit on production, even with a fictitious student.
+**Never submit a real enquiry, on production or from a local copy.** Use synthetic data only.
 
-Serve a local copy in a browser isolated from external traffic. Before loading
-the page, stub `navigator.sendBeacon` and `fetch` in memory and block all
-non-local requests. Stub analytics and prevent external navigation, including
-WhatsApp, email, SMS and payment links. Verify isolation with a harmless dummy
-destination. If isolation or either mock is missing, skip submission and record
-the gap. An offline browser alone may queue a beacon for later delivery.
+The page posts to `/api/lead` on its own domain. The real destination is a Vercel environment variable and must never appear in code, tests or fixtures; CI fails if it does.
 
-## What CI checks today
+- For form tests use `tools/enquiry_check.js`. It answers `/api/lead` itself and blocks every other host.
+- For a manual or new browser test, intercept `/api/lead` before the page loads and block other hosts, including WhatsApp. If you cannot, do not submit.
+- `dryRun: true` makes the API validate an enquiry without forwarding it.
 
-| Workflow in `.github/workflows/` | Evidence it provides |
-| --- | --- |
-| `build-integrity.yml` | Hashes the five committed pages, regenerates them and fails on differences |
-| `quality-gates.yml` | Checks HTML structure, image alt attributes, internal links and assets, scans for secrets and checks test artefacts for the live endpoint |
-| `uptime.yml` | Checks production apex and www responses every six hours |
+## Tools
 
-These checks cannot establish whether alt text is useful, a menu works or
-a student understands the offer. CI does not exercise the following journeys,
-measure browser performance or compare screenshots.
+| Tool | What it checks | Needs a server | In CI |
+|---|---|---|---|
+| `smoke_test.py` | Rebuilds in a temporary folder and compares all generated files, held and public. Page structure, links, fragments, consent not pre-ticked | No | Yes |
+| `check_seo.py` | Metadata, structured data, FAQs and cards against `PROGRAMMES` | No | Yes |
+| `check_eligibility.py` | Eligibility on homepage cards against `PROGRAMMES` | No | Yes |
+| `check_agent_notices.py` | Every agent carries the site-status notice | No | Yes |
+| `test_lead_api.mjs` | `api/lead.js`, offline, with the upstream mocked | No | Yes |
+| `visual_check.js` | No sideways scrolling: six pages at 16 widths, 320 to 1920 | Yes | Yes |
+| `a11y_check.js` | axe WCAG 2.2 AA rules: six pages at 390 and 1280, with menus, tabs and form states open | Yes | Yes |
+| `enquiry_check.js` | The enquiry form at 320, 390 and 1280: every button that opens it, validation, focus, sending, success, failure and retry | No, starts its own | Yes |
+| `lighthouse_check.js` | Lighthouse mobile scores, median of three runs | No, starts its own | **No.** Run by hand |
 
-## Viewports and journeys
+The six pages are the homepage, four programme pages and 404.
 
-Use CSS pixel widths on the homepage and all four programme pages. At each
-width check reading order, scrolling, navigation and access to the enquiry
-form. Give each group additional attention as follows.
+```sh
+python3 build.py
+python3 tools/smoke_test.py
+python3 tools/check_seo.py
+node --test tools/test_lead_api.mjs
 
-| Widths in px | Particular risks |
-| --- | --- |
-| 320, 360, 390, 430 | Wrapped headings, clipped fields, sticky controls and keyboard obstruction |
-| 768, 1024 | Menu mode changes, panel height and table scrolling |
-| 1280, 1440, 1920 | Line length, image scaling and alignment across columns |
+npm ci --prefix tools --ignore-scripts    # once, for the browser tools
+python3 -m http.server 8899 &             # visual and a11y checks use this port
+node tools/visual_check.js
+node tools/a11y_check.js
+node tools/enquiry_check.js
+node tools/lighthouse_check.js
+```
 
-On a first visit, ask a reader to identify the provider, mode of study and
-next step without prompting. Record confusion separately from rendering defects.
-Follow both programme levels to MBA, MCA, BBA and BCA. Match each destination
-heading and enquiry selection to the chosen degree. Check direct entry and Back.
+Set `BASE` to use another address. The browser tools need Chrome.
 
-Open and dismiss the side tabs, mega menu and enquiry modal with touch and
-keyboard. Try Escape, the close control and the backdrop. Check focus return,
-scroll restoration and behaviour after resizing across 900px.
+## What CI runs
 
-In the isolated copy, try missing consent and check that no transport runs.
-A filled `company` honeypot should show confirmation without sending anything.
-Check phone feedback separately because the submit handler does not reject
-every invalid number. Inspect the mock payload for phone digits, country code,
-programme, page and synthetic campaign parameters.
+| Workflow | When | What |
+|---|---|---|
+| `build-integrity.yml` | Pull requests; pushes to `main` and `review` | `smoke_test.py` |
+| `quality-gates.yml`, `static-checks` | Same | The other Python and API checks and the smoke test, plus a secret scan, HTML structure, JSON-LD, image alt attributes, and no real lead address in test files |
+| `quality-gates.yml`, `browser-checks` | Same | Installs the tools, serves the site, then runs the visual, accessibility and enquiry checks |
+| `uptime.yml` | Every six hours | The live domains against the page `main` should be showing |
 
-Return true from the beacon stub and expect no fetch. Return false or throw
-and expect one fallback POST to the mock. Reject that POST too. The current
-handler can still show confirmation, so record the misleading state as a risk.
-A confirmation screen cannot prove delivery. Inspect the WhatsApp link locally
-without following it.
+Proof that gates fail when they should is in [`gate-verification.md`](gate-verification.md). It does not cover `browser-checks` yet.
 
-## Accessibility, performance and visual review
+## What the form must do
 
-Assess WCAG 2.2 AA with keyboard and screen reader passes. Check landmarks,
-heading order, accessible names, announced errors, modal focus containment,
-visible unobscured focus, target size and contrast. Check 200% text resizing,
-reflow at 320 CSS px and reduced motion. Record the affected criterion and
-reproduction steps for each barrier.
+- Send nothing without a name, a valid mobile number and consent.
+- Send once, however many times the button is pressed.
+- Show success only when the API returns 200 with `ok: true`. Anything else shows the failure panel with the details kept.
+- Retry once by itself after a server error, network error or timeout. Each attempt waits up to 12 seconds.
+- A filled honeypot field (`hp_ref`) gets a 204 from the API and is never forwarded. The page shows the failure panel, not a thank-you.
 
-For comparable lab runs fix the browser version, mobile profile, throttling
-and cache state. Repeat runs and retain individual results and the median.
-Inspect the largest visible element and shifts during load. Exercise menus
-and form controls for interaction delays. Keep field INP separate from lab
-diagnostics. Targets are LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 and Lighthouse
-mobile performance ≥ 90, with ≥ 95 for accessibility, best practices and SEO.
+A success panel proves the API accepted the enquiry. It does not prove that a counsellor received it.
 
-Capture before and after views at matching widths, zoom and scroll positions
-once fonts and images settle. Include open menus, form errors and long tables.
-Review differences with a second person before accepting reference images.
+## What to check by hand
 
-Free, open-source Playwright, axe-core and Lighthouse are not installed here.
-Playwright would add repeatable journeys, network isolation and screenshot
-comparisons. axe-core would flag machine-detectable accessibility issues.
-Lighthouse would add lab audits. Keep any future harness separate from the
-static site at ₹0 incremental cost. Report skipped checks explicitly.
+Check the homepage and all four programme pages. Record the revision, page, browser, device, width, steps, expected result and what happened. Say whether it was a real device or an emulated one.
+
+| Widths in px | Look for |
+|---|---|
+| 320, 360, 390, 430 | Wrapped headings, clipped fields, action bar and keyboard covering content |
+| 768, 900, 901 | Two-column blocks and table scrolling |
+| 1023, 1024 | The header changing between accordion and full bar |
+| 1280, 1440, 1920 | Line length, image scaling, column alignment |
+
+- **Understanding.** Ask someone new to name the university, how study works and the next step.
+- **Menus and form.** Use touch and keyboard. Try Escape, the close button and pressing outside. Check that focus returns and scrolling is restored.
+- **Tabs.** Arrow keys, Home and End. On MBA, check Back and a direct link to a specialisation.
+- **Accessibility.** A screen reader pass, 200% text, reduced motion, and whether alt text is useful.
+- **Appearance.** Before and after screenshots at the same widths. `SHOOT=1` with `visual_check.js` takes them; nothing compares them automatically.
+
+## Performance targets
+
+LCP 2.5s or less, INP 200ms or less, CLS 0.1 or less. Lighthouse mobile: performance 90 or more; accessibility, best practices and SEO 95 or more.
+
+`lighthouse_check.js` tests these in the lab except INP, which needs real visitors. It reports blocking time instead. Lab scores vary, so compare medians from the same machine and record both.
+
+## Not covered by any tool
+
+Real devices, screen readers, 200% text, INP from real visitors, image comparison, and delivery of a real enquiry. Report skipped checks as skipped.

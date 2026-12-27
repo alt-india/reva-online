@@ -2,7 +2,7 @@
 name: aeo-expert
 description: Owns answer-engine and generative-engine optimisation, technical SEO, structured data, crawlability, internal linking, metadata, canonical URLs, sitemap and robots configuration, and indexability. Use for discoverability across Google and AI answer engines.
 tools: Read, Grep, Glob, Bash, Edit, Write, WebSearch, WebFetch
-model: opus
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

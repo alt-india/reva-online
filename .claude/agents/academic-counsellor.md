@@ -2,7 +2,7 @@
 name: academic-counsellor
 description: Reviews the site as an experienced Indian online higher-education admissions counsellor, through the real questions, objections and anxieties of prospective students. Owns factual verification of programme information against the claims register. Required reviewer for any student-facing factual content.
 tools: Read, Grep, Glob, Edit, Write, WebSearch, WebFetch
-model: opus
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

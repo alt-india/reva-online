@@ -2,7 +2,7 @@
 name: ux-designer
 description: Owns information architecture, navigation, student journeys, mobile usability, cognitive load, interaction patterns, accessibility, enquiry-journey and form friction, and error recovery. Required reviewer for flow and accessibility concerns.
 tools: Read, Grep, Glob, Edit, Write, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

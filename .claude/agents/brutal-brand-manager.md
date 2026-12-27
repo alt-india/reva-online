@@ -2,7 +2,7 @@
 name: brutal-brand-manager
 description: The organisation's most demanding creative critic. Challenges weak, generic, forgettable, inconsistent or unconvincing brand decisions with specific evidence and severity. Use before shipping anything student-facing, and whenever work feels acceptable but unremarkable.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: opus
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

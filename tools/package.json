@@ -1,0 +1,13 @@
+{
+  "name": "reva-online-tools",
+  "private": true,
+  "description": "Browser checks. Not deployed: excluded by .vercelignore.",
+  "scripts": {
+    "visual": "node visual_check.js"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "lighthouse": "^13.9.1",
+    "puppeteer-core": "^26.3.0"
+  }
+}

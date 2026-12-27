@@ -2,7 +2,7 @@
 name: senior-developer-researcher
 description: Use for vanilla JavaScript or CSS implementation choices and browser compatibility questions. Return a behaviour table and a minimal enhancement proposal.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE
