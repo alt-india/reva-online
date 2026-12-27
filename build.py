@@ -7,6 +7,7 @@ Run:  python3 build.py
 """
 import json
 import re
+import struct
 from html import escape as e, unescape
 from pathlib import Path
 from electives import electives_section
@@ -314,9 +315,7 @@ def head(title, desc, canonical, jsonld=None, image="og-home.jpg", image_alt="On
 <meta name="twitter:image:alt" content="{e(image_alt)}">
 <meta name="theme-color" content="#121212">
 <link rel="icon" href="reva-fab-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>window.CONSENT_VERSION="{CONSENT_VERSION}";</script>
 {verify}{analytics}
@@ -616,7 +615,7 @@ PROGRAMMES = {
     fit=[("Working professionals", "Advance your technology career while you work."), ("Future founders", "Launch technology products."), ("IT graduates", "Strengthen your software development skills."),
          ("Career switchers", "Move into a technology career."), ("Specialists", "Go deeper into AI, cloud computing or cybersecurity."), ("Remote students", "Study from anywhere with an internet connection.")],
     faqs=[("Does the curriculum include practical learning?", "Yes. You work on projects, programming exercises, labs and industry applications."),
-          ("Are emerging technologies covered?", "Yes. The programme includes AI, machine learning, cloud computing and cybersecurity."),
+          ("Are emerging technologies covered?", "Yes. The programme includes AI, machine learning and cloud computing, and cybersecurity is available as an elective."),
           ("Can MCA graduates pursue technical leadership roles?", "Yes. The programme prepares you for both technical specialist and leadership positions.")]),
  "mba": dict(
     code="MBA", title="Master of Business Administration", meta_title="Online MBA | REVA University Online",
@@ -699,27 +698,25 @@ PROGRAMMES = {
     fit=[("Class 12 graduates", "Start a career in computing."), ("Aspiring software developers", "Learn to design, write and test code."), ("Future IT professionals", "Prepare for a career in technology."),
          ("Technology enthusiasts", "Turn an interest in technology into working skills."), ("Problem solvers", "Create software for real problems."), ("Future innovators", "Study machine learning, blockchain and generative AI.")],
     faqs=[("Who should take the Online BCA?", "Students interested in programming, software development and technology."),
-          ("Which technologies are covered?", "Programming, databases, web technologies, cloud computing, cybersecurity, AI and machine learning."),
+          ("Which technologies are covered?", "Programming, databases, web technologies, cloud computing, AI and machine learning. Cybersecurity is available as an elective."),
           ("Does the BCA include practical learning?", "Yes. The programme includes coding exercises, projects, labs and practical assignments."),
-          ("Can I take an MCA after the BCA?", "Yes. The BCA is a foundation for postgraduate study such as the MCA."),
-          ("Are emerging technologies included?", "Yes. You are introduced to AI, cloud computing, cybersecurity, blockchain and generative AI.")]),
+          ("Can I take an MCA after the BCA?", "The BCA prepares you for postgraduate study such as the MCA. Our MCA asks for a bachelor's degree with at least 50% marks, so check your eligibility with an admissions counsellor."),
+          ("Are emerging technologies included?", "Yes. You are introduced to AI, cloud computing, blockchain and generative AI, and can choose electives in cybersecurity.")]),
 }
-
-ORD = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth"]
 
 def sem_html(i, name, rows, total):
     body, n = [], 0
     for r in rows:
         if isinstance(r, str):
-            body.append(f'<tr class="grp"><td colspan="3">{e(r)}</td></tr>')
+            body.append(f'<tr class="grp"><td></td><td colspan="2">{e(r)}</td></tr>')
         else:
             n += 1
             body.append(f'<tr><td>{n}</td><td>{e(r[0])}</td><td>{r[1]}</td></tr>')
     return f'''<details class="sem rv"{" open" if i == 0 else ""}>
-        <summary><span class="badge-s">Sem {i+1}</span>{e(name)}<span class="pm">+</span></summary>
-        <div class="inner"><h3>{ORD[i]} Semester</h3>
-          <table class="ctable"><thead><tr><th>Sl. No</th><th>Course Title</th><th>Credits</th></tr></thead>
-          <tbody>{"".join(body)}<tr class="tot"><td colspan="2">Total Credits</td><td>{total}</td></tr></tbody></table>
+        <summary><span class="badge-s">Semester {i+1}</span><span class="sem-t">{e(name)}</span><span class="sem-c">{total} credits</span><span class="pm"></span></summary>
+        <div class="inner">
+          <table class="ctable"><thead><tr><th scope="col">Sl. No</th><th scope="col">Course Title</th><th scope="col">Credits</th></tr></thead>
+          <tbody>{"".join(body)}<tr class="tot"><td></td><td>Total Credits</td><td>{total}</td></tr></tbody></table>
         </div>
       </details>'''
 
@@ -745,17 +742,27 @@ def programme_page(key, d):
         certs += f'''<span class="or">Or</span><div class="cchip"><span class="lg"><img src="microsoft-logo.png" alt="Microsoft" loading="lazy"></span><span><small>Free Certificate</small><b>AI Certification</b><i>from Microsoft</i></span></div>'''
     specs = ""
     if key == "mba":
-        specs = '<p class="crumb" style="margin:0 0 10px">Specialisations</p><div class="specs-inline">' + "".join(
+        specs = '<p class="specs-h">Specialisations</p><div class="specs-inline">' + "".join(
             f'<a href="#{s}">{e(n)}</a>' for s, n, _, _ in MBA_SPECS) + '</div>'
-    chip = f'<span class="spec-chip" style="margin:0 0 22px;background:rgba(226,42,39,.2);border-color:rgba(226,42,39,.5);color:#fff">{e(d["spec_chip"])}</span><br>' if d.get("spec_chip") else ""
-    title_html = f'<h1 id="specTitle">{e(d["title"])}</h1>' if key == "mba" else f'<h1>{e(d["title"])}</h1>'
+    chip = f'<span class="spec-chip">{e(d["spec_chip"])}</span>' if d.get("spec_chip") else ""
+    full_name = d["title"].replace(f" ({code})", "")
+    # main.js rewrites #specTitle when an MBA specialisation is chosen.
+    spec_id = ' id="specTitle"' if key == "mba" else ""
+    title_html = (f'<h1>Online {code} <span{spec_id}>'
+                  f'{e(full_name)}</span></h1>')
     fee_note = "With a free Gen AI certificate from Pearson" + (" or a free Microsoft AI certification" if d["microsoft"] else "")
+    # The data writes alternatives as "/ Equivalent". On its own line that slash is
+    # orphaned, so the page reads it out as "or equivalent".
+    elig_note = d["elig"][1]
+    if elig_note.startswith("/ "):
+        elig_note = "or " + elig_note[2:].lower()
+    elig_line = f'{d["elig"][0]} {elig_note}'.strip()
     total = sum(s[2] for s in d["sems"])
     tiles = list(LEARN_TILES); tiles[2] = d["tile3"]
     tiles_html = "".join(f'<div><i><img src="{ic}" alt="" loading="lazy"></i>{e(t)}</div>' for ic, t in tiles)
     about = "".join(f"<li>{e(x)}</li>" for x in d["about"])
     roles = "".join(f"<li>{e(r)}</li>" for r in d["roles"])
-    fit = "".join(f'<div class="rv"><img src="z{i+1}.svg" alt="" loading="lazy"><span><h3>{e(t)}</h3><p>{e(p)}</p></span></div>' for i, (t, p) in enumerate(d["fit"]))
+    fit = "".join(f'<div class="rv"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in d["fit"])
     faqs = faq_items(programme_faqs(d), first_open=True)
     steps = [("Counselling", "Ask about programmes, fees and eligibility."), ("Registration", "Complete the online form. A registration fee applies."),
              ("Upload documents", "Submit your academic transcripts and government ID."), ("Document verification", "Your documents are checked."),
@@ -769,19 +776,28 @@ def programme_page(key, d):
 <main id="main">
 <section class="p-hero" id="top">
   <div class="bg"></div>
-  <img class="knot" src="Banner-logo-gradint.webp" alt="" aria-hidden="true">
+  <img class="knot" src="Banner-logo-gradint.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="container p-hero-grid">
     <div class="p-hero-copy">
       <p class="crumb"><a href="/">Home</a> / <a href="/#programmes">Programmes</a> / {code}</p>
+      <p class="kicker">UGC-entitled · NAAC A+</p>
       {title_html}
       {chip}
       <p class="sub">{e(d["desc"])}</p>
-      {specs}
-      <div class="certs-row">{certs}</div>
       <div class="hero-ctas">
         <a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a>
         <a href="#curriculum" class="link-u">View curriculum</a>
       </div>
+    </div>
+    <div class="facts-bar">
+      <div><small>Duration</small><b>{d["duration"][0]}<span class="sep"></span>{d["duration"][1]}</b></div>
+      <div><small>Eligibility</small><b>{e(d["elig"][0])}</b>{f"<i>{e(elig_note)}</i>" if elig_note else ""}</div>
+      <div><small>Total programme fee</small><b>{d["fee"]}</b><i>{fee_note}</i></div>
+      <div class="adm-open"><small>Admission Open</small><b>75% Seats Filled</b><span class="sbar"><span></span></span></div>
+    </div>
+    <div class="p-hero-more">
+      <div class="certs-row{" two" if d["microsoft"] else ""}">{certs}</div>
+      {specs}
     </div>
     <div class="p-hero-visual">
       <img src="{d["student"]}" alt="REVA University Online {code} student" fetchpriority="high">
@@ -789,18 +805,7 @@ def programme_page(key, d):
   </div>
 </section>
 
-<div class="facts-wrap">
-  <div class="container">
-    <div class="facts-bar">
-      <div><small>Duration</small><b>{d["duration"][0]}<span class="sep"></span>{d["duration"][1]}</b></div>
-      <div><small>Eligibility</small><b>{e(d["elig"][0])}</b><i>{e(d["elig"][1])}</i></div>
-      <div><small>Programme Fee</small><b>{d["fee"]}</b><i>{fee_note}</i></div>
-    </div>
-    <span class="adm-open"><i></i>Admission Open <span class="seats"><b>75%</b> Seats Filled<span class="sbar"><span></span></span></span></span>
-  </div>
-</div>
-
-<section class="benefits" style="border-top:0;padding-top:40px">
+<section class="benefits">
   <div class="container">
     <div class="rv"><p class="kicker">Programme overview</p><h2>Why study with <span style="color:var(--red)">REVA</span> Online?</h2>
     <p class="lead" style="margin-top:12px">Live and recorded classes, career support and projects drawn from industry.</p></div>
@@ -810,7 +815,7 @@ def programme_page(key, d):
       <div class="rv"><img src="Expert-Faculty.svg" alt="" loading="lazy"><h3>Experienced faculty</h3><p>Learn from experienced faculty and industry professionals.</p></div>
       <div class="rv"><img src="Industry-Aligned-Curriculum.svg" alt="" loading="lazy"><h3>Practical projects</h3><p>Work on projects that use examples from industry.</p></div>
     </div>
-    <div class="about-grid" style="margin-top:80px">
+    <div class="about-grid">
       <div class="rv">
         <p class="kicker">About the programme</p>
         <h2 class="abt">{d["about_h"].replace("<em>", '<span style="color:var(--red)">').replace("</em>", "</span>")}</h2>
@@ -860,13 +865,14 @@ def programme_page(key, d):
   <div class="container">
     <div class="rv"><p class="kicker">Careers</p><h2>What you can do <em>after the {code}</em></h2></div>
     <div class="career">
-      <div class="cbox rv"><h3>Fields and roles <em>to consider</em></h3><p>{e(d["career_intro"])}</p><h4 style="font-size:14px;margin-bottom:6px">Roles</h4><ul>{roles}</ul></div>
+      <div class="cbox rv"><h3>Fields and roles <em>to consider</em></h3><p>{e(d["career_intro"])}</p><h4>Roles</h4><ul>{roles}</ul></div>
       <div class="csup">
-        <div class="rv"><b>01</b><h3>Career support</h3><p>Help with your resume, interview preparation and career planning.</p></div>
-        <div class="rv"><b>02</b><h3>Contact with industry</h3><p>Guest lectures and webinars with industry professionals.</p></div>
+        <div class="rv"><h3>Career support</h3><p>Help with your resume, interview preparation and career planning.</p></div>
+        <div class="rv"><h3>Contact with industry</h3><p>Guest lectures and webinars with industry professionals.</p></div>
       </div>
     </div>
-    <div class="rv" id="eligibility" style="margin-top:96px"><p class="kicker">Eligibility and fit</p><h2>Is this {code} <span style="color:var(--red)">right for you?</span></h2></div>
+    <div class="rv" id="eligibility"><p class="kicker">Eligibility and fit</p><h2>Is this {code} <span style="color:var(--red)">right for you?</span></h2>
+    <p class="lead">Eligibility: <b>{e(elig_line)}</b></p></div>
     <div class="fit">{fit}</div>
   </div>
 </section>
@@ -1029,27 +1035,24 @@ def sitemap_xml():
 def not_found_page():
     body = """
 <main id="main">
-  <section class="section" style="padding:140px 0 100px">
-    <div class="container" style="max-width:620px">
-      <h1 style="font-size:clamp(30px,4vw,44px);margin-bottom:16px">This page does not exist</h1>
-      <p class="lead" style="margin-bottom:28px">The link may be out of date, or the address
-        mistyped. The programmes below are a good place to start.</p>
-      <div class="btns" style="display:flex;gap:12px;flex-wrap:wrap">
+  <section class="nf">
+    <div class="container">
+      <h1>This page does not exist</h1>
+      <p class="lead">The link may be out of date, or the address mistyped. The programmes below are a good place to start.</p>
+      <div class="nf-btns">
         <a href="/" class="btn btn-red">Go to the homepage {ARR}</a>
         <a href="#" class="btn btn-line js-enquire">Talk to a counsellor</a>
       </div>
-      <div style="margin-top:40px">
-        <h2 style="font-size:17px;margin-bottom:14px">Our programmes</h2>
-        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">
+      <h2>Our programmes</h2>
+      <ul class="nf-list">
           {links}
-        </ul>
-      </div>
+      </ul>
     </div>
   </section>
 </main>
 """
     links = "\n          ".join(
-        f'<li><a href="/{k}.html" style="color:var(--red-d);font-weight:600">Online {v["code"]}</a></li>'
+        f'<li><a href="/{k}.html"><b>Online {v["code"]}</b><span>{e(v["title"].replace(f" ({v['code']})", ""))}</span></a></li>'
         for k, v in PROGRAMMES.items()
     )
     body = body.replace("{ARR}", ARR).replace("{links}", links)
@@ -1125,6 +1128,136 @@ def vercel_config():
     return _json.dumps(cfg, indent=2) + "\n"
 
 
+# ------------------------------------------------------------------ image sizes
+# Intrinsic size of every image used in an <img>. Kept here, not read from the
+# files, so the build gives the same bytes with or without the images present.
+# When the image is present the build checks it against this table.
+IMG_SIZES = {
+    "about-bba.webp": (494, 324),
+    "about-bca.webp": (494, 324),
+    "about-mba.webp": (494, 324),
+    "about-mca.webp": (494, 324),
+    "admission-featured.webp": (566, 308),
+    "AI_Digital_Skills_icon.png": (22, 22),
+    "Banking-Case.svg": (20, 24),
+    "Banner-logo-gradint.webp": (655, 664),
+    "bba_reva_student.webp": (514, 612),
+    "bca_reva_student.webp": (512, 611),
+    "Business_Professional_Skills_icon.png": (22, 20),
+    "calling.svg": (20, 20),
+    "Career-Support.svg": (38, 38),
+    "Career_Industry_Readiness_icon.png": (22, 22),
+    "CCS.svg": (158, 74),
+    "Certiport.svg": (160, 74),
+    "check-red.svg": (20, 20),
+    "clock.svg": (24, 24),
+    "code-3.svg": (27, 20),
+    "Counselling.svg": (27, 27),
+    "csb.svg": (117, 74),
+    "Enrolment.svg": (28, 28),
+    "ESB.svg": (107, 74),
+    "Expert-Faculty.svg": (38, 38),
+    "facebook.svg": (12, 19),
+    "Fee-Payment.svg": (28, 26),
+    "Flexible-Learning.svg": (38, 38),
+    "footerApplication.webp": (503, 403),
+    "global-ler.svg": (27, 27),
+    "Industry-Aligned-Curriculum.svg": (29, 34),
+    "instagram.svg": (15, 15),
+    "IT_Specialist_Photoroom.svg": (160, 74),
+    "Learn-1.svg": (21, 13),
+    "Learn-2.svg": (23, 21),
+    "Learn-4.svg": (21, 17),
+    "Learn-5.svg": (23, 20),
+    "Learn-6.svg": (19, 18),
+    "Learn-7.svg": (20, 25),
+    "learning-bba-1.webp": (653, 402),
+    "learning-bba-2.webp": (555, 402),
+    "learning-bca-1.webp": (653, 402),
+    "learning-bca-2.webp": (555, 402),
+    "learning-mba-1.webp": (653, 402),
+    "learning-mba-2.webp": (555, 402),
+    "learning-mca-1.webp": (653, 402),
+    "learning-mca-2.webp": (555, 402),
+    "linkden.svg": (16, 15),
+    "location.svg": (20, 20),
+    "mail.svg": (20, 20),
+    "mba_reva_student.webp": (457, 578),
+    "MCA2.webp": (388, 241),
+    "mca_reva_student.webp": (481, 576),
+    "medal.svg": (18, 26),
+    "mentorship2.svg": (27, 22),
+    "microsoft-logo.png": (240, 78),
+    "Microsoft.svg": (158, 74),
+    "Pearson.svg": (158, 74),
+    "Pearson_logo.webp": (240, 78),
+    "PMI.svg": (160, 74),
+    "PrimeSol.svg": (160, 74),
+    "Registration.svg": (26, 27),
+    "resource-featured.webp": (560, 315),
+    "reva-certificates11.webp": (235, 186),
+    "reva-certificates12.webp": (384, 260),
+    "reva-certificates13.webp": (608, 260),
+    "reva-certificates14.webp": (690, 195),
+    "reva-certificates15.webp": (396, 260),
+    "reva-certificates16.webp": (474, 195),
+    "reva-certificates17.webp": (748, 260),
+    "reva-certificates19.webp": (368, 260),
+    "reva-certificates20.webp": (920, 260),
+    "reva-certificates8.svg": (68, 70),
+    "reva-logo-white.svg": (234, 57),
+    "Reva-logo.svg": (287, 37),
+    "REVA-University-student.webp": (613, 749),
+    "REVA_about_new.webp": (561, 256),
+    "step-1.svg": (23, 23),
+    "step-2.svg": (22, 22),
+    "step-3.svg": (23, 23),
+    "step-4.svg": (24, 22),
+    "step-5.svg": (24, 24),
+    "step-6.svg": (22, 22),
+    "student-corner-featured.webp": (560, 315),
+    "support-featured.webp": (560, 316),
+    "Upload.svg": (23, 28),
+    "Verification.svg": (23, 28),
+    "youtube.svg": (19, 15),
+}
+
+
+def image_size(name):
+    """Intrinsic (width, height) of a PNG, WebP or SVG in the site root."""
+    data = (ROOT / name).read_bytes()
+    if data[:4] == b"\x89PNG":
+        return struct.unpack(">II", data[16:24])
+    if data[8:12] == b"WEBP":
+        kind = data[12:16]
+        if kind == b"VP8X":
+            return tuple(int.from_bytes(data[i:i + 3], "little") + 1 for i in (24, 27))
+        if kind == b"VP8L":
+            bits = int.from_bytes(data[21:25], "little")
+            return (bits & 0x3FFF) + 1, (bits >> 14 & 0x3FFF) + 1
+        return tuple(n & 0x3FFF for n in struct.unpack("<HH", data[26:30]))
+    svg = re.search(rb'<svg[^>]*? width="(\d+)" height="(\d+)"', data)
+    if svg:
+        return int(svg[1]), int(svg[2])
+    raise ValueError(f"cannot read the size of {name}")
+
+
+def with_image_sizes(page):
+    """Give every <img> its width and height so the browser can reserve space."""
+    def add(match):
+        tag = match[0]
+        if " width=" in tag:
+            return tag
+        name = re.search(r' src="/?([^"]+)"', tag)[1]
+        size = IMG_SIZES.get(name)
+        if (ROOT / name).exists() and image_size(name) != size:
+            raise SystemExit(f'IMG_SIZES in build.py needs "{name}": {image_size(name)},')
+        if size is None:
+            raise SystemExit(f"IMG_SIZES in build.py has no entry for {name}")
+        return f'{tag[:-1]} width="{size[0]}" height="{size[1]}">'
+    return re.sub(r"<img [^>]*>", add, page)
+
+
 # Official programme totals, and any semester where the official page itself
 # prints a total its own rows do not reach: {("mba", 3): "reason and source URL"}.
 # None is known. Do not add one to get a build through; compare the course list
@@ -1150,12 +1283,12 @@ def check_credits():
 
 if __name__ == "__main__":
     check_credits()
-    (ROOT / "index.html").write_text(home_page())
+    (ROOT / "index.html").write_text(with_image_sizes(home_page()))
     for k, d in PROGRAMMES.items():
-        (ROOT / f"{k}.html").write_text(programme_page(k, d))
+        (ROOT / f"{k}.html").write_text(with_image_sizes(programme_page(k, d)))
     (ROOT / "robots.txt").write_text(robots_txt())
     (ROOT / "sitemap.xml").write_text(sitemap_xml())
-    (ROOT / "404.html").write_text(not_found_page())
+    (ROOT / "404.html").write_text(with_image_sizes(not_found_page()))
     (ROOT / "holding.html").write_text(holding_page())
     _vc = vercel_config()
     if _vc is None:

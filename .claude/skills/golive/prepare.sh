@@ -1,25 +1,26 @@
 #!/usr/bin/env bash
 # Prepare a visibility change as ONE local commit on a new branch.
-# Usage: prepare.sh public | prepare.sh holding
+# Usage: prepare.sh public <approved-preview-sha> | prepare.sh holding
 # Never pushes, merges or deploys. Any failure stops it.
 set -euo pipefail
-die() { echo "STOP: $*" >&2; exit 1; }
+source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-case "${1:-}" in
-  public)  from=False; to=True;  title="Approved for public release" ;;
-  holding) from=True;  to=False; title="Return the site to the holding page" ;;
-  *) die "usage: prepare.sh public|holding" ;;
+case "${1:-} $#" in
+  "public 2")  from=False; to=True;  title="Approved for public release" ;;
+  "holding 1") from=True;  to=False; title="Return the site to the holding page" ;;
+  *) die "usage: prepare.sh public <approved-preview-sha> | prepare.sh holding" ;;
 esac
+approved=${2:-}
 
 cd "$(git rev-parse --show-toplevel)"
-[ -z "$(git status --porcelain)" ] || die "this checkout has uncommitted or untracked files"
-git fetch origin
+clean "this checkout has uncommitted or untracked files"
+git fetch origin || die "could not fetch origin"
+[ "$1" = holding ] || approved_preview "$approved"
 git switch --no-track -c "release/$1-$(date -u +%Y%m%d-%H%M%S)" origin/main
 
-[ "$(grep -c '^APPROVED_FOR_PUBLIC = ' build.py)" = 1 ] || die "expected one switch in build.py"
-grep -qx "APPROVED_FOR_PUBLIC = $from" build.py || die "main is not in the state this change starts from"
+switch_is HEAD "$from" || die "main is not in the state this change starts from"
 python3 build.py
-[ -z "$(git status --porcelain)" ] || die "main's committed pages do not match its own build"
+clean "main's committed pages do not match its own build"
 
 python3 - "$from" "$to" <<'PY'
 import pathlib, sys
@@ -34,12 +35,13 @@ allowed="build.py robots.txt vercel.json"
 if ! grep -qE '^GA4_MEASUREMENT_ID = (""|'"''"')' build.py; then
   allowed="$allowed index.html mba.html mca.html bba.html bca.html 404.html"
 fi
-changed=$(git status --porcelain | cut -c4-)
+changed=$(git status --porcelain) || die "git status failed"
+changed=$(cut -c4- <<<"$changed")
 for f in $changed; do
   case " $allowed " in *" $f "*) ;; *) die "unexpected change: $f" ;; esac
 done
 for f in build.py robots.txt vercel.json; do
-  printf '%s\n' "$changed" | grep -qx "$f" || die "expected $f to change and it did not"
+  grep -qx "$f" <<<"$changed" || die "expected $f to change and it did not"
 done
 
 python3 tools/smoke_test.py | tail -1
@@ -51,6 +53,12 @@ python3 tools/check_agent_notices.py
 
 # $changed is a checked list of plain filenames, so splitting it is safe.
 git add -A -- $changed
-git commit -m "$title"
-[ -z "$(git status --porcelain)" ] || die "files left over after the commit"
-git show --stat --format='%nReady for review: %H%n%s' HEAD
+if [ "$1" = public ]; then
+  tree=$(git write-tree) || die "could not record the prepared files"
+  same_site "$approved" "$tree" || die "this is not the site that was approved. Differences are listed above"
+  git commit -m "$title" -m "Approved-preview: $approved"
+else
+  git commit -m "$title"
+fi
+clean "files left over after the commit"
+git show --stat --format='%nReady for review: %H%n%B' HEAD

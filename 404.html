@@ -25,9 +25,7 @@
 <meta name="twitter:image:alt" content="Online degrees from REVA University: MBA, MCA, BBA and BCA">
 <meta name="theme-color" content="#121212">
 <link rel="icon" href="/reva-fab-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script>window.CONSENT_VERSION="2026-12-27.1";</script>
 
@@ -71,24 +69,21 @@
 </header>
 
 <main id="main">
-  <section class="section" style="padding:140px 0 100px">
-    <div class="container" style="max-width:620px">
-      <h1 style="font-size:clamp(30px,4vw,44px);margin-bottom:16px">This page does not exist</h1>
-      <p class="lead" style="margin-bottom:28px">The link may be out of date, or the address
-        mistyped. The programmes below are a good place to start.</p>
-      <div class="btns" style="display:flex;gap:12px;flex-wrap:wrap">
+  <section class="nf">
+    <div class="container">
+      <h1>This page does not exist</h1>
+      <p class="lead">The link may be out of date, or the address mistyped. The programmes below are a good place to start.</p>
+      <div class="nf-btns">
         <a href="/" class="btn btn-red">Go to the homepage <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
         <a href="#" class="btn btn-line js-enquire">Talk to a counsellor</a>
       </div>
-      <div style="margin-top:40px">
-        <h2 style="font-size:17px;margin-bottom:14px">Our programmes</h2>
-        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">
-          <li><a href="/mca.html" style="color:var(--red-d);font-weight:600">Online MCA</a></li>
-          <li><a href="/mba.html" style="color:var(--red-d);font-weight:600">Online MBA</a></li>
-          <li><a href="/bba.html" style="color:var(--red-d);font-weight:600">Online BBA</a></li>
-          <li><a href="/bca.html" style="color:var(--red-d);font-weight:600">Online BCA</a></li>
-        </ul>
-      </div>
+      <h2>Our programmes</h2>
+      <ul class="nf-list">
+          <li><a href="/mca.html"><b>Online MCA</b><span>Master of Computer Applications</span></a></li>
+          <li><a href="/mba.html"><b>Online MBA</b><span>Master of Business Administration</span></a></li>
+          <li><a href="/bba.html"><b>Online BBA</b><span>Bachelor of Business Administration</span></a></li>
+          <li><a href="/bca.html"><b>Online BCA</b><span>Bachelor of Computer Applications</span></a></li>
+      </ul>
     </div>
   </section>
 </main>
@@ -96,17 +91,17 @@
 <footer class="pattern-bg">
   <div class="container f-grid">
     <div>
-      <a href="/" class="f-logo"><img src="/reva-logo-white.svg" alt="REVA University Online" loading="lazy"></a>
+      <a href="/" class="f-logo"><img src="/reva-logo-white.svg" alt="REVA University Online" loading="lazy" width="234" height="57"></a>
       <p class="f-about">UGC-entitled online degrees from REVA University, Bangalore.</p>
-      <div class="f-row"><img src="/location.svg" alt="" loading="lazy"><span>Rukmini Knowledge Park, Kattigenahalli, Yelahanka, Bangalore, Karnataka, India, 560 064</span></div>
-      <div class="f-row"><img src="/calling.svg" alt="" loading="lazy"><a href="tel:+918951960141">+91 89519 60141</a></div>
-      <div class="f-row"><img src="/mail.svg" alt="" loading="lazy"><a href="mailto:admissions@revaonline.in">admissions@revaonline.in</a></div>
+      <div class="f-row"><img src="/location.svg" alt="" loading="lazy" width="20" height="20"><span>Rukmini Knowledge Park, Kattigenahalli, Yelahanka, Bangalore, Karnataka, India, 560 064</span></div>
+      <div class="f-row"><img src="/calling.svg" alt="" loading="lazy" width="20" height="20"><a href="tel:+918951960141">+91 89519 60141</a></div>
+      <div class="f-row"><img src="/mail.svg" alt="" loading="lazy" width="20" height="20"><a href="mailto:admissions@revaonline.in">admissions@revaonline.in</a></div>
       <h2 class="f-follow">Follow us</h2>
       <div class="f-social">
-        <a href="https://www.facebook.com/REVAUniversityofficial/" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)"><img src="/facebook.svg" alt="" loading="lazy"></a>
-        <a href="https://www.youtube.com/@revauniversity_official" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"><img src="/youtube.svg" alt="" loading="lazy"></a>
-        <a href="https://www.instagram.com/revauniversity_online" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><img src="/instagram.svg" alt="" loading="lazy"></a>
-        <a href="https://www.linkedin.com/in/reva-online-1426b1448" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><img src="/linkden.svg" alt="" loading="lazy"></a>
+        <a href="https://www.facebook.com/REVAUniversityofficial/" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)"><img src="/facebook.svg" alt="" loading="lazy" width="12" height="19"></a>
+        <a href="https://www.youtube.com/@revauniversity_official" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"><img src="/youtube.svg" alt="" loading="lazy" width="19" height="15"></a>
+        <a href="https://www.instagram.com/revauniversity_online" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><img src="/instagram.svg" alt="" loading="lazy" width="15" height="15"></a>
+        <a href="https://www.linkedin.com/in/reva-online-1426b1448" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><img src="/linkden.svg" alt="" loading="lazy" width="16" height="15"></a>
       </div>
     </div>
     <div>
