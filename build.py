@@ -6,7 +6,8 @@ Home page body: home.html. Programme content: PROGRAMMES below.
 Run:  python3 build.py
 """
 import json
-from html import escape as e
+import re
+from html import escape as e, unescape
 from pathlib import Path
 from electives import electives_section
 
@@ -39,82 +40,239 @@ MBA_SPECS = [
 # aggregateRating, review, award and any outcome figure. Schema that asserts
 # something nobody can point to is worse than no schema.
 
+# One @graph per page, because the quality gate allows exactly one JSON-LD block.
+# The three site-wide nodes repeat on every page so that @id references resolve
+# within the page. tools/check_seo.py compares all of it with the visible text.
+
 UNIVERSITY = {
     "@type": "CollegeOrUniversity",
+    "@id": f"{SITE}#university",
     "name": "REVA University",
     "url": "https://www.reva.edu.in/",
     "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Bengaluru",
+        "addressLocality": "Bangalore",
         "addressRegion": "Karnataka",
         "addressCountry": "IN",
     },
+    "sameAs": [
+        "https://www.facebook.com/REVAUniversityofficial/",
+        "https://www.youtube.com/@revauniversity_official",
+    ],
 }
 
-
-def _months(duration):
-    """'24 Months' -> 'P24M' (ISO 8601 duration)."""
-    digits = "".join(c for c in duration if c.isdigit())
-    return f"P{digits}M" if digits else None
-
-
-def _rupees(fee):
-    """'Rs 1,40,000' -> '140000'."""
-    return "".join(c for c in fee if c.isdigit()) or None
-
-
-def programme_jsonld(key, d):
-    data = {
-        "@context": "https://schema.org",
-        "@type": "EducationalOccupationalProgram",
-        "name": f"Online {d['code']}",
-        "educationalCredentialAwarded": d["title"],
-        "educationalProgramMode": "online",
-        "provider": UNIVERSITY,
-        "url": f"{SITE}{key}.html",
-    }
-    months = _months(d["duration"][0])
-    if months:
-        data["timeToComplete"] = months
-    prereq = " ".join(x for x in d["elig"] if x).strip()
-    if prereq:
-        data["programPrerequisites"] = prereq
-    price = _rupees(d["fee"])
-    if price:
-        data["offers"] = {
-            "@type": "Offer",
-            "price": price,
-            "priceCurrency": "INR",
-            "category": "Total programme fee",
-            "url": f"{SITE}{key}.html",
-        }
-    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-
-
-def home_jsonld():
-    data = dict(UNIVERSITY)
-    data["@context"] = "https://schema.org"
-    data["name"] = "REVA University Online"
-    data["url"] = SITE
-    data["parentOrganization"] = {"@type": "CollegeOrUniversity", "name": "REVA University"}
-    data["sameAs"] = [
-        "https://www.facebook.com/REVAUniversityofficial/",
-        "https://www.instagram.com/revauniversity_online",
-        "https://www.linkedin.com/in/reva-online-1426b1448",
-    ]
-    data["hasOfferCatalog"] = {
-        "@type": "OfferCatalog",
-        "name": "Online degree programmes",
-        "itemListElement": [
-            {"@type": "EducationalOccupationalProgram", "name": f"Online {v['code']}", "url": f"{SITE}{k}.html"}
-            for k, v in PROGRAMMES.items()
+SITE_NODES = [
+    UNIVERSITY,
+    {
+        "@type": "EducationalOrganization",
+        "@id": f"{SITE}#organization",
+        "name": "REVA University Online",
+        "url": SITE,
+        "logo": f"{SITE}Reva-logo.svg",
+        "parentOrganization": {"@id": f"{SITE}#university"},
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Rukmini Knowledge Park, Kattigenahalli, Yelahanka",
+            "addressLocality": "Bangalore",
+            "addressRegion": "Karnataka",
+            "postalCode": "560064",
+            "addressCountry": "IN",
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "admissions",
+            "telephone": "+918951960141",
+            "email": "admissions@revaonline.in",
+        },
+        "sameAs": [
+            "https://www.instagram.com/revauniversity_online",
+            "https://www.linkedin.com/in/reva-online-1426b1448",
         ],
+    },
+    {
+        "@type": "WebSite",
+        "@id": f"{SITE}#website",
+        "name": "REVA University Online",
+        "url": SITE,
+        "inLanguage": "en",
+        "publisher": {"@id": f"{SITE}#organization"},
+    },
+]
+
+
+def _digits(text):
+    """'24 Months' -> '24', '₹1,40,000' -> '140000'."""
+    return "".join(c for c in text if c.isdigit())
+
+
+def _credits(d):
+    """Programme total, summed from the semester tables shown on the page."""
+    return sum(s[2] for s in d["sems"])
+
+
+def _elig(d):
+    """The facts-bar eligibility as a phrase: "a bachelor's degree with a minimum of 50%"."""
+    text = " ".join(x for x in d["elig"] if x).strip()
+    for a, b in [("Bachelor's Degree", "a bachelor's degree"), ("(Min. 50%)", "with a minimum of 50%"),
+                 (" / ", " or "), ("Equivalent", "equivalent"), ("or equivalent qual", "or an equivalent qual")]:
+        text = text.replace(a, b)
+    return text
+
+
+def _graph(*nodes):
+    text = json.dumps({"@context": "https://schema.org", "@graph": SITE_NODES + [n for n in nodes if n]},
+                      ensure_ascii=False, separators=(",", ":"))
+    return text.replace("</", "<\\/")      # a literal </script> would end the block
+
+
+def faq_jsonld(url, body):
+    """FAQPage read back out of the rendered FAQ section.
+
+    Extracting it, instead of building it from the same source a second time,
+    means the markup cannot say anything the visible text does not.
+    """
+    section = re.search(r'<section class="faq" id="faq">(.*?)</section>', body, re.S)
+    pairs = re.findall(r"<details[^>]*><summary>(.*?)</summary>(.*?)</details>", section.group(1), re.S) if section else []
+    if not pairs:
+        raise SystemExit(f"no FAQ found in the page body for {url}")
+
+    def text(fragment):
+        return " ".join(unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
+
+    return {
+        "@type": "FAQPage",
+        "@id": f"{url}#faq",
+        "isPartOf": {"@id": f"{url}#webpage"},
+        "mainEntity": [{"@type": "Question", "name": text(q),
+                        "acceptedAnswer": {"@type": "Answer", "text": text(a)}} for q, a in pairs],
     }
-    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
+def webpage_jsonld(url, title, desc, image, **extra):
+    return {
+        "@type": "WebPage",
+        "@id": f"{url}#webpage",
+        "url": url,
+        "name": title,
+        "description": desc,
+        "inLanguage": "en",
+        "isPartOf": {"@id": f"{SITE}#website"},
+        "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + image, "width": 1200, "height": 630},
+        **extra,
+    }
+
+
+def programme_jsonld(key, d, desc, body):
+    url = f"{SITE}{key}.html"
+    crumbs = [("Home", SITE), ("Programmes", f"{SITE}#programmes"), (d["code"], None)]
+    return _graph(
+        webpage_jsonld(url, d["meta_title"], desc, f"og-{key}.jpg",
+                       breadcrumb={"@id": f"{url}#breadcrumb"}, mainEntity={"@id": f"{url}#programme"}),
+        {
+            "@type": "BreadcrumbList",
+            "@id": f"{url}#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": n, "name": name, **({"item": item} if item else {})}
+                for n, (name, item) in enumerate(crumbs, 1)
+            ],
+        },
+        {
+            # Course as well as programme: Google's course list reads only Course.
+            "@type": ["EducationalOccupationalProgram", "Course"],
+            "@id": f"{url}#programme",
+            "name": f"Online {d['code']}",
+            "description": d["desc"],
+            "url": url,
+            "provider": {k: UNIVERSITY[k] for k in ("@type", "@id", "name", "url")},
+            "educationalCredentialAwarded": d["title"],
+            "educationalProgramMode": "online",
+            "numberOfCredits": _credits(d),
+            "timeToComplete": f"P{_digits(d['duration'][0])}M",
+            "programPrerequisites": " ".join(x for x in d["elig"] if x).strip(),
+            "offers": {
+                "@type": "Offer",
+                "price": _digits(d["fee"]),
+                "priceCurrency": "INR",
+                "category": "Total programme fee",
+                "url": url,
+            },
+        },
+        faq_jsonld(url, body),
+    )
+
+
+def home_jsonld(title, desc, body):
+    return _graph(
+        webpage_jsonld(SITE, title, desc, "og-home.jpg", about={"@id": f"{SITE}#organization"}),
+        {
+            "@type": "ItemList",
+            "@id": f"{SITE}#programme-list",
+            "name": "Online degree programmes",
+            "itemListElement": [
+                {"@type": "ListItem", "position": n, "url": f"{SITE}{k}.html"}
+                for n, k in enumerate(PROGRAMMES, 1)
+            ],
+        },
+        faq_jsonld(SITE, body),
+    )
+
+
+# ------------------------------------------------------------------ search copy
+# Descriptions and the factual FAQ answers are built from PROGRAMMES, so a fee or
+# eligibility change reaches the page, the snippet and the markup together.
+def programme_desc(key, d):
+    kind = {"mba": " with dual specialisations", "bba": " in Finance & Banking"}.get(key, "")
+    elig = _elig(d).removeprefix("a ").replace("an equivalent qualification", "equivalent")
+    return (f"UGC-entitled online {d['code']}{kind} from REVA University (NAAC A+). Total fee {d['fee']}, "
+            f"{d['duration'][0].lower()}, {_credits(d)} credits. Eligibility: {elig}.")
+
+
+def programme_faqs(d):
+    code, months, sems = d["code"], d["duration"][0].lower(), _digits(d["duration"][1])
+    return [
+        (f"What is the total fee for the Online {code}?",
+         f"{d['fee']}. That is the total programme fee for all {sems} semesters, not a yearly fee."),
+        (f"Who is eligible for the Online {code}?", f"You need {_elig(d)}."),
+        (f"How long is the Online {code}, and how many credits is it?",
+         f"{months.capitalize()} across {sems} semesters, for a total of {_credits(d)} credits."),
+        (f"Is the Online {code} UGC-entitled?",
+         f"Yes. The Online {code} is UGC-entitled and is offered by REVA University in accordance with applicable UGC regulations."),
+        ("How are exams conducted?",
+         "Semester-end exams are held online with AI-enabled proctoring and carry 70% of the marks. "
+         "Internal assessment, such as assignments, quizzes and projects, carries the other 30%."),
+    ] + d["faqs"]
+
+
+def _grouped(fact):
+    """Programmes sharing a fact: [('Online MBA and MCA', fact), ('Online BBA and BCA', fact)]."""
+    groups = {}
+    for key in ("mba", "mca", "bba", "bca"):
+        groups.setdefault(fact(PROGRAMMES[key]), []).append(PROGRAMMES[key]["code"])
+    return [("Online " + " and ".join(codes), value) for value, codes in groups.items()]
+
+
+def home_faqs():
+    fees = " and ".join(f"{fee} for the {names}" for names, fee in _grouped(lambda d: d["fee"]))
+    length = " ".join(f"The {names} take {m.lower()} across {_digits(sem)} semesters and carry {cr} credits each."
+                      for names, (m, sem, cr) in _grouped(lambda d: (*d["duration"], _credits(d))))
+    elig = " ".join(f"{names}: {what.removeprefix('a ')}." for names, what in _grouped(_elig))
+    return [("What is the total fee for each programme?",
+             f"The total programme fee is {fees}. That covers all semesters and is not a yearly fee."),
+            ("Who is eligible to apply?", elig),
+            ("How long are the programmes, and how many credits are they?", length)]
+
+
+def faq_items(pairs, first_open=False):
+    return "".join(f'<details{" open" if first_open and i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>'
+                   for i, (q, a) in enumerate(pairs))
 
 
 # ------------------------------------------------------------------ head / chrome
-def head(title, desc, canonical, jsonld=None):
+def head(title, desc, canonical, jsonld=None, image="og-home.jpg", image_alt="Online degrees from REVA University: MBA, MCA, BBA and BCA", noindex=False):
+    # Indexing before approval is controlled by robots.txt and vercel.json, never
+    # here: a flag-driven noindex on real pages is one missed rebuild from a
+    # launch that search engines cannot see. noindex is only for the 404 page.
+    robots = "noindex" if noindex else "max-image-preview:large"
     sd = f'<script type="application/ld+json">{jsonld}</script>' if jsonld else ""
     verify = (f'<meta name="google-site-verification" content="{SEARCH_CONSOLE_TOKEN}">'
               if SEARCH_CONSOLE_TOKEN else "")
@@ -136,18 +294,24 @@ def head(title, desc, canonical, jsonld=None):
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<meta name="robots" content="{robots}">
 <link rel="canonical" href="{SITE}{canonical}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="REVA University Online">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE}{canonical}">
-<meta property="og:image" content="{SITE}REVA-University-student.webp">
+<meta property="og:image" content="{SITE}{image}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(image_alt)}">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
-<meta name="twitter:image" content="{SITE}REVA-University-student.webp">
+<meta name="twitter:image" content="{SITE}{image}">
+<meta name="twitter:image:alt" content="{e(image_alt)}">
 <meta name="theme-color" content="#121212">
 <link rel="icon" href="reva-fab-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -193,7 +357,7 @@ def mega_menu():
 <div class="mega" id="mega" aria-hidden="true">
   <div class="container">
     <div class="mega-top">
-      <a href="index.html"><img src="Reva-logo.svg" alt="REVA University Online" loading="lazy"></a>
+      <a href="/"><img src="Reva-logo.svg" alt="REVA University Online" loading="lazy"></a>
       <button class="mega-close" id="megaClose">Close <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
     </div>
     <div class="mega-grid">
@@ -223,15 +387,15 @@ def mega_menu():
             <div><div class="pmeta"></div><p class="ptitle"></p><p></p><a href="mca.html" class="btn btn-red">Explore Program</a></div>
           </div>
         </div>
-        {simple("admissions", [("Begin Your Admission", "#enquire"), ("Admission Process", "index.html#admissions"), ("Eligibility", "index.html#programmes")],
+        {simple("admissions", [("Begin Your Admission", "#enquire"), ("Admission Process", "/#admissions"), ("Eligibility", "/#programmes")],
                 "admission-featured.webp", "Admissions, explained plainly.", "Transparent eligibility, a simple process, and counsellors who answer the question you actually asked.", "#", "Begin Application", "js-enquire")}
-        {simple("about", [("Discover REVA Online", "index.html#why"), ("Why REVA Online", "index.html#why"), ("Recognition &amp; Accreditation", "index.html#top"), ("AI Certifications", "index.html#certifications")],
-                "REVA_about_new.webp", "A modern online university.", "Built for learners who want flexibility without compromising on academic depth.", "index.html#why", "Know More")}
+        {simple("about", [("Discover REVA Online", "/#why"), ("Why REVA Online", "/#why"), ("Recognition &amp; Accreditation", "/#top"), ("AI Certifications", "/#certifications")],
+                "REVA_about_new.webp", "A modern online university.", "Built for learners who want flexibility without compromising on academic depth.", "/#why", "Know More")}
         {simple("student", [("Academic Calendar", "R/academic-calendar"), ("LMS Access", "R/student-corner"), ("Examinations", "R/examinations"), ("Grievance Redressal", "R/grievance-redressal"), ("Referral Policy", "R/explore-referal-policy")],
                 "student-corner-featured.webp", "All your tools in one place.", "Stay informed with academic schedules, student services, and the dates and services you need during the programme.", "#", "Talk to a counsellor", "js-enquire")}
         {simple("resources", [("Blogs", "R/blog"), ("News", "R/news"), ("Mandatory Disclosures", "R/mandatory-disclosures"), ("Privacy Policy", "R/privacy-policy"), ("Terms &amp; Conditions", "R/terms-conditions")],
                 "resource-featured.webp", "Ideas, stories &amp; guides.", "Access essential resources, helpful guides, and academic support while you study.", "#", "Talk to a counsellor", "js-enquire")}
-        {simple("contact", [("Request a Call Back", "#enquire"), ("Talk to a Counsellor", "#enquire"), ("Help &amp; FAQs", "index.html#faq")],
+        {simple("contact", [("Request a Call Back", "#enquire"), ("Talk to a Counsellor", "#enquire"), ("Help &amp; FAQs", "/#faq")],
                 "support-featured.webp", "Talk to a real human.", "Average response under 24 hours from our student success team for timely support and assistance.", "#", "Contact Us", "js-enquire")}
       </div>
     </div>
@@ -257,7 +421,7 @@ def chrome_top():
 '''
 
 def brand():
-    return '<div class="brand"><div class="container"><a href="index.html" class="logo" aria-label="REVA University Online"><img src="Reva-logo.svg" alt="REVA University Online" loading="lazy"></a></div></div>'
+    return '<div class="brand"><div class="container"><a href="/" class="logo" aria-label="REVA University Online"><img src="Reva-logo.svg" alt="REVA University Online" loading="lazy"></a></div></div>'
 
 def cta_block():
     return f'''
@@ -283,7 +447,7 @@ def footer():
 <footer class="pattern-bg">
   <div class="container f-grid">
     <div>
-      <a href="index.html" class="f-logo"><img src="reva-logo-white.svg" alt="REVA University Online" loading="lazy"></a>
+      <a href="/" class="f-logo"><img src="reva-logo-white.svg" alt="REVA University Online" loading="lazy"></a>
       <p class="f-about">A future-focused, UGC-entitled online learning institution from REVA University, Bangalore.</p>
       <div class="f-row"><img src="location.svg" alt="" loading="lazy"><span>Rukmini Knowledge Park, Kattigenahalli, Yelahanka, Bangalore, Karnataka, India, 560 064</span></div>
       <div class="f-row"><img src="calling.svg" alt="" loading="lazy"><a href="tel:+918951960141">+91 89519 60141</a></div>
@@ -309,10 +473,10 @@ def footer():
     <div>
       <h2>Explore</h2>
       <ul>
-        <li><a href="index.html#why">About REVA Online</a></li>
-        <li><a href="index.html#admissions">Admission Process</a></li>
-        <li><a href="index.html#certifications">AI Certifications</a></li>
-        <li><a href="index.html#faq">FAQs</a></li>
+        <li><a href="/#why">About REVA Online</a></li>
+        <li><a href="/#admissions">Admission Process</a></li>
+        <li><a href="/#certifications">AI Certifications</a></li>
+        <li><a href="/#faq">FAQs</a></li>
       </ul>
     </div>
     <div>
@@ -470,9 +634,7 @@ PROGRAMMES = {
     roles=["Software Developer", "Full Stack Developer", "Cloud Engineer", "AI Engineer", "Cyber Security Associate"],
     fit=[("Working Professionals", "Advance your tech career."), ("Startup Aspirants", "Launch tech driven products."), ("IT Graduates", "Strengthen software development expertise."),
          ("Career Switchers", "Transition into tech careers."), ("Specialization Focused Learners", "Strengthen technical skills and employability."), ("Remote Learners", "Access quality technology education anywhere.")],
-    faqs=[("Is the Online MCA degree UGC-entitled?", "Yes, the Online MCA programme is UGC-entitled and designed in accordance with the guidelines for online education, ensuring credibility and industry recognition."),
-          ("What is the duration of MCA?", "The programme spans 24 months across 4 semesters."),
-          ("Does the curriculum include practical learning?", "Yes. Students work on projects, programming exercises, labs, and industry relevant applications."),
+    faqs=[("Does the curriculum include practical learning?", "Yes. Students work on projects, programming exercises, labs, and industry relevant applications."),
           ("Are emerging technologies covered?", "Yes. The programme includes AI, Machine Learning, Cloud Computing, Cybersecurity, and modern software technologies."),
           ("Can MCA graduates pursue technical leadership roles?", "Yes. The programme prepares learners for both technical specialist and leadership positions.")]),
  "mba": dict(
@@ -499,11 +661,8 @@ PROGRAMMES = {
     roles=["Business Development Manager", "Financial Analyst", "Marketing Manager", "HR Manager", "Operations Manager"],
     fit=[("Working Professionals", "Advance into management roles."), ("Aspiring Managers", "Build leadership and business skills."), ("Entrepreneurs", "Grow and scale your business."),
          ("Career Switchers", "Move into a new business function."), ("Finance Professionals", "Deepen financial decision-making."), ("Graduates", "Start a management career.")],
-    faqs=[("Is the Online MBA degree UGC-entitled?", "Yes. All online degree programmes are offered by REVA University in accordance with applicable UGC regulations."),
-          ("What is the duration of the MBA?", "The programme spans 24 months across 4 semesters."),
-          ("How many specialization courses are included?", "Six courses in each of your two specializations."),
-          ("Does the programme include a Major Project?", "Yes. The programme includes a Major Project."),
-          ("Who can pursue this MBA?", "Graduates with a bachelor's degree, including working professionals, entrepreneurs, and aspiring business leaders.")]),
+    faqs=[("How many specialization courses are included?", "Six courses in each of your two specializations."),
+          ("Does the programme include a Major Project?", "Yes. The programme includes a Major Project.")]),
  "bba": dict(
     code="BBA", title="Bachelor of Business Administration", meta_title="Online BBA – Finance & Banking | REVA University Online",
     desc="A three year online BBA with a specialization in Finance and Banking, building strong business fundamentals for careers in banking and financial services.",
@@ -529,9 +688,7 @@ PROGRAMMES = {
     roles=["Banking Operations Executive", "Relationship Executive", "Investment Banking Associate", "Financial Services Executive", "Banking Operations Professional"],
     fit=[("Aspiring Banking Professionals", "Build skills for a banking career."), ("Banking Services Aspirants", "Explore banking operations and services."), ("Investment Banking Aspirants", "Develop investment banking knowledge."),
          ("Future Entrepreneurs", "Understand banking and financial institutions."), ("Commerce & Business Students", "Build business and banking expertise."), ("Career-Focused Learners", "Prepare for diverse banking opportunities.")],
-    faqs=[("How many credits is the BBA in Banking?", "The BBA programme comprises 120 credits across six semesters."),
-          ("How long is the BBA in Banking?", "The programme is structured across six semesters over three years."),
-          ("What subjects are included in the Banking specialization?", "Management of Banks and Financial Institutions, Corporate Banking, Investment Banking, Banking Regulation and Risk Management, Banking Technology and Operations, and International Banking Operations."),
+    faqs=[("What subjects are included in the Banking specialization?", "Management of Banks and Financial Institutions, Corporate Banking, Investment Banking, Banking Regulation and Risk Management, Banking Technology and Operations, and International Banking Operations."),
           ("When does the Banking specialization begin?", "The specialization begins from Semester III and continues through Semesters IV, V, and VI."),
           ("Does the programme include projects?", "Yes. The curriculum includes Capstone Project – I and Capstone Project – II.")]),
  "bca": dict(
@@ -585,6 +742,21 @@ def sem_html(i, name, rows, total):
         </div>
       </details>'''
 
+# Nearest alternative first: the same subject at the other level, then the same level.
+RELATED = {"mba": ("bba", "mca", "bca"), "bba": ("mba", "bca", "mca"),
+           "mca": ("bca", "mba", "bba"), "bca": ("mca", "bba", "mba")}
+
+
+def related_block(key):
+    items = "".join(
+        f'<li><a href="{k}.html"><b>Online {o["code"]}</b>'
+        f'<span>{o["duration"][0]} · {_credits(o)} credits · {o["fee"]} total fee</span></a></li>'
+        for k, o in ((k, PROGRAMMES[k]) for k in RELATED[key]))
+    return f'''<section class="related">
+  <div class="container"><h2>Other online programmes</h2><ul>{items}</ul></div>
+</section>'''
+
+
 def programme_page(key, d):
     code = d["code"]
     certs = f'''<div class="cchip"><span class="lg"><img src="Pearson_logo.webp" alt="Pearson" loading="lazy"></span><span><small>Free Certificate</small><b>Gen AI Certificate</b><i>from Pearson</i></span></div>'''
@@ -603,7 +775,7 @@ def programme_page(key, d):
     about = "".join(f"<li>{e(x)}</li>" for x in d["about"])
     roles = "".join(f"<li>{e(r)}</li>" for r in d["roles"])
     fit = "".join(f'<div class="rv"><img src="z{i+1}.svg" alt="" loading="lazy"><span><h3>{e(t)}</h3><p>{e(p)}</p></span></div>' for i, (t, p) in enumerate(d["fit"]))
-    faqs = "".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(d["faqs"]))
+    faqs = faq_items(programme_faqs(d), first_open=True)
     steps = [("Counselling", "Get guidance on programmes and eligibility."), ("Registration", "Complete the online registration form."),
              ("Upload Documents", "Submit documents for verification."), ("Document Verification", "Get your documents verified."),
              ("Fee Payment", "Pay fees through flexible options."), ("Enrolment &amp; LMS Access", "Access your LMS and begin learning.")]
@@ -620,7 +792,7 @@ def programme_page(key, d):
   <img class="knot" src="Banner-logo-gradint.webp" alt="" aria-hidden="true">
   <div class="container p-hero-grid">
     <div class="p-hero-copy">
-      <p class="crumb"><a href="index.html">Home</a> / <a href="index.html#programmes">Programmes</a> / {code}</p>
+      <p class="crumb"><a href="/">Home</a> / <a href="/#programmes">Programmes</a> / {code}</p>
       {title_html}
       {chip}
       <p class="sub">{e(d["desc"])}</p>
@@ -708,7 +880,7 @@ def programme_page(key, d):
   <div class="container">
     <div class="rv"><p class="kicker">Career Relevance</p><h2>Designed for Long-Term <em>Career Growth</em></h2></div>
     <div class="career">
-      <div class="cbox rv"><h3>Career Opportunities <em>After {code}</em></h3><p>{e(d["career_intro"])}</p><h4 style="font-size:14px;margin-bottom:6px">Career Roles</h5><ul>{roles}</ul></div>
+      <div class="cbox rv"><h3>Career Opportunities <em>After {code}</em></h3><p>{e(d["career_intro"])}</p><h4 style="font-size:14px;margin-bottom:6px">Career Roles</h4><ul>{roles}</ul></div>
       <div class="csup">
         <div class="rv"><b>01</b><h3>Career Support</h3><p>Resume-building, interview preparation, and career guidance support.</p></div>
         <div class="rv"><b>02</b><h3>Industry Exposure</h3><p>Guest lectures, webinars, and practical industry insights.</p></div>
@@ -737,10 +909,13 @@ def programme_page(key, d):
     <div class="rv">{faqs}</div>
   </div>
 </section>
+{related_block(key)}
 {cta_block()}
 </main>
 {footer()}'''
-    return head(d["meta_title"], d["desc"], f"{key}.html", programme_jsonld(key, d)) + body
+    desc = programme_desc(key, d)
+    return head(d["meta_title"], desc, f"{key}.html", programme_jsonld(key, d, desc, body),
+                image=f"og-{key}.jpg", image_alt=f"Online {code}, REVA University Online") + body
 
 
 def inject_card_eligibility(body):
@@ -784,9 +959,15 @@ def home_page():
     i = body.find('<!-- ============ CTA ============ -->')
     if i != -1:
         body = body[:i]
-    return (head("REVA University Online | UGC-Entitled Online MBA, MCA, BBA & BCA",
-                 "Earn a UGC-entitled online degree from NAAC A+ accredited REVA University, Bengaluru. Online MBA, MCA, BBA and BCA with free AI certifications.",
-                 "", home_jsonld())
+    marker = "<!-- generated FAQs: home_faqs() in build.py -->"
+    if marker not in body:
+        raise SystemExit(f"home.html is missing the marker {marker}")
+    body = body.replace(marker, faq_items(home_faqs()), 1)
+    title = "REVA University Online | UGC-Entitled Online MBA, MCA, BBA & BCA"
+    desc = " ".join(f"{names}: total fee {fee}, {m.lower()}, {cr} credits."
+                    for names, (fee, m, cr) in _grouped(lambda d: (d["fee"], d["duration"][0], _credits(d))))
+    desc += " UGC-entitled, REVA University."
+    return (head(title, desc, "", home_jsonld(title, desc, body))
             + "<body>\n" + SKIP_LINK + "\n" + chrome_top()
             + '\n<main id="main">\n' + body + cta_block() + "\n</main>\n" + footer())
 
@@ -893,11 +1074,14 @@ def not_found_page():
         for k, v in PROGRAMMES.items()
     )
     body = body.replace("{ARR}", ARR).replace("{links}", links)
-    return (head("Page not found | REVA University Online",
+    page = (head("Page not found | REVA University Online",
                  "The page you are looking for does not exist. Explore REVA University Online "
                  "programmes in business and computing.",
-                 "404.html", home_jsonld())
+                 "404.html", _graph(), noindex=True)
             + "<body>\n" + SKIP_LINK + "\n" + chrome_top() + body + footer())
+    # Served at whatever address was mistyped, so /a/b would look for /a/style.css.
+    # Root-absolute paths work at any depth. <base> would break the skip link.
+    return re.sub(r'\b(href|src|data-img)="(?![/#]|[a-z]+:)([^"]+)"', r'\1="/\2"', page)
 
 
 def holding_page():
