@@ -5,11 +5,11 @@
 const puppeteer = require('puppeteer-core');
 const path = require('path');
 
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8899';
 const OUT = process.env.OUT || '/tmp/shots';
 const PAGES = (process.env.PAGES || 'index.html,mba.html,mca.html,bba.html,bca.html,404.html').split(',');
-const WIDTHS = (process.env.WIDTHS || '320,360,390,430,768,1024,1280,1440,1920')
+const WIDTHS = (process.env.WIDTHS || '320,360,390,430,480,600,680,768,820,900,960,1024,1100,1280,1440,1920')
   .split(',').map(Number);
 
 (async () => {

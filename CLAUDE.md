@@ -34,7 +34,7 @@ publicly visible — only flipping that one flag does, and that is the CEO's cal
 ## Stack — read this before proposing any change
 - **Static HTML/CSS/JS. No framework. No `package.json` at the site level.**
 - **`build.py` is the source of truth for page structure.** Shared fragments
-  (side tabs, programmes mega menu, footer, enquiry form) and all programme
+  (header menus, footer, enquiry form) and all programme
   content live there. `home.html` is the home body.
 - `index.html`, `mba.html`, `mca.html`, `bba.html`, `bca.html` are **generated**.
   Editing them directly is a defect: the next `python3 build.py` overwrites it.
