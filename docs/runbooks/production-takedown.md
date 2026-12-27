@@ -82,13 +82,22 @@ curl -sS https://onlinereva.in/robots.txt     # must say Allow: /
 ```
 Expect the apex to return 200 and every other host to 301 to it.
 
-## Rollback of the restore
-If the site must come down again, re-run the takedown:
+## Correction — do NOT use `vercel domains remove`
+
+An earlier version of this runbook said `vercel domains rm` removes a domain's
+project assignment. **That was wrong.** `vercel domains remove` removes
+*ownership of the domain from the Vercel team*, and Vercel deliberately refuses
+to let an agent approve it with `--yes`. It was never run.
+
+The takedown is implemented in the build instead, which is safer and fully
+reversible: `APPROVED_FOR_PUBLIC = False` makes `vercel.json` route every path
+to `holding.html` and `robots.txt` disallow everything. Domains stay attached,
+DNS is untouched, and the real pages are still built and deployed — they are
+simply unreachable.
+
+## Taking it down again later
+Set `APPROVED_FOR_PUBLIC = False`, rebuild, push. Verify:
 ```bash
-for d in onlinereva.in onlinereva.com revaonline.in revaonlinemba.in revaonlinemba.com; do
-  vercel domains rm "$d" --yes
-done
+curl -sS https://onlinereva.in/mba.html | grep -c "not yet available"   # 1
 ```
-`vercel domains rm` removes the project assignment. The domain stays in the
-team account. Confirm this is what the command does before running it on a
-domain you cannot afford to lose.
+See `/golive` for the full procedure in both directions.
