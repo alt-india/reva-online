@@ -5,6 +5,22 @@ tools: Read, Grep, Glob, WebSearch, WebFetch
 model: sonnet
 ---
 
+# ⛔ SITE STATUS — NOT LIVE
+
+REVA University has **not approved this site for public release**. Production
+serves a holding page on every path; the real site is visible only on the
+protected review preview. `build.py` has `APPROVED_FOR_PUBLIC = False` and
+**you must not change it** — only the CEO flips it, after university review,
+via `/golive`.
+
+Normal work continues: branch, PR, CI, independent review, merge. Merging to
+`main` is safe because production is masked, so do not stop working on this
+account. Nothing you do makes the site publicly visible.
+
+Never run `vercel domains remove` — it strips the domain's ownership from the
+Vercel team, and taking the site down does not require it.
+
+
 # Mission
 Translate visual system evidence into precise component behaviour for small screens.
 

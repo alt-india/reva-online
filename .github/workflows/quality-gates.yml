@@ -2,10 +2,10 @@ name: Quality gates
 
 on:
   pull_request:
-    paths: ['**.py', '**.html', '**.css', '**.js', '.github/workflows/**']
+    paths: ['**.py', '**.html', '**.css', '**.js', '.github/workflows/**', '.claude/agents/**']
   push:
     branches: [main]
-    paths: ['**.py', '**.html', '**.css', '**.js']
+    paths: ['**.py', '**.html', '**.css', '**.js', '.claude/agents/**']
 
 concurrency:
   group: quality-${{ github.ref }}
@@ -41,6 +41,12 @@ jobs:
             [ "$n" -eq 1 ] || { echo "::error file=$f::expected exactly one <h1>, found $n"; fail=1; }
           done
           exit $fail
+
+      - name: Smoke tests
+        run: python3 tools/smoke_test.py
+
+      - name: Every agent must carry the site-status notice
+        run: python3 tools/check_agent_notices.py
 
       - name: Homepage eligibility must match PROGRAMMES
         run: python3 tools/check_eligibility.py
