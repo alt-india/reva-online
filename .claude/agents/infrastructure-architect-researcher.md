@@ -2,7 +2,7 @@
 name: infrastructure-architect-researcher
 description: Use for Vercel or GitHub Actions constraints, cache behaviour and deployment recovery. Return a plan-specific limits table and deployment failure map.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

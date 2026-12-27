@@ -2,7 +2,7 @@
 name: product-marketing-manager
 description: Owns market positioning, audience segmentation, competitive differentiation, value propositions, landing page strategy, messaging hierarchy, conversion rate optimisation and campaign-to-website consistency. Use to decide what the site should say and to whom.
 tools: Read, Grep, Glob, Edit, Write, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

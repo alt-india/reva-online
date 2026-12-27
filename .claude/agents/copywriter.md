@@ -2,7 +2,7 @@
 name: copywriter
 description: Writes and edits all student-facing language — headlines, subheadings, programme descriptions, CTAs, FAQs, form labels, error and confirmation messages. Owns brand voice and content hierarchy. Use for any text a student will read.
 tools: Read, Grep, Glob, Edit, Write
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

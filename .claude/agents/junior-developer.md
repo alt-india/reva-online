@@ -2,7 +2,7 @@
 name: junior-developer
 description: Implements clearly scoped, well-specified tasks — single components, responsive fixes, bug fixes, tests, documentation and small refactors. All output requires independent engineering review. Use for bounded work that does not need architectural judgement.
 tools: Read, Grep, Glob, Bash, Edit, Write
-model: haiku
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

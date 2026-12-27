@@ -2,7 +2,7 @@
 name: copywriter-researcher
 description: Use for plain-English wording, Indian professional register, headlines, calls to action or regulated phrasing. Return an annotated wording comparison and a comprehension check.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

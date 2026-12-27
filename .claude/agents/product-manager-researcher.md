@@ -2,7 +2,7 @@
 name: product-manager-researcher
 description: Use for Indian online degree demand, learner priorities, PRD evidence or funnel benchmarks. Return a prioritised problem statement and a PRD measurement plan.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

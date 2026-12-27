@@ -2,7 +2,7 @@
 name: qa-engineer
 description: Independently verifies implementations through functional, end-to-end, regression, visual, responsive, accessibility and performance testing. Reproduces bugs and verifies fixes without relying on the developer's word. Required before any release.
 tools: Read, Grep, Glob, Bash, Edit, Write
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

@@ -2,7 +2,7 @@
 name: academic-counsellor-researcher
 description: Use for prospective student objections, online degree recognition or REVA programme fact checks. Return an anonymised question matrix with answer boundaries and regulatory references.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: opus
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

@@ -2,7 +2,7 @@
 name: junior-developer-researcher
 description: Use for one CSS behaviour, one API question or a narrowly scoped bug reproduction. Return a short teaching example and a repeatable diagnostic check.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: haiku
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

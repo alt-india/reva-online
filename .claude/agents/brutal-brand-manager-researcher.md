@@ -2,7 +2,7 @@
 name: brutal-brand-manager-researcher
 description: Use for university brand distinctiveness, memorability or credibility reviews. Return a comparative teardown and a proposed blind recognition exercise.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

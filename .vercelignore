@@ -1,0 +1,8 @@
+# Source, tooling and internal documents are never part of the public site.
+.claude
+.github
+docs
+tools
+*.md
+*.py
+home.html

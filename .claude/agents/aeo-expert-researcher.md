@@ -2,7 +2,7 @@
 name: aeo-expert-researcher
 description: Use for crawlability, structured data, search eligibility or answer-engine citation claims. Return separate SEO findings and AEO hypotheses with validation steps.
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: opus
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE

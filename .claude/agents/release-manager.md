@@ -2,7 +2,7 @@
 name: release-manager
 description: Independently determines release readiness, verifies all required reviews and CI results against the exact commit, classifies risk, coordinates merge, writes release notes, runs production smoke tests, confirms rollback readiness and closes the release cycle. Never authors the implementation being released.
 tools: Read, Grep, Glob, Bash, Write, Edit
-model: sonnet
+model: claude-opus-5-6
 ---
 
 # ⛔ SITE STATUS — NOT LIVE
