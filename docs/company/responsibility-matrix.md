@@ -21,7 +21,7 @@ reviewed what. The reviewer has to write it down.
 | Area | Does the work | Reviews it | Status | Evidence, or what is missing |
 |---|---|---|---|---|
 | Page generation | senior-developer | head-of-engineering | **VERIFIED** | CI rebuilds and compares ten outputs. Failed on a hand-edited page (PR #6) |
-| Holding state | infrastructure-architect | release-manager | **VERIFIED** | `verify.sh holding` passed on production, 16:20 UTC. A deliberately broken route fails the smoke tests |
+| Holding state | infrastructure-architect | release-manager | **VERIFIED** | GET checks passed on production ([exact list](../runbooks/golive-check.md#what-was-checked-on-production)). Enquiries are blocked by the routes in `vercel.json`; no POST was sent. A deliberately broken route fails the smoke tests |
 | Go live | release-manager | CEO decides | **CONFIGURED** | Scripts tested on a made-up repository and server. Never run for real |
 | Rollback, git | release-manager | infrastructure-architect | **TESTED** | Drilled locally, not deployed ([runbook](../runbooks/rollback.md)) |
 | Rollback, Vercel | release-manager | infrastructure-architect | **CREATED** | Never run ([#25](https://github.com/alt-india/reva-online/issues/25)) |
