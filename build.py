@@ -116,6 +116,19 @@ def home_jsonld():
 # ------------------------------------------------------------------ head / chrome
 def head(title, desc, canonical, jsonld=None):
     sd = f'<script type="application/ld+json">{jsonld}</script>' if jsonld else ""
+    verify = (f'<meta name="google-site-verification" content="{SEARCH_CONSOLE_TOKEN}">'
+              if SEARCH_CONSOLE_TOKEN else "")
+    # Analytics is withheld entirely until the site is approved AND an id is set.
+    # An unapproved site should not be sending measurement traffic anywhere.
+    analytics = ""
+    if GA4_MEASUREMENT_ID and APPROVED_FOR_PUBLIC:
+        analytics = (
+            f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_MEASUREMENT_ID}"></script>'
+            '<script>window.dataLayer=window.dataLayer||[];'
+            'function gtag(){dataLayer.push(arguments);}'
+            "gtag('js',new Date());"
+            f"gtag('config','{GA4_MEASUREMENT_ID}',{{'anonymize_ip':true}});</script>"
+        )
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -130,6 +143,8 @@ def head(title, desc, canonical, jsonld=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>window.CONSENT_VERSION="{CONSENT_VERSION}";</script>
+{verify}{analytics}
 {sd}
 </head>
 '''
@@ -394,8 +409,16 @@ def footer():
           <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" placeholder="Your city"></div>
         <div class="field"><label for="startWhen">When would you like to start?</label>
           <select id="startWhen" name="start_when"><option value="">Select</option><option value="immediately">Immediately</option><option value="within_1_month">Within a month</option><option value="within_3_months">Within 3 months</option><option value="undecided">Not decided yet</option></select></div>
-        <label class="consent"><input type="checkbox" id="consent" required> I authorise REVA University and its official partner to contact me via call, SMS, email or WhatsApp.</label>
+        <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes" required> I authorise REVA University and its official partner to contact me via call, SMS, email or WhatsApp.</label>
         <button class="btn btn-red" type="submit">Submit {ARR}</button>
+      </div>
+      <div class="failed" id="failed" role="alert" hidden>
+        <div class="tick tick-warn">!</div>
+        <b>We could not submit that</b>
+        <span id="failedWhy">Something went wrong on our side. Your details are still in the form, so you can try again.</span>
+        <button type="submit" class="btn btn-red">Try again</button>
+        <a class="btn btn-line" id="failedCall" href="tel:+918951960141">Call an admissions counsellor</a>
+        <a class="btn btn-line" id="failedWa" href="#" target="_blank" rel="noopener">Message on WhatsApp</a>
       </div>
       <div class="ok" id="ok"><div class="tick">✓</div><b>Thank you!</b><span>Our admissions counsellor will call you shortly.</span><a class="btn btn-red wa" id="waBtn" href="https://wa.me/918951960141" target="_blank" rel="noopener">Chat with a counsellor on WhatsApp</a></div>
     </form>
@@ -772,6 +795,28 @@ def home_page():
 # domains without flipping it leaves the site live but deindexed.
 # ---------------------------------------------------------------------------
 APPROVED_FOR_PUBLIC = False
+
+# Bump when the consent wording changes, so stored consent can be traced to the
+# exact text the student agreed to rather than to whatever the site says today.
+CONSENT_VERSION = "2026-12-27.1"
+
+# ---------------------------------------------------------------------------
+# ANALYTICS
+#
+# Set GA4_MEASUREMENT_ID to the property's G-XXXXXXXXXX id. While it is empty no
+# analytics script is emitted at all, so the site ships clean and nothing is
+# loaded without a deliberate decision.
+#
+# SEARCH_CONSOLE_TOKEN holds the google-site-verification value, used only if
+# Search Console verification by meta tag is chosen over the DNS TXT method.
+#
+# Both are deliberately left empty here. Creating the GA4 property and the
+# Search Console property requires access to the Google account that owns them,
+# which this environment does not have. Everything downstream of the id -- the
+# snippet, the funnel events, the documentation -- is built and waiting.
+# ---------------------------------------------------------------------------
+GA4_MEASUREMENT_ID = ""
+SEARCH_CONSOLE_TOKEN = ""
 
 
 def robots_txt():

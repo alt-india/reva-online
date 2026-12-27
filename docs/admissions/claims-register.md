@@ -154,12 +154,11 @@ for trust while making a promise it cannot evidence.
 | S2 | "Free Gen AI certificate from Pearson" | `mba.html:150` | third-party partnership, unsourced | `VERIFIED` (official site, 2026-12-26) | [#7](https://github.com/alt-india/reva-online/issues/7) |
 | S3 | "Industry mentor paired with every learner for fortnightly conversations" | homepage benefits | operations — never confirmed | `VERIFIED` (official site, 2026-12-26) | — |
 | S4 | "FREE AI Certifications" stated three times | homepage | issuer, eligibility and exam fees all unstated | `VERIFIED` (official site, 2026-12-26) | — |
-| S5 | Imagery presented as real REVA students via alt text | hero `index.html:144`, library `index.html:343` | provenance not established — may be stock or generated | `VERIFIED` (official site, 2026-12-26) | — |
+| S5 | Imagery presented as real REVA students via alt text | hero, library | **CEO confirmation, 2026-12-27: these are real REVA students** | `VERIFIED` | [#18](https://github.com/alt-india/reva-online/issues/18) closed |
 
 S1 is not merely unsourced — it is **fixed**, so it cannot be true for four
-programmes simultaneously and permanently. S5 matters because the alt text
-asserts these are REVA's own students; if the images are stock, the alt text
-makes a false claim to screen-reader users specifically.
+programmes simultaneously and permanently. S5 is resolved: the CEO confirmed on 2026-12-27 that these are real REVA
+students, so the alt text is accurate, including for screen-reader users.
 
 ## Verification progress — 2026-12-26
 

@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>window.CONSENT_VERSION="2026-12-27.1";</script>
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOccupationalProgram","name":"Online MCA","educationalCredentialAwarded":"Master of Computer Applications (MCA)","educationalProgramMode":"online","provider":{"@type":"CollegeOrUniversity","name":"REVA University","url":"https://www.reva.edu.in/","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"}},"url":"https://onlinereva.in/mca.html","timeToComplete":"P24M","programPrerequisites":"Bachelor's Degree (Min. 50%)","offers":{"@type":"Offer","price":"140000","priceCurrency":"INR","category":"Total programme fee","url":"https://onlinereva.in/mca.html"}}</script>
 </head>
 <body data-prog="MCA">
@@ -442,8 +444,16 @@
           <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" placeholder="Your city"></div>
         <div class="field"><label for="startWhen">When would you like to start?</label>
           <select id="startWhen" name="start_when"><option value="">Select</option><option value="immediately">Immediately</option><option value="within_1_month">Within a month</option><option value="within_3_months">Within 3 months</option><option value="undecided">Not decided yet</option></select></div>
-        <label class="consent"><input type="checkbox" id="consent" required> I authorise REVA University and its official partner to contact me via call, SMS, email or WhatsApp.</label>
+        <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes" required> I authorise REVA University and its official partner to contact me via call, SMS, email or WhatsApp.</label>
         <button class="btn btn-red" type="submit">Submit <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="failed" id="failed" role="alert" hidden>
+        <div class="tick tick-warn">!</div>
+        <b>We could not submit that</b>
+        <span id="failedWhy">Something went wrong on our side. Your details are still in the form, so you can try again.</span>
+        <button type="submit" class="btn btn-red">Try again</button>
+        <a class="btn btn-line" id="failedCall" href="tel:+918951960141">Call an admissions counsellor</a>
+        <a class="btn btn-line" id="failedWa" href="#" target="_blank" rel="noopener">Message on WhatsApp</a>
       </div>
       <div class="ok" id="ok"><div class="tick">✓</div><b>Thank you!</b><span>Our admissions counsellor will call you shortly.</span><a class="btn btn-red wa" id="waBtn" href="https://wa.me/918951960141" target="_blank" rel="noopener">Chat with a counsellor on WhatsApp</a></div>
     </form>
