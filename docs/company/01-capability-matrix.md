@@ -1,5 +1,5 @@
 # Capability Matrix
-**Date:** 2026-12-26 · **Status:** verified by command output
+**Date:** 2026-12-26, domains, previews and browser tooling rows updated 2026-12-27 · **Status:** verified by command output
 
 Legend — **Available**: verified working. **Partial**: works with stated limits.
 **Unavailable**: verified absent. Evidence is the command or response that proved it.
@@ -12,15 +12,15 @@ Legend — **Available**: verified working. **Partial**: works with stated limit
 | GitHub Actions | Available | `actions/permissions` → `enabled:true, allowed_actions:all` | Free tier: unlimited minutes on **public** repos | Local execution | ₹0 |
 | Branch protection / rulesets | Available | `branches/main/protection` → 404 "not protected" (settable) | Not yet configured | Internal review gates | ₹0 |
 | Vercel deploys | Available | 7 Ready production deployments listed | **Hobby plan**; non-commercial terms | — | ₹0 |
-| Vercel preview deploys | Available | Git integration active on `main` | Previews need a PR branch; none exist yet | Local serve | ₹0 |
-| Vercel custom domains | Partial | 5 domains in team; `onlinereva.in` **not attached to project** | Root cause of the P0 | Vercel alias | ₹0 |
+| Vercel preview deploys | Available | Git integration active on `main` | Behind Vercel login | Local serve | ₹0 |
+| Vercel custom domains | Available | 5 domains in team; all six hosts answer, 2026-12-27 | The cause of the 26 December failure is not established | Vercel alias | ₹0 |
 | Codex CLI delegation | Available | `codex exec` write-mode test created and verified a file | Separate ChatGPT quota; approval policy must be set to `never`; stdin must be closed | Claude does the work | ₹0 (subscription) |
 | Claude Code subagents | Available | `Agent` tool present; `.claude/agents/` is the supported path | Nested delegation unsupported — researchers cannot spawn researchers | Chief of Staff coordinates both tiers directly | ₹0 |
 | Claude Code skills | Available | `.claude/skills/` is the supported project path | Must not shadow native commands | — | ₹0 |
 | `/loop` | Available | Listed in session skill roster | Consumes the same quota it monitors | Manual `/resume-work` | ₹0 |
 | `/goal` | **Unavailable** | Not in skill roster; not in `claude --help` | Not present in v2.1.358 in this configuration | Goal tracked in `docs/company/10-current-goal.md` + a GitHub milestone | ₹0 |
 | Claude Design integration | **Unavailable** | No Claude Design tool or MCP exposed in this session | Cannot create or sync design files | Version-controlled design specs + tokens in `docs/design/` | ₹0 |
-| Playwright / axe / Lighthouse | Partial | Not installed; npm registry reachable | Needs `npm install`; no `package.json` yet | Install as devDependencies (free, OSS) | ₹0 |
+| Browser checks | Available | Puppeteer in `tools/package.json`; `tools/visual_check.js` drives local Chrome | axe and Lighthouse are being added in #36 and #37 | Manual checks | ₹0 |
 | Python 3 | Available | `build.py` runs under Python 3 | — | — | ₹0 |
 | Web research | Available | `WebSearch` / `WebFetch` deferred tools present | Rate limits unknown | Manual source review | ₹0 |
 | Real-device testing | **Unavailable** | No device cloud; paid services excluded by policy | Emulation only | Browser emulation, **labelled as emulation** | ₹0 |

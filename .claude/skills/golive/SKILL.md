@@ -3,121 +3,124 @@ name: golive
 description: Make REVA Online publicly visible after university approval, and verify it. Also used in reverse to take the site back down. Use when the CEO says the site is approved and should go live.
 ---
 
-# /golive — publish the approved site
+# /golive: publish the approved site, or take it down
 
-One instruction, nothing lost. The site content is always built and deployed;
-only its public visibility is switched.
+**Only the CEO decides this.** Do not start until the CEO has said, in this
+conversation or on the GitHub issue, that the university has approved the site
+and it should go live. Approval of a design, a preview or a merge is not that.
 
 ## How the switch works
-`build.py` carries `APPROVED_FOR_PUBLIC`. While it is `False`:
-- `robots.txt` disallows everything
-- `vercel.json` routes **every** path to `holding.html`, so no page is reachable
-  even by direct URL. `routes` is used rather than `rewrites` because routes are
-  evaluated before the filesystem — a rewrite would be bypassed by the very
-  static files it is meant to mask.
-- `/api/` is excluded, so the lead function needs no reconfiguring on restore
+`build.py` has one line, `APPROVED_FOR_PUBLIC`. Changing it and rebuilding
+changes three files.
 
-The real pages are still built and deployed throughout. **Nothing is deleted and
-nothing needs rebuilding.** The domains stay attached to the project and DNS is
-never touched, so there is no propagation delay either way.
+| | `False`, held | `True`, public |
+|---|---|---|
+| `vercel.json` | Sends every path except `/robots.txt` to `holding.html` | **Deleted**. Do not add one back: it could change URLs that search engines know |
+| `robots.txt` | Disallows everything | Allows everything and names the sitemap |
+| `/api/lead` | Masked. No enquiry can be sent | Works |
+| Analytics | Never emitted | Emitted only if `GA4_MEASUREMENT_ID` is set |
 
-## To go live
+The real pages are deployed in both states. Vercel deploys `main` when it changes.
+Domains stay attached and DNS is never touched.
+
+## Before going live
+- [ ] The CEO's go-live instruction is recorded on a GitHub issue.
+- [ ] No open `ceo:hold` or `ceo:cancel`.
+- [ ] Open P1 issues are fixed, or the CEO has accepted them by name:
+      `gh issue list --label priority:P1 --state open`
+- [ ] The full SHA of the preview commit the university approved is recorded on that
+      issue. It is the `review` commit that was on the preview when they looked at it.
+- [ ] Someone who can open the lead spreadsheet is available. Our tests never send
+      an enquiry, so the first real one is the first proof that delivery works.
+
+## Go live
+Run one step at a time. **If any command fails, stop and report it.** Do not
+work around a failed check.
+
+**1. Prepare the change.** This needs a clean checkout. It makes one local commit
+on a new branch from the latest `main`. It stops unless the contents of every file the
+site is built from or serves, `build.py` included, are identical to the approved commit.
 ```bash
 cd ~/Projects/reva-online
-git checkout main && git pull
-sed -i '' 's/^APPROVED_FOR_PUBLIC = False/APPROVED_FOR_PUBLIC = True/' build.py
-python3 build.py        # must print: state: PUBLIC
-git add -A && git commit -m "Approved for public release"
-git push origin main
+.claude/skills/golive/prepare.sh public <approved-preview-sha>
 ```
+If it reports a difference, `main` is not what was approved. Do not edit around it:
+get the current preview approved, or take the extra change out of `main`.
 
-## Then verify — do not skip this
-
-Deployment takes a moment to propagate. **Poll rather than concluding from one
-request** — a single stale response is not evidence of failure.
-
-### Reachability
+**2. Open a pull request.**
 ```bash
-for d in onlinereva.in www.onlinereva.in onlinereva.com revaonline.in \
-         revaonlinemba.in revaonlinemba.com; do
-  printf "%-24s " "$d"
-  curl -sS -L -m 20 -o /dev/null -w "HTTP %{http_code} -> %{url_effective}\n" "https://$d"
-done
+git push -u origin HEAD
+gh pr create --base main --title "Approved for public release" \
+  --body "CEO instruction: <link>. Approved preview: <approved-preview-sha>."
 ```
-Expect the apex to return 200 and every other host to 301 to it.
 
-### Nothing left in holding state
+**3. Get it reviewed** by someone who did not prepare it. They read the whole diff,
+check the approved SHA against the CEO's issue, and record the commit SHA they
+reviewed on the pull request. Ask everyone to stop merging to `main` until step 5 is done.
+
+**4. Merge. This puts the site live.**
 ```bash
-for p in / /index.html /mba.html /mca.html /bba.html /bca.html; do
-  printf "%-14s " "$p"
-  curl -sS -L -m 20 "https://onlinereva.in$p" | grep -q "not yet available" \
-    && echo "STILL HOLDING - go-live incomplete" || echo "live"
-done
+.claude/skills/golive/merge.sh public <pr-number> <reviewed-sha> <approved-preview-sha>
 ```
+It waits for the checks, then merges only if `static-checks`, `verify-generated-output`
+and `Vercel` passed, there is no open `ceo:hold` or `ceo:cancel`, `main` has not moved,
+and the reviewed commit is the approved site. GitHub cannot lock `main` during a merge,
+so it then compares the merged result too, and prints the exact merge SHA. **Exit code 3 means the merge may already be
+live and is not confirmed:** look at once, and take the site down if anything unapproved
+is public.
 
-### SEO and AEO — nothing may regress
-The site was deliberately deindexed while unapproved, so going live has to
-restore every discoverability signal. Check all of them:
-
+**5. Verify production**, using the merge SHA that step 4 printed. Never look it up
+from `main`: by then `main` may hold something newer that nobody approved.
 ```bash
-# 1. robots.txt must allow and must advertise the sitemap
-curl -sS https://onlinereva.in/robots.txt
-
-# 2. sitemap must be reachable, valid, and list all five canonical URLs
-curl -sS https://onlinereva.in/sitemap.xml | grep -c '<loc>'     # expect 5
-curl -sS https://onlinereva.in/sitemap.xml | python3 -c \
-  "import sys,xml.etree.ElementTree as E; E.parse(sys.stdin.buffer); print('sitemap parses')"
-
-# 3. canonical on every page, pointing at the apex
-for p in "" mba.html mca.html bba.html bca.html; do
-  printf "%-10s " "/$p"
-  curl -sS "https://onlinereva.in/$p" | grep -o '<link rel="canonical"[^>]*>' | head -1
-done
-
-# 4. structured data present and valid on every page
-for p in "" mba.html mca.html bba.html bca.html; do
-  printf "%-10s " "/$p"
-  curl -sS "https://onlinereva.in/$p" | python3 -c "
-import sys,re,json
-m=re.search(r'<script type=\"application/ld\+json\">(.*?)</script>', sys.stdin.read(), re.S)
-print(json.loads(m.group(1))['@type'] if m else 'MISSING')"
-done
-
-# 5. vercel.json must be ABSENT, matching the pre-takedown state
-ls vercel.json 2>/dev/null && echo "WARNING: vercel.json present - may alter URL handling"
+.claude/skills/golive/verify.sh public <merge-sha>
+gh workflow run uptime.yml                          # then read the run
 ```
+`verify.sh` sends only GET requests and tries for about five minutes. It passes only if
+every page, the sitemap, `style.css`, `main.js` and the share images are byte-for-byte
+the files in `<merge-sha>`, canonical URLs are right, a missing page returns 404, a GET to the
+enquiry function is refused with 405, and the other five hosts redirect to `onlinereva.in`.
 
-**Why item 5 matters.** There was no `vercel.json` before the takedown. Emitting
-one on go-live with `cleanUrls` or `trailingSlash` settings would change URL
-canonicalisation against what search engines have already crawled, which is
-exactly the kind of silent regression that costs rankings. `build.py` therefore
-deletes the file entirely when approved rather than writing a "sensible"
-default. Do not add one back without understanding this.
+It refuses to run without the SHA, and stops if `main` is anything else at the start or
+after any round of checks.
 
-### Expect a re-crawl delay
-While unapproved, `robots.txt` served `Disallow: /` and the holding page carried
-`noindex`. Search engines that crawled during that window will have dropped the
-pages. Going live restores the signals but **does not instantly restore
-indexation** — re-crawling takes days to weeks. This is recoverable and
-expected; it is not a bug, and nobody should be told rankings were lost. If
-Search Console access exists, request indexing for the five URLs to speed it up.
+It cannot see which deployment is serving. Check that separately: in Vercel, the
+**Production Deployment** tile must show the same `<merge-sha>`.
+**Say the site is live only if `verify.sh` prints `VERIFIED` and the commit matches.**
 
-## To take it back down
-Same thing in reverse — set `APPROVED_FOR_PUBLIC = False`, rebuild, push, then
-confirm every path serves the holding page:
+**6. Look at it.** Open the homepage and each programme page on a phone. Open the
+enquiry form and close it. Do not submit it.
+
+### If verification fails
+- `main` is not the merge SHA: something landed after the merge and may be live. **Do not
+  rerun with the newer SHA.** Run `git diff <merge-sha> origin/main`. If it touches anything
+  outside `docs`, `.claude`, `.github`, `tools` or `.md` files, take the site down. If not,
+  the newer SHA may be used once someone else has read that diff and recorded it on the
+  pull request.
+- Holding page still showing: check the Production Deployment tile. If the project was
+  rolled back earlier, new merges do not reach the domains. See
+  [rollback](../../../docs/runbooks/rollback.md).
+- Wrong or broken pages are public: take the site down, below, then investigate.
+
+### Afterwards
+- `CLAUDE.md` and the notice in all 32 agent files still say the site is not live.
+  Correct them in a normal pull request, with `tools/check_agent_notices.py`.
+- Search engines were told to stay away while the site was held. Returning to
+  results can take days or weeks. If Search Console is set up, request indexing.
+- Record the release in `docs/releases/`: UTC time, commit, checks and gaps.
+
+## Take it down
+The same steps with `holding`, which needs no approved SHA:
 ```bash
-curl -sS https://onlinereva.in/mba.html | grep -c "not yet available"   # 1
+.claude/skills/golive/prepare.sh holding                                # step 1
+.claude/skills/golive/merge.sh holding <pr-number> <reviewed-sha>       # step 4
+.claude/skills/golive/verify.sh holding                                 # step 5
 ```
+In an emergency the CEO's instruction is enough to start and review can be brief,
+but the checks and the verification still apply. For anything faster, see
+[production takedown](../../../docs/runbooks/production-takedown.md).
 
-## Do not do these
-- **Never run `vercel domains remove`.** It removes the domain's ownership from
-  the Vercel team, not just its project assignment. Vercel deliberately blocks
-  agents from approving it. Taking the site down does not require it.
-- Do not detach domains or change DNS. The switch is the whole mechanism.
-- Do not flip the switch without the CEO saying the university has approved.
-
-## Check before going live
-Open issues tagged `priority:P1` should be resolved or consciously accepted
-first — `gh issue list --label "priority:P1" --state open`. Going live with a
-known Level A accessibility failure in front of a university is a choice, not an
-accident; make it deliberately.
+## Never
+- Run `vercel domains remove`, detach a domain or change DNS. The first removes the
+  domain from the team, and none of them is needed.
+- Push straight to `main`, or use `git add -A` on a checkout you have not checked.
+- Send a test enquiry to production.

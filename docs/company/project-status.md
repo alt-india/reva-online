@@ -1,65 +1,52 @@
-# Project Status
-**Last updated:** 2026-12-26 by chief-of-staff (bootstrap session)
-**Keep this current as work proceeds, not at the end** — a session can stop at
-its usage limit without warning.
+# Project status
 
-> GitHub Issues are authoritative. If this file and the tracker disagree, the
-> tracker is right and this file is stale. Fix it.
+**Updated:** 2026-12-27, 16:25 UTC, by chief-of-staff. `main` is at `c2e2d75`.
+GitHub Issues win if they disagree with this file.
 
-## Current objective
-**M2 — First verified delivery** (due 2026-12-28 16:00). Website rework by the
-CEO's deadline of 2026-12-28 16:00.
-
-## Health
-**Production is up.** `https://onlinereva.in` and `www` both return HTTP 200 and
-serve byte-identical content to `main`. One P0 incident occurred during
-bootstrap and is resolved with an unestablished root cause; an automated uptime
-check now runs every six hours.
-
-## Shipped and production-verified
-| What | PR | Evidence |
-|---|---|---|
-| `build.py` no longer destroys live form features | [#4](https://github.com/alt-india/reva-online/pull/4) → `bd5b693` | Production hash matches `main`; all six preserved features confirmed live |
-| CI quality gates and build integrity | `d4a27e1` | Negative test proved the gate fails on a hand-edited page in 7s |
-| Uptime monitoring | `d4a27e1` | [Run passing](https://github.com/alt-india/reva-online/actions/runs/51926028954) |
-| 32-agent organisation and governance | `77ce675` | All 32 validated; **delegation PROVEN** via `claude -p` spawned session |
-| Consent fix, canonicals, robots.txt, sitemap.xml | [#10](https://github.com/alt-india/reva-online/pull/10) → `8bcc4fb` | All four verified live on production |
+## Where we are
+- **The site is not public.** The university has not approved it. `onlinereva.in` serves the
+  holding page on every path [we checked](../runbooks/golive-check.md#what-was-checked-on-production)
+  except `/robots.txt`. The routing configuration also blocks enquiries.
+- **The full site is on the review preview**, behind Vercel login. The preview is behind
+  `main` and has none of today's workstream changes yet.
+- **Current goal:** a preview ready to show the university by 07:00 IST on 28 December. See
+  [current goal](10-current-goal.md).
 
 ## In flight
-Nothing is mid-implementation. No branch holds uncommitted work.
+WS1 to WS9, issues #32 to #40, each on a `ws/` branch in `~/Projects/reva-worktrees/`. None is
+merged. WS10 and WS12 are merged. Who does what is in the
+[responsibility matrix](responsibility-matrix.md).
 
-## Open and prioritised
-| # | Issue | Priority | Blocked on |
-|---|---|---|---|
-| [#5](https://github.com/alt-india/reva-online/issues/5) | Unsourced "2.4x salary uplift" claim live on homepage | P1 | **CEO decision** — does a source exist? |
-| [#3](https://github.com/alt-india/reva-online/issues/3) | Live lead endpoint exposed in public repo | P2 | Confirming where current leads are delivered before any change |
-| [#2](https://github.com/alt-india/reva-online/issues/2) | Domain 404 incident | P0, resolved | Root cause not established; monitoring in place |
+## Finished since the last update
+| What | Where |
+|---|---|
+| Enquiries go through our own function | PR #11 |
+| Structured data, and corrected MBA and MCA eligibility | PR #13 |
+| Phone layout, accessibility and image loading passes | PR #14, #26, #30 |
+| Takedown, holding page and launch switch | PR #19, #20, #21 |
+| 404 page | PR #27 |
+| Honest failure message on the form; analytics code | PR #29 |
+| Browser checks at nine widths | PR #43 |
+| CI that covers both launch states; enquiries masked while held | PR #45 |
 
-## Known gaps, not yet issues
-- `robots.txt` and `sitemap.xml` both 404 in production.
-- No canonical URLs on any of the five pages.
-- No analytics of any kind — we have **zero** real user data. Every performance
-  or conversion figure would be fabricated; none has been produced.
-- Fee figures do not state whether they are total or per-year, or what is extra.
-- No test framework, linter or type checking installed.
-- Deployments are CLI pushes, not reproducible Git-integration builds.
+## Needs the CEO
+1. **Go live**, once the university approves. Nobody else decides this.
+2. **Questions for the university** ([#31](https://github.com/alt-india/reva-online/issues/31)):
+   instalments, extra charges, refunds, class times, start dates, and the partner's name.
+   The consent text covers contact by that partner, whom the site does not name.
+3. **The 75% seats figure** is the same on all four pages. The official MBA page shows it,
+   so it is allowed, but it does not change. Keep it or not?
+4. **Vercel Hobby is for non-commercial use.** Settle this before going live
+   ([ADR 0005](../decisions/0005-free-tiers-only.md)).
+5. **The old Google script address is still in public git history**
+   ([ADR 0004](../decisions/0004-lead-proxy.md)). Its owner should decide whether to change it.
+6. **A GA4 ID**, if we want visitor numbers ([setup](../metrics/analytics-setup.md)).
+7. **Branch protection on `main`.** Free on a public repository. Without it, nothing stops a
+   merge or push with failing checks, and that includes the launch switch.
 
-## Blockers requiring the CEO
-1. **Issue #5** — is there a real source for the 2.4x salary claim? If not it
-   must come down. Positioning decision, explicitly not routine.
-2. **GitHub Projects** — the token lacks `project` scope. Run
-   `gh auth refresh -h github.com -s project,read:project` and enter the code.
-   Until then, Issues + labels + milestones are the tracker.
-3. **Vercel Hobby is non-commercial.** If REVA Online is commercial, this is a
-   terms risk. Free alternatives permitting commercial use: Cloudflare Pages,
-   GitHub Pages.
-4. **Session restart** required before any of the 32 agents can be invoked.
-
-## NEXT STEP
-**Content verification is closed.** The CEO designated `online.reva.edu.in` as
-the single source of truth; its content is taken as given and is not to be
-fact-checked or queried. Fees are confirmed as total programme fees:
-₹1,40,000 MBA/MCA, ₹1,30,000 BBA/BCA.
-
-Remaining work is engineering and design, not research. Next: structured data
-for the programme pages, then the mobile experience pass.
+## Not proven
+- That an enquiry reaches the Google script through our function.
+- That Vercel rollback works here.
+- How the site behaves on a real phone. All checks so far are emulated.
+- What caused the domain failure on 26 December.
+- Any visitor or conversion number. We have none.
