@@ -56,7 +56,7 @@ instrumented to find where students drop:
 | `enquiry_invalid` | validation blocks submission, with the field that failed | **Where the form loses people.** The highest-value signal here |
 | `enquiry_failed` | delivery did not confirm | Are we losing enquiries to errors? |
 | `whatsapp_click` | the WhatsApp counsellor CTA is used | Do students prefer chat to a call? |
-| `menu_open` | a mega-menu panel opens, with the panel name | What are people looking for that they cannot find? |
+| `menu_open` | a header menu opens, with the panel name | What are people looking for that they cannot find? |
 
 `enquiry_invalid` matters most. A student who tries to submit and is bounced by
 a validation rule is someone who *wanted* to enquire and could not. That is a

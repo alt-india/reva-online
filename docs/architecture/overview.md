@@ -47,15 +47,16 @@ changes the switch on `main`: see [`/golive`](../../.claude/skills/golive/SKILL.
    a ten-second limit. Logs hold method, status and reason, never personal data.
 
 **Limits**
-- Success means the script accepted the request. It does not prove a row was saved.
+- A reply that reads as a failure, in JSON or plain text, is reported to the visitor as a
+  failure. Any other accepted reply counts as success, which does not prove a row was saved.
 - Real delivery through this path has never been tested, because that would create a real enquiry.
-- The function does not check consent yet. That and stricter success checks are in
-  [#34](https://github.com/alt-india/reva-online/issues/34).
+- An enquiry without consent is refused by the function as well as by the form.
 
 ## Checks
 CI runs on every pull request and on pushes to `main` and `review`: rebuild and compare
 all ten outputs, build both launch states, smoke tests, offline API tests, eligibility,
 structured data, secret scan. A six-hourly job checks that production serves the page it should.
-Browser checks (`tools/visual_check.js`) run by hand.
+A browser job checks sideways scrolling, accessibility and the enquiry form. Lighthouse
+(`tools/lighthouse_check.js`) is run by hand.
 
 GitHub does not enforce any of this, because `main` has no branch protection.

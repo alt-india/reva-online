@@ -31,8 +31,6 @@ const WIDTHS = (process.env.WIDTHS || '320,360,390,430,480,600,680,768,820,900,9
           if (cs.display === 'none' || cs.visibility === 'hidden') return;
           // Elements deliberately parked off-canvas (slide-out nav, skip link).
           if (el.closest('.modal, .skip-link')) return;
-          // Decorative glow and the logo marquee are meant to run past the edge.
-          if (el.closest('.track, .glow')) return;
           // Content inside a horizontal scroller is reachable by scrolling it.
           // overflow:hidden is not excused: that is how real clipping hides.
           for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
