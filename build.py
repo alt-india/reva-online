@@ -846,10 +846,23 @@ def vercel_config():
     """
     import json as _json
     if APPROVED_FOR_PUBLIC:
-        cfg = {"cleanUrls": False, "trailingSlash": False}
+        # Return None so the caller deletes vercel.json entirely. There was no
+        # vercel.json before the takedown, so emitting one with cleanUrls or
+        # trailingSlash settings would change URL canonicalisation against what
+        # search engines have already crawled. Going live must restore the exact
+        # prior behaviour, not an approximation of it.
+        return None
+    if False:
+        cfg = {}
     else:
         cfg = {
             "routes": [
+                # robots.txt must stay readable: the holding page carries a
+                # noindex meta tag, but a crawler that cannot fetch robots.txt
+                # gets no directive at all. Belt and braces while unapproved.
+                {"src": "/robots.txt", "dest": "/robots.txt"},
+                # The lead function keeps working so it needs no reconfiguring
+                # on restore. It receives nothing while no page is reachable.
                 {"src": "/api/(.*)", "dest": "/api/$1"},
                 {"src": "/(.*)", "dest": "/holding.html"},
             ]
@@ -864,7 +877,11 @@ if __name__ == "__main__":
     (ROOT / "robots.txt").write_text(robots_txt())
     (ROOT / "sitemap.xml").write_text(sitemap_xml())
     (ROOT / "holding.html").write_text(holding_page())
-    (ROOT / "vercel.json").write_text(vercel_config())
+    _vc = vercel_config()
+    if _vc is None:
+        (ROOT / "vercel.json").unlink(missing_ok=True)
+    else:
+        (ROOT / "vercel.json").write_text(_vc)
     state = "PUBLIC" if APPROVED_FOR_PUBLIC else "HOLDING (not publicly visible)"
     print("built:", "index.html", *[f"{k}.html" for k in PROGRAMMES],
           "robots.txt", "sitemap.xml", "holding.html", "vercel.json")

@@ -32,20 +32,75 @@ git push origin main
 ```
 
 ## Then verify — do not skip this
+
+Deployment takes a moment to propagate. **Poll rather than concluding from one
+request** — a single stale response is not evidence of failure.
+
+### Reachability
 ```bash
 for d in onlinereva.in www.onlinereva.in onlinereva.com revaonline.in \
          revaonlinemba.in revaonlinemba.com; do
   printf "%-24s " "$d"
   curl -sS -L -m 20 -o /dev/null -w "HTTP %{http_code} -> %{url_effective}\n" "https://$d"
 done
-curl -sS https://onlinereva.in/robots.txt          # must say Allow: /
-curl -sS https://onlinereva.in/ | grep -c holding  # must be 0
-curl -sS -o /dev/null -w "%{http_code}\n" https://onlinereva.in/mba.html   # 200
 ```
-Expect: apex 200, every other host 301 to it, no holding page anywhere.
+Expect the apex to return 200 and every other host to 301 to it.
 
-Deployment takes a moment to propagate. Poll rather than concluding from one
-request — a single stale response is not evidence of failure.
+### Nothing left in holding state
+```bash
+for p in / /index.html /mba.html /mca.html /bba.html /bca.html; do
+  printf "%-14s " "$p"
+  curl -sS -L -m 20 "https://onlinereva.in$p" | grep -q "not yet available" \
+    && echo "STILL HOLDING - go-live incomplete" || echo "live"
+done
+```
+
+### SEO and AEO — nothing may regress
+The site was deliberately deindexed while unapproved, so going live has to
+restore every discoverability signal. Check all of them:
+
+```bash
+# 1. robots.txt must allow and must advertise the sitemap
+curl -sS https://onlinereva.in/robots.txt
+
+# 2. sitemap must be reachable, valid, and list all five canonical URLs
+curl -sS https://onlinereva.in/sitemap.xml | grep -c '<loc>'     # expect 5
+curl -sS https://onlinereva.in/sitemap.xml | python3 -c \
+  "import sys,xml.etree.ElementTree as E; E.parse(sys.stdin.buffer); print('sitemap parses')"
+
+# 3. canonical on every page, pointing at the apex
+for p in "" mba.html mca.html bba.html bca.html; do
+  printf "%-10s " "/$p"
+  curl -sS "https://onlinereva.in/$p" | grep -o '<link rel="canonical"[^>]*>' | head -1
+done
+
+# 4. structured data present and valid on every page
+for p in "" mba.html mca.html bba.html bca.html; do
+  printf "%-10s " "/$p"
+  curl -sS "https://onlinereva.in/$p" | python3 -c "
+import sys,re,json
+m=re.search(r'<script type=\"application/ld\+json\">(.*?)</script>', sys.stdin.read(), re.S)
+print(json.loads(m.group(1))['@type'] if m else 'MISSING')"
+done
+
+# 5. vercel.json must be ABSENT, matching the pre-takedown state
+ls vercel.json 2>/dev/null && echo "WARNING: vercel.json present - may alter URL handling"
+```
+
+**Why item 5 matters.** There was no `vercel.json` before the takedown. Emitting
+one on go-live with `cleanUrls` or `trailingSlash` settings would change URL
+canonicalisation against what search engines have already crawled, which is
+exactly the kind of silent regression that costs rankings. `build.py` therefore
+deletes the file entirely when approved rather than writing a "sensible"
+default. Do not add one back without understanding this.
+
+### Expect a re-crawl delay
+While unapproved, `robots.txt` served `Disallow: /` and the holding page carried
+`noindex`. Search engines that crawled during that window will have dropped the
+pages. Going live restores the signals but **does not instantly restore
+indexation** — re-crawling takes days to weeks. This is recoverable and
+expected; it is not a bug, and nobody should be told rankings were lost. If
+Search Console access exists, request indexing for the five URLs to speed it up.
 
 ## To take it back down
 Same thing in reverse — set `APPROVED_FOR_PUBLIC = False`, rebuild, push, then
