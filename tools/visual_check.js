@@ -62,8 +62,31 @@ const WIDTHS = (process.env.WIDTHS || '320,360,390,430,480,600,680,768,820,900,9
       await page.close();
     }
   }
+  // Every banner fills the window, at the same height on every page. 640px is the
+  // floor in style.css, for windows too short to fit the words.
+  const BANNERS = [[320, 568], [360, 640], [390, 664], [390, 844], [430, 932], [768, 1024], [901, 640],
+    [1024, 768], [1280, 640], [1366, 640], [1440, 800], [1440, 900], [1920, 1080]];
+  for (const [w, h] of BANNERS) {
+    const want = Math.max(h, 640);
+    for (const pg of ['index', 'mba', 'mca', 'bba', 'bca'].filter(p => PAGES.includes(`${p}.html`))) {
+      const page = await browser.newPage();
+      await page.setViewport({ width: w, height: h, deviceScaleFactor: 1 });
+      await page.goto(`${BASE}/${pg}.html`, { waitUntil: 'networkidle2', timeout: 30000 });
+      const got = await page.evaluate(() => {
+        // On one column the duration and fee strip follows the banner.
+        const first = document.querySelector('.p-hero-first');
+        const el = first && first.getClientRects().length ? first : document.querySelector('.hero,.p-hero');
+        const cta = el.querySelector('.hero-ctas .btn').getBoundingClientRect();
+        return { height: Math.round(el.getBoundingClientRect().height), cta: Math.round(cta.bottom) };
+      });
+      const ok = Math.abs(got.height - want) <= 1 && got.cta <= h;
+      if (!ok) failures++;
+      console.log(`${ok ? 'PASS' : 'FAIL'} ${pg}.html banner @${w}x${h}  height=${got.height} want=${want} applyNowBottom=${got.cta}`);
+      await page.close();
+    }
+  }
   await browser.close();
   if (shots.length) console.log('\nscreenshots:\n  ' + shots.join('\n  '));
-  console.log(`\n${failures === 0 ? 'No horizontal overflow at any tested width.' : failures + ' viewport(s) overflow.'}`);
+  console.log(`\n${failures === 0 ? 'No horizontal overflow at any tested width, and every banner fills the screen.' : failures + ' check(s) failed.'}`);
   process.exit(failures ? 1 : 0);
 })().catch(e => { console.error('ERROR', e.message); process.exit(2); });
