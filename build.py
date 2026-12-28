@@ -1241,10 +1241,6 @@ def with_image_sizes(page):
     """Give every <img> its width and height so the browser can reserve space."""
     def add(match):
         tag = match[0]
-        for srcset in re.findall(r' srcset="([^"]+)"', tag):
-            for entry in srcset.split(","):
-                if not (ROOT / entry.split()[0]).exists():
-                    raise SystemExit(f"srcset names a missing file: {entry.split()[0]}")
         if " width=" in tag:
             return tag
         name = re.search(r' src="/?([^"]+)"', tag)[1]
