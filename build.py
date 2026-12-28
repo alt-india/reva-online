@@ -741,6 +741,9 @@ def programme_page(key, d):
             f'<a href="#{s}">{e(n)}</a>' for s, n, _, _ in MBA_SPECS) + '</div></div></div>'
     chip = f'<span class="spec-chip">{e(d["spec_chip"])}</span>' if d.get("spec_chip") else ""
     full_name = d["title"].replace(f" ({code})", "")
+    # A phone takes one of the smaller portraits: this is the largest thing on its first screen.
+    portrait = d["student"].removesuffix(".webp")
+    srcset = f'{portrait}-640.webp 640w, {portrait}-800.webp 800w, {portrait}.webp {IMG_SIZES[d["student"]][0]}w'
     # main.js rewrites #specTitle when an MBA specialisation is chosen.
     spec_id = ' id="specTitle"' if key == "mba" else ""
     title_html = (f'<h1>Online {code} <span{spec_id}>'
@@ -787,7 +790,7 @@ def programme_page(key, d):
       </div>
     </div>
     <div class="p-hero-visual">
-      <img src="{d["student"]}" alt="{d["student_alt"]}" fetchpriority="high">
+      <img src="{d["student"]}" srcset="{srcset}" sizes="(max-width:900px) min(88vw,440px), min(42vw,max(292px,calc(69vh - 165px)))" alt="{d["student_alt"]}" fetchpriority="high">
     </div>
     </div>
     <div class="facts-bar">
