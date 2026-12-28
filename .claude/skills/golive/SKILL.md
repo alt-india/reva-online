@@ -31,6 +31,7 @@ Vercel project under Settings, Domains, in this order so that there is never a l
 2. `onlinereva.in`, `www.onlinereva.in`, `onlinereva.com`, `revaonlinemba.in` and
    `revaonlinemba.com`: redirect to `revaonline.in`.
 
+The old redirect is sent with `max-age=0, must-revalidate`, so browsers do not keep it.
 `www.revaonline.in` already redirects to `revaonline.in`. Until this is done, `verify.sh` fails
 and `merge.sh public` stops. To check the holding page meanwhile:
 `BASE_URL=https://onlinereva.in .claude/skills/golive/verify.sh holding`
@@ -91,7 +92,7 @@ gh workflow run uptime.yml                          # then read the run
 `verify.sh` sends only GET requests and tries for about five minutes. It passes only if
 every page, the sitemap, `style.css`, `main.js` and the share images are byte-for-byte
 the files in `<merge-sha>`, canonical URLs are right, a missing page returns 404, a GET to the
-enquiry function is refused with 405, and the other five hosts redirect to `revaonline.in`.
+enquiry function is refused with 405, and the other six hosts redirect to `revaonline.in`.
 
 It refuses to run without the SHA, and stops if `main` is anything else at the start or
 after any round of checks.

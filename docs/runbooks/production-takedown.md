@@ -46,6 +46,7 @@ From any checkout. It compares with `origin/main`:
 ```bash
 .claude/skills/golive/verify.sh holding
 ```
+Until `revaonline.in` is the main domain in Vercel, put `BASE_URL=https://onlinereva.in` in front.
 
 ---
 
