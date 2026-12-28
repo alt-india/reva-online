@@ -1,6 +1,6 @@
 # Project status
 
-**Updated:** 2026-12-28, by chief-of-staff, with the CEO's content changes (issue #49).
+**Updated:** 2026-12-28, by chief-of-staff, with the full-screen banners (issue #51).
 GitHub Issues win if they disagree with this file.
 
 ## Where we are
@@ -18,6 +18,7 @@ Nothing. WS1 to WS12 are merged. New work starts from the university's comments.
 | What | Where |
 |---|---|
 | Student Corner and Resources menus, three hero items and the footer partner line removed; `revaonline.in` set as the site's address | Issue #49 |
+| Banners on the homepage and four programme pages fill the screen at one height; phones get smaller portraits | Issue #51, PR #52 |
 | All photographs replaced with the CEO's high-resolution set | Issue #47 |
 | Homepage and four programme pages redesigned; form, copy, search, accessibility and speed work; documentation | PR #46 |
 | Browser checks in CI: overflow, accessibility and the enquiry form | PR #46 |
