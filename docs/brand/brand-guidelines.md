@@ -13,7 +13,7 @@ Help someone decide, honestly and quickly, whether a REVA online degree suits th
 Use these before inventing anything new.
 
 1. **The knot** from the logo.
-2. **The students.** The CEO has confirmed that the people pictured are real REVA students. Their photographs stay.
+2. **The people.** All photographs were replaced on 28 December 2026 with the set the CEO supplied (issue #47). The CEO confirmed the people in the earlier set were REVA students; that has not been confirmed for this set, so do not call them REVA students in copy or alt text.
 3. **The full curriculum**, semester by semester with credits.
 4. **Fees stated openly**, without asking for a phone number first.
 5. **Red, near-black and cream.**
@@ -52,6 +52,8 @@ Red `#E22A27`, ink `#121212`, cream `#F8F6F5`, white. Values and contrast limits
 - Any text in the picture must read correctly. Check for mirrored images and invented book titles or slogans.
 - Alt text describes what is visible. Do not name anyone, or give them a job or result.
 - A new photograph of a person needs their written consent, and a record of where it came from.
+- Current set: supplied by the CEO in a shared Drive folder, 28 December 2026. Consent and usage rights are not recorded yet.
+- Keep the supplied resolution. Do not shrink or recompress a photograph without checking it on a high-density screen. The homepage portrait has a second, 800px file for phones, because the full one makes the page miss its load-time target.
 
 ## Icons and decoration
 Use an icon only when it helps someone find or recognise something, such as an admission step. It must match its label. No circles, blobs, rings or corner shapes.
