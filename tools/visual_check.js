@@ -76,12 +76,19 @@ const WIDTHS = (process.env.WIDTHS || '320,360,390,430,480,600,680,768,820,900,9
         // On one column the duration and fee strip follows the banner.
         const first = document.querySelector('.p-hero-first');
         const el = first && first.getClientRects().length ? first : document.querySelector('.hero,.p-hero');
-        const cta = el.querySelector('.hero-ctas .btn').getBoundingClientRect();
-        return { height: Math.round(el.getBoundingClientRect().height), cta: Math.round(cta.bottom) };
+        const btn = el.querySelector('.hero-ctas .btn');
+        const cta = btn.getBoundingClientRect();
+        // What is painted at the button's corners: catches it being clipped or covered.
+        const seen = [[cta.left + 6, cta.top + 6], [cta.right - 6, cta.bottom - 6]]
+          .every(([x, y]) => btn.contains(document.elementFromPoint(x, y)));
+        const box = el.getBoundingClientRect();
+        const words = [...el.querySelectorAll('.hero-copy, .p-hero-copy, .p-hero-more')]
+          .every(c => c.getBoundingClientRect().bottom <= box.bottom + 1);
+        return { height: Math.round(box.height), cta: Math.round(cta.bottom), seen, words };
       });
-      const ok = Math.abs(got.height - want) <= 1 && got.cta <= h;
+      const ok = Math.abs(got.height - want) <= 1 && got.seen && got.words;
       if (!ok) failures++;
-      console.log(`${ok ? 'PASS' : 'FAIL'} ${pg}.html banner @${w}x${h}  height=${got.height} want=${want} applyNowBottom=${got.cta}`);
+      console.log(`${ok ? 'PASS' : 'FAIL'} ${pg}.html banner @${w}x${h}  height=${got.height} want=${want} applyNowBottom=${got.cta} applyNowVisible=${got.seen} wordsInside=${got.words}`);
       await page.close();
     }
   }
