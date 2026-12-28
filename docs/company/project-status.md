@@ -1,6 +1,6 @@
 # Project status
 
-**Updated:** 2026-12-28, by chief-of-staff, with the new photographs (issue #47).
+**Updated:** 2026-12-28, by chief-of-staff, with the CEO's content changes (issue #49).
 GitHub Issues win if they disagree with this file.
 
 ## Where we are
@@ -17,6 +17,7 @@ Nothing. WS1 to WS12 are merged. New work starts from the university's comments.
 ## Finished since the last update
 | What | Where |
 |---|---|
+| Student Corner and Resources menus, three hero items and the footer partner line removed; `revaonline.in` set as the site's address | Issue #49 |
 | All photographs replaced with the CEO's high-resolution set | Issue #47 |
 | Homepage and four programme pages redesigned; form, copy, search, accessibility and speed work; documentation | PR #46 |
 | Browser checks in CI: overflow, accessibility and the enquiry form | PR #46 |
@@ -30,7 +31,9 @@ Nothing. WS1 to WS12 are merged. New work starts from the university's comments.
 | CI that covers both launch states; enquiries masked while held | PR #45 |
 
 ## Needs the CEO
-1. **Go live**, once the university approves. Nobody else decides this.
+1. **Go live**, once the university approves. Nobody else decides this. Before that, Vercel must
+   [make `revaonline.in` the main domain](../../.claude/skills/golive/SKILL.md#the-domain). It still
+   redirects to `onlinereva.in`.
 2. **Questions for the university** ([#31](https://github.com/alt-india/reva-online/issues/31)):
    instalments, extra charges, refunds, class times, start dates, and the partner's name.
    The consent text covers contact by that partner, whom the site does not name.

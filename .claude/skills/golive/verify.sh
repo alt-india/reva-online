@@ -11,7 +11,7 @@ set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh" || exit 1
 
 want=${1:-}
-prod=https://onlinereva.in
+prod=https://revaonline.in
 base=${BASE_URL:-$prod}        # BASE_URL is for testing this script only
 tries=${TRIES:-20}; pause=${PAUSE:-15}
 case "$want $#" in
@@ -87,7 +87,7 @@ round() {
     get /api/lead 405   # a GET is refused before anything is read or sent
   fi
   if [ "$base" = "$prod" ]; then
-    for d in www.onlinereva.in onlinereva.com revaonline.in revaonlinemba.in revaonlinemba.com; do redirect "$d"; done
+    for d in www.revaonline.in onlinereva.in www.onlinereva.in onlinereva.com revaonlinemba.in revaonlinemba.com; do redirect "$d"; done
   fi
   return $failed
 }

@@ -15,7 +15,7 @@ documentation — is built.
 
 ### 1. GA4 Measurement ID
 At <https://analytics.google.com> → Admin → Create property → add a **Web** data
-stream for `https://onlinereva.in`. Copy the Measurement ID, which looks like
+stream for `https://revaonline.in`. Copy the Measurement ID, which looks like
 `G-XXXXXXXXXX`, and paste it here:
 
 ```python
@@ -27,7 +27,7 @@ GA4_MEASUREMENT_ID = "G-XXXXXXXXXX"
 At <https://search.google.com/search-console> → Add property.
 
 **Preferred: Domain property** (covers every subdomain and both protocols).
-It needs one DNS TXT record on `onlinereva.in`. DNS is at Hostinger
+It needs one DNS TXT record on `revaonline.in`. DNS is at Hostinger
 (`dns-parking.com` nameservers), not GoDaddy — that was checked.
 
 **Alternative: URL-prefix property** verified by meta tag. Paste the token:
@@ -36,7 +36,7 @@ It needs one DNS TXT record on `onlinereva.in`. DNS is at Hostinger
 SEARCH_CONSOLE_TOKEN = "<the google-site-verification value>"
 ```
 
-Then submit `https://onlinereva.in/sitemap.xml` in Search Console.
+Then submit `https://revaonline.in/sitemap.xml` in Search Console.
 
 ## Two safety gates built in
 1. **Nothing is emitted while `GA4_MEASUREMENT_ID` is empty.** The site ships

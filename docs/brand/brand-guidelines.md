@@ -79,8 +79,7 @@ Keep these four apart. Mixing them is the quickest way to lose a careful reader.
 
 ## Waiting on the CEO or the university
 1. The heading "Recognised & accredited by", which sits above rankings and a membership.
-2. Who the "Official Partner of REVA University" in the footer is.
+2. Who "its official partner" in the enquiry form's consent line is.
 3. Whether to keep "75% Seats Filled", which is the same on all four programmes.
-4. The basis of the 2.4x salary figure on the homepage.
 
-All four are explained in the [full-site critique](critiques/2026-12-27-full-site.md).
+All three are explained in the [full-site critique](critiques/2026-12-27-full-site.md).

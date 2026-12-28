@@ -24,9 +24,12 @@ advertising points at these domains.
 
 The review preview is separate, and is behind Vercel login.
 
+These are the redirects on 2026-12-28. The site will go live on `revaonline.in`, so they are to be
+reversed first: see [the domain](../../.claude/skills/golive/SKILL.md#the-domain).
+
 ## Restore, or take down again
 Follow [`/golive`](../../.claude/skills/golive/SKILL.md). It covers both directions,
-and it is the only procedure. **No domain step is needed.**
+and it is the only procedure. Taking the site down needs no domain step. Going live needs one, once.
 
 ## Taking it down faster
 If the go-live commit is still the latest production deployment, Vercel's Instant
@@ -43,6 +46,7 @@ From any checkout. It compares with `origin/main`:
 ```bash
 .claude/skills/golive/verify.sh holding
 ```
+Until `revaonline.in` is the main domain in Vercel, put `BASE_URL=https://onlinereva.in` in front.
 
 ---
 

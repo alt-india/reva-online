@@ -37,7 +37,7 @@ agents share the `alt-india` identity and are not separate authenticated reviewe
 
 ## After merge — Stage 9, not optional
 ```bash
-curl -sS -L -o /tmp/prod.html -w "HTTP %{http_code}\n" https://onlinereva.in
+curl -sS -L -o /tmp/prod.html -w "HTTP %{http_code}\n" https://revaonline.in
 shasum -a 256 /tmp/prod.html index.html   # should match
 ```
 Verify the changed functionality live, with safe non-destructive checks only.

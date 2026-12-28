@@ -5,6 +5,10 @@
 **The steps match the code. They have not been run for real.**
 Check again if `build.py`, the workflows or `api/lead.js` change.
 
+**Since then:** on 2026-12-28 the go-live domain became `revaonline.in` (issue #49). This page
+records the check as it was run, when the main domain was `onlinereva.in`. The domain step is in
+[`/golive`](../../.claude/skills/golive/SKILL.md#the-domain).
+
 | Step says | What the code does | Match |
 |---|---|---|
 | One line controls visibility | One `APPROVED_FOR_PUBLIC` in `build.py`, now `False` | Yes |

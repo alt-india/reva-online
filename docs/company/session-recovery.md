@@ -27,7 +27,7 @@ Never merge while either is present on the issue or its PR.
 gh issue list --state open --limit 30
 gh pr list --state open
 gh run list --limit 5
-curl -sS -o /dev/null -w "production: %{http_code}\n" -L https://onlinereva.in
+curl -sS -o /dev/null -w "production: %{http_code}\n" -L https://revaonline.in
 ```
 GitHub Issues are authoritative. If `project-status.md` and the issue tracker
 disagree, **the tracker is right** and the status file is stale — fix it.
