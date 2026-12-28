@@ -31,7 +31,7 @@ Vercel builds nothing. Plus Jakarta Sans is self-hosted in two WOFF2 files, so p
 | | `main` | `review` |
 |---|---|---|
 | `APPROVED_FOR_PUBLIC` | `False` | `True` |
-| Deployed to | `onlinereva.in` | Preview, behind Vercel login |
+| Deployed to | `onlinereva.in` now, [`revaonline.in`](../../.claude/skills/golive/SKILL.md#the-domain) at go-live | Preview, behind Vercel login |
 | Visitors see | Holding page on every path except `/robots.txt` | The full site |
 
 `main` is merged into `review` to refresh the preview, never the other way round. Going live

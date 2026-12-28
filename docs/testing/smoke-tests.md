@@ -17,7 +17,7 @@ The same rules apply to `index.html`, `mba.html`, `mca.html`, `bba.html`, `bca.h
 - Exactly one JSON-LD script with valid JSON. Objects at any depth must omit `aggregateRating`, `review`, `award`, `ratingValue` and `reviewCount`.
 - One each of main, nav and header, plus a `.skip-link` anchor pointing to an existing ID.
 - Every image has an alt attribute, including empty alt for decorative images. At most two images may omit lazy loading. Each must have high fetch priority or the `knot` class.
-- Internal href and src paths resolve to files. Relative paths, root paths and links to onlinereva.in or its www host are local. Directories use index.html. Query strings and fragments do not affect file lookup.
+- Internal href and src paths resolve to files. Relative paths, root paths and links to revaonline.in or its www host are local. Directories use index.html. Query strings and fragments do not affect file lookup.
 - The `#lead` form contains a named, initially unchecked `#consent` checkbox and both response panels, `#failed` and `#ok`.
 - The literal host `script.google.com` is absent from the six HTML sources.
 

@@ -15,7 +15,7 @@ gh issue list --state open --limit 30 --json number,title,labels,milestone
 gh pr list --state open --json number,title,statusCheckRollup
 gh run list --limit 5
 gh issue list --label "ceo:hold" --state open
-curl -sS -o /dev/null -w "production: %{http_code}\n" -L https://onlinereva.in
+curl -sS -o /dev/null -w "production: %{http_code}\n" -L https://revaonline.in
 cat docs/company/project-status.md
 ```
 

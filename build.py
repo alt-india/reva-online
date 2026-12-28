@@ -13,7 +13,7 @@ from pathlib import Path
 from electives import electives_section
 
 ROOT = Path(__file__).parent
-SITE = "https://onlinereva.in/"
+SITE = "https://revaonline.in/"
 ARR = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'
 CHEVRON = '<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>'
 
@@ -348,18 +348,12 @@ def programmes_panel(current=""):
 SKIP_LINK = ('<a class="skip-link" href="#main">Skip to main content</a>')
 
 
-# (panel id, label, links). "#enquire" opens the enquiry form; "R/" is a page on
-# the official site, which opens in a new tab.
+# (panel id, label, links). "#enquire" opens the enquiry form.
 MENU = [
     ("admissions", "Admissions", [("Admission Process", "/#admissions"), ("Eligibility", "/#programmes"),
                                   ("Apply Now", "#enquire")]),
     ("about", "About", [("About REVA Online", "/#why"), ("Recognition &amp; Accreditation", "/#top"),
                         ("AI Certifications", "/#certifications")]),
-    ("student", "Student Corner", [("LMS Access", "R/student-corner"), ("Academic Calendar", "R/academic-calendar"),
-                                   ("Examinations", "R/examinations"), ("Grievance Redressal", "R/grievance-redressal"),
-                                   ("Referral Policy", "R/explore-referal-policy")]),
-    ("resources", "Resources", [("Blogs", "R/blog"), ("News", "R/news"), ("Mandatory Disclosures", "R/mandatory-disclosures"),
-                                ("Privacy Policy", "R/privacy-policy"), ("Terms &amp; Conditions", "R/terms-conditions")]),
     ("contact", "Support", [("Talk to a counsellor", "#enquire"), ("Help &amp; FAQs", "/#faq"),
                             ("Call +91 89519 60141", "tel:+918951960141")]),
 ]
@@ -378,7 +372,7 @@ def chrome_top(current=""):
     def link(t, h):
         if h == "#enquire":
             return f'<button type="button" class="js-enquire">{t}</button>'
-        return official(h[2:], t) if h.startswith("R/") else f'<a href="{h}">{t}</a>'
+        return f'<a href="{h}">{t}</a>'
 
     items = [top("programmes", "Programmes", f'<div class="container degs">{programmes_panel(current)}\n        </div>', "wide")]
     for panel, label, links in MENU:
@@ -470,7 +464,6 @@ def footer():
       <li>{official("terms-conditions", "Terms &amp; Conditions")}</li>
       <li>{official("mandatory-disclosures", "Mandatory Disclosures")}</li>
     </ul>
-    <span><b>Official Partner of REVA University</b></span>
   </div>
 </footer>
 

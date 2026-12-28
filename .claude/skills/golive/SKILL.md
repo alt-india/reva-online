@@ -23,6 +23,19 @@ changes three files.
 The real pages are deployed in both states. Vercel deploys `main` when it changes.
 Domains stay attached and DNS is never touched.
 
+## The domain
+The site goes live on `revaonline.in` (CEO, 2026-12-28, issue #49). On that date Vercel still
+redirected it to `onlinereva.in`. This has to be reversed once, before going live, in the
+Vercel project under Settings, Domains, in this order so that there is never a loop:
+1. `revaonline.in`: serve production, no redirect.
+2. `onlinereva.in`, `www.onlinereva.in`, `onlinereva.com`, `revaonlinemba.in` and
+   `revaonlinemba.com`: redirect to `revaonline.in`.
+
+The old redirect is sent with `max-age=0, must-revalidate`, so browsers do not keep it.
+`www.revaonline.in` already redirects to `revaonline.in`. Until this is done, `verify.sh` fails
+and `merge.sh public` stops. To check the holding page meanwhile:
+`BASE_URL=https://onlinereva.in .claude/skills/golive/verify.sh holding`
+
 ## Before going live
 - [ ] The CEO's go-live instruction is recorded on a GitHub issue.
 - [ ] No open `ceo:hold` or `ceo:cancel`.
@@ -30,6 +43,7 @@ Domains stay attached and DNS is never touched.
       `gh issue list --label priority:P1 --state open`
 - [ ] The full SHA of the preview commit the university approved is recorded on that
       issue. It is the `review` commit that was on the preview when they looked at it.
+- [ ] `revaonline.in` is the main domain: `.claude/skills/golive/verify.sh holding` prints `VERIFIED`.
 - [ ] Someone who can open the lead spreadsheet is available. Our tests never send
       an enquiry, so the first real one is the first proof that delivery works.
 
@@ -78,7 +92,7 @@ gh workflow run uptime.yml                          # then read the run
 `verify.sh` sends only GET requests and tries for about five minutes. It passes only if
 every page, the sitemap, `style.css`, `main.js` and the share images are byte-for-byte
 the files in `<merge-sha>`, canonical URLs are right, a missing page returns 404, a GET to the
-enquiry function is refused with 405, and the other five hosts redirect to `onlinereva.in`.
+enquiry function is refused with 405, and the other six hosts redirect to `revaonline.in`.
 
 It refuses to run without the SHA, and stops if `main` is anything else at the start or
 after any round of checks.

@@ -29,7 +29,7 @@ gh issue list --state open --limit 30
 gh pr list --state open
 gh run list --limit 5
 git status && git log --oneline -8
-curl -sS -o /dev/null -w "production: %{http_code}\n" -L https://onlinereva.in
+curl -sS -o /dev/null -w "production: %{http_code}\n" -L https://revaonline.in
 ```
 **GitHub Issues are authoritative.** If the status file disagrees, the tracker is
 right — correct the file before continuing.

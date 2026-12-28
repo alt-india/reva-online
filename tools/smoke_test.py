@@ -17,7 +17,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 PAGES = ("index.html", "mba.html", "mca.html", "bba.html", "bca.html", "404.html")
 FORBIDDEN = {"aggregateRating", "review", "award", "ratingValue", "reviewCount"}
 ROOT = Path.cwd()
-SITE = "https://onlinereva.in/"
+SITE = "https://revaonline.in/"
 OUTPUTS = PAGES + ("holding.html", "robots.txt", "sitemap.xml", "vercel.json")
 SPECIALISATIONS = ("finance-business-analytics", "finance-human-resource",
                    "finance-international-business", "finance-marketing",
@@ -215,9 +215,9 @@ def check_builds(check):
 
 def resolves(name, link):
     try:
-        url = urlsplit(urljoin("https://onlinereva.in/" + name, link))
+        url = urlsplit(urljoin("https://revaonline.in/" + name, link))
         if url.scheme not in ("http", "https") or url.hostname not in (
-            "onlinereva.in", "www.onlinereva.in"
+            "revaonline.in", "www.revaonline.in"
         ):
             return True  # External or non-file URL.
         path = (ROOT / unquote(url.path).lstrip("/")).resolve()

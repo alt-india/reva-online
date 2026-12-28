@@ -444,7 +444,7 @@ $('#lead').addEventListener('submit', async e => {
 
   const wa = $('#waBtn');
   if (wa) {
-    if (linkable) wa.href = waHref('I just submitted an enquiry on onlinereva.in');
+    if (linkable) wa.href = waHref('I just submitted an enquiry on revaonline.in');
     if (!wa.dataset.tracked) {
       wa.dataset.tracked = '1';
       wa.addEventListener('click', () => track('whatsapp_click', { from: 'success' }));
@@ -479,7 +479,7 @@ $('#lead').addEventListener('submit', async e => {
       }
     }
     const fwa = $('#failedWa');
-    if (fwa && linkable) fwa.href = waHref('I tried to enquire on onlinereva.in but the form did not go through');
+    if (fwa && linkable) fwa.href = waHref('I tried to enquire on revaonline.in but the form did not go through');
     if (!changed) showResult('failed');
     track('enquiry_failed', { status: lastStatus || 0, programme: data.programme || 'unspecified' });
     return;   // the form stays filled in, so nothing the student typed is lost

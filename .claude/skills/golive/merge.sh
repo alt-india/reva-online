@@ -34,6 +34,9 @@ switch_is "$reviewed" "$flag" || die "$reviewed is not in the $1 state"
 if [ "$1" = public ]; then
   approved_preview "$approved"
   same_site "$approved" "$reviewed" || die "the reviewed commit is not the site that was approved"
+  # The canonical domain must serve the site itself, or every page would point at a redirect.
+  code=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' https://revaonline.in/) || die "could not reach revaonline.in"
+  [ "$code" = 200 ] || die "revaonline.in returned $code, expected 200. Make it the main domain in Vercel first (SKILL.md)"
 fi
 [ "$(git rev-parse "$reviewed^")" = "$(git rev-parse origin/main)" ] ||
   die "main has moved, or this is not one commit on top of it. Start again from prepare.sh"

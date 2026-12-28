@@ -31,7 +31,7 @@ jobs:
             echo "| URL | Status |"
             echo "|---|---|"
           } > /tmp/report.md
-          for u in https://onlinereva.in https://www.onlinereva.in; do
+          for u in https://revaonline.in https://www.revaonline.in; do
             if code=$(curl -sS -L --proto '=https' -m 30 -o /tmp/home.html -w "%{http_code}" "$u") &&
                [ "$code" = 200 ] &&
                python3 tools/smoke_test.py --uptime /tmp/home.html; then

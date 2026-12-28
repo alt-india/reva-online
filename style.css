@@ -313,7 +313,6 @@ footer li a:hover,footer li button:hover{color:var(--red)}
 .f-bottom{margin-top:56px;border-top:1px solid var(--line);padding:22px 0 26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
 .f-bottom ul{display:flex;flex-wrap:wrap;gap:0 24px}
 .f-bottom{align-items:center}
-.f-bottom b{color:var(--ink);font-weight:600}
 
 .m-bar{display:none}
 

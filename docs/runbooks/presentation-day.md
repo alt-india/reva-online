@@ -37,7 +37,7 @@ On the preview link, on the laptop that will present and on a real phone:
 - [ ] The enquiry form opens and closes. **Not submitted.**
 - [ ] Fees, eligibility and duration match `online.reva.edu.in` on each programme page.
 - [ ] A made-up address shows our "This page does not exist" page.
-- [ ] `https://onlinereva.in` still shows the holding page.
+- [ ] `https://revaonline.in` still shows the holding page.
 
 ## 3. The presenter, 30 minutes before
 - [ ] Logged in to Vercel in the browser being used, and the link opens. Test after a restart.
