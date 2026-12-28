@@ -64,7 +64,7 @@ text for this strip names the wrong bodies for several logos, so it is not a sou
 | I2 | "two decades of academic rigour" | Removed 2026-12-27: it contradicts I3 on the same page | [Home](https://online.reva.edu.in/) "Who we are" | `DISPUTED` against I3, not used |
 | I3 | Established 2012 | Homepage hero | [Home](https://online.reva.edu.in/) hero | `VERIFIED` |
 | I4 | Postal address, Rukmini Knowledge Park | Footer | [Home](https://online.reva.edu.in/) footer | `VERIFIED` |
-| I5 | Photographs show REVA students | Image descriptions | CEO, 2026-12-27 (issue #18) | `CEO` |
+| I5 | Photographs show REVA students | Not claimed anywhere on the site. The CEO confirmed it for the earlier photographs only (issue #18); all were replaced on 2026-12-28 (issue #47) | None for the current set | `UNVERIFIED`, not used |
 
 ## Fees and payment
 

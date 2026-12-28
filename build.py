@@ -411,7 +411,7 @@ def cta_block():
           <a href="#" class="btn btn-line-w js-enquire">Talk to a counsellor</a>
         </div>
       </div>
-      <div class="cta-img"><img src="footerApplication.webp" alt="REVA students collaborating in the library" loading="lazy"></div>
+      <div class="cta-img"><img src="footerApplication.webp" alt="Three friends standing together outdoors under a tree" loading="lazy"></div>
     </div>
   </div>
 </section>'''
@@ -595,7 +595,7 @@ PROGRAMMES = {
  "mca": dict(
     code="MCA", title="Master of Computer Applications (MCA)", meta_title="Online MCA | REVA University Online",
     desc="A two-year online MCA covering programming, databases, cloud computing, artificial intelligence and machine learning, with a major project in the final semester.",
-    student="mca_reva_student.webp", microsoft=True,
+    student="mca_reva_student.webp", student_alt="Smiling man in glasses holding a tablet", microsoft=True,
     duration=("24 Months", "4 Sem"), elig=("Bachelor's Degree", "(Min. 50%)"), fee="₹1,40,000",
     about_h='What you study <em>in the MCA</em>', about_img="about-mca.webp",
     about=["Advanced Programming & Development", "Cloud Computing & AI Technologies", "Artificial Intelligence & Machine Learning",
@@ -622,7 +622,7 @@ PROGRAMMES = {
  "mba": dict(
     code="MBA", title="Master of Business Administration", meta_title="Online MBA | REVA University Online",
     desc="A two-year online MBA for working professionals. You take two specialisations, chosen from six pairs across finance, marketing, HR, operations, analytics and international business.",
-    student="mba_reva_student.webp", microsoft=False,
+    student="mba_reva_student.webp", student_alt="Smiling man in a navy suit holding a laptop", microsoft=False,
     duration=("24 Months", "4 Sem"), elig=("Bachelor's Degree", ""), fee="₹1,40,000",
     about_h='What you study <em>in the MBA</em>', about_img="about-mba.webp",
     about=["Management Principles & Organizational Behaviour", "Strategic Management", "Marketing & Human Resource Management",
@@ -648,9 +648,9 @@ PROGRAMMES = {
  "bba": dict(
     code="BBA", title="Bachelor of Business Administration", meta_title="Online BBA – Finance and Banking | REVA University Online",
     desc="A three-year online BBA in Finance and Banking, covering accounting, economics, marketing and business law alongside banking courses.",
-    student="bba_reva_student.webp", microsoft=False, spec_chip="BBA – Finance and Banking",
+    student="bba_reva_student.webp", student_alt="Smiling young man holding a notebook", microsoft=False, spec_chip="BBA – Finance and Banking",
     duration=("36 Months", "6 Sem"), elig=("10+2", "/ equivalent qualification"), fee="₹1,30,000",
-    about_h='What you study <em>in the BBA</em>', about_img="about-bba-finance.webp",
+    about_h='What you study <em>in the BBA</em>', about_img="about-bba.webp",
     about=["Banking Management", "International Banking Operations", "Corporate Banking", "Banking Technology & Operations", "Investment Banking", "Banking Regulation & Risk Management"],
     curr_intro="Six semesters. Banking and finance specialisation courses start in Semester 3 and continue to Semester 6.",
     sems=[
@@ -676,7 +676,7 @@ PROGRAMMES = {
  "bca": dict(
     code="BCA", title="Bachelor of Computer Applications (BCA)", meta_title="Online BCA | REVA University Online",
     desc="A three-year online BCA covering programming, databases, web and mobile development, cloud computing and machine learning, with a major project in the final semester.",
-    student="bca_reva_student.webp", microsoft=True,
+    student="bca_reva_student.webp", student_alt="Smiling young woman holding a laptop", microsoft=True,
     duration=("36 Months", "6 Sem"), elig=("10+2", "/ Equivalent"), fee="₹1,30,000",
     about_h='What you study <em>in the BCA</em>', about_img="about-bca.webp",
     about=["Advanced Programming & Development", "Artificial Intelligence & Machine Learning", "Cloud Computing & Distributed Systems",
@@ -803,7 +803,7 @@ def programme_page(key, d):
       {specs}
     </div>
     <div class="p-hero-visual">
-      <img src="{d["student"]}" alt="REVA University Online {code} student" fetchpriority="high">
+      <img src="{d["student"]}" alt="{d["student_alt"]}" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -1136,17 +1136,15 @@ def vercel_config():
 # files, so the build gives the same bytes with or without the images present.
 # When the image is present the build checks it against this table.
 IMG_SIZES = {
-    "about-bba-finance.webp": (360, 222),
-    "about-bba.webp": (494, 324),
-    "about-bca.webp": (494, 324),
-    "about-mba.webp": (494, 324),
-    "about-mca.webp": (494, 324),
-    "admission-featured.webp": (566, 308),
+    "about-bba.webp": (1482, 972),
+    "about-bca.webp": (1482, 972),
+    "about-mba.webp": (1482, 972),
+    "about-mca.webp": (1482, 972),
     "AI_Digital_Skills_icon.png": (22, 22),
     "Banking-Case.svg": (20, 24),
     "Banner-logo-gradint.webp": (655, 664),
-    "bba_reva_student.webp": (514, 612),
-    "bca_reva_student.webp": (512, 611),
+    "bba_reva_student.webp": (1034, 1500),
+    "bca_reva_student.webp": (1023, 1500),
     "Business_Professional_Skills_icon.png": (22, 20),
     "calling.svg": (20, 20),
     "Career-Support.svg": (38, 38),
@@ -1164,7 +1162,7 @@ IMG_SIZES = {
     "facebook.svg": (12, 19),
     "Fee-Payment.svg": (28, 26),
     "Flexible-Learning.svg": (38, 38),
-    "footerApplication.webp": (503, 403),
+    "footerApplication.webp": (1500, 1202),
     "global-ler.svg": (27, 27),
     "Industry-Aligned-Curriculum.svg": (29, 34),
     "instagram.svg": (15, 15),
@@ -1175,20 +1173,22 @@ IMG_SIZES = {
     "Learn-5.svg": (23, 20),
     "Learn-6.svg": (19, 18),
     "Learn-7.svg": (20, 25),
-    "learning-bba-1.webp": (653, 402),
-    "learning-bba-2.webp": (555, 402),
-    "learning-bca-1.webp": (653, 402),
-    "learning-bca-2.webp": (555, 402),
-    "learning-mba-1.webp": (653, 402),
-    "learning-mba-2.webp": (555, 402),
-    "learning-mca-1.webp": (653, 402),
-    "learning-mca-2.webp": (555, 402),
+    "bba-home.webp": (1200, 600),
+    "bca-home.webp": (1200, 600),
+    "mba-home.webp": (1500, 1215),
+    "learning-bba-1.webp": (1500, 923),
+    "learning-bba-2.webp": (1500, 1086),
+    "learning-bca-1.webp": (1500, 923),
+    "learning-bca-2.webp": (1500, 1086),
+    "learning-mba-1.webp": (1500, 923),
+    "learning-mba-2.webp": (1500, 1086),
+    "learning-mca-1.webp": (1500, 923),
+    "learning-mca-2.webp": (1500, 1086),
     "linkden.svg": (16, 15),
     "location.svg": (20, 20),
     "mail.svg": (20, 20),
-    "mba_reva_student.webp": (457, 578),
-    "MCA2.webp": (388, 241),
-    "mca_reva_student.webp": (481, 576),
+    "mba_reva_student.webp": (1040, 1500),
+    "mca_reva_student.webp": (965, 1500),
     "medal.svg": (18, 26),
     "mentorship2.svg": (27, 22),
     "microsoft-logo.png": (240, 78),
@@ -1198,7 +1198,6 @@ IMG_SIZES = {
     "PMI.svg": (160, 74),
     "PrimeSol.svg": (160, 74),
     "Registration.svg": (26, 27),
-    "resource-featured.webp": (560, 315),
     "reva-certificates11.webp": (235, 186),
     "reva-certificates12.webp": (384, 260),
     "reva-certificates13.webp": (608, 260),
@@ -1211,10 +1210,8 @@ IMG_SIZES = {
     "reva-certificates8.svg": (68, 70),
     "reva-logo-white.svg": (234, 57),
     "Reva-logo.svg": (287, 37),
-    "REVA-University-student.webp": (613, 749),
-    "REVA_about_new.webp": (561, 256),
-    "student-corner-featured.webp": (560, 315),
-    "support-featured.webp": (560, 316),
+    "REVA-University-student.webp": (1058, 1500),
+    "REVA_about_new.webp": (1500, 684),
     "Upload.svg": (23, 28),
     "Verification.svg": (23, 28),
     "youtube.svg": (19, 15),

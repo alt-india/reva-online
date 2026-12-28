@@ -147,7 +147,7 @@ section>.container{position:relative;z-index:1}
 .hero-meta div:not(:last-child) small{white-space:nowrap}
 .hero-visual{position:relative;align-self:end;display:flex}
 .hero-visual::before{content:"";position:absolute;inset:-6% -34% 0 -34%;background:radial-gradient(ellipse 50% 50% at 46% 56%,rgba(226,42,39,.4),rgba(140,25,22,.18) 52%,transparent)}
-.hero-visual img.student{position:relative;width:min(520px,100%);height:auto}
+.hero-visual img.student{position:relative;width:min(450px,100%);height:auto}
 
 /* ---------- logo bands ---------- */
 .logo-band{padding:44px 0 48px;background:#fff;border-bottom:1px solid var(--line)}
@@ -459,7 +459,7 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
 .cchip i{display:block;font-style:normal;font-size:11px;color:rgba(255,255,255,.55)}
 .certs-row .or{font-size:13px;color:rgba(255,255,255,.55)}
 .p-hero-visual{position:relative;display:flex;justify-content:center}
-.p-hero-visual img{position:relative;z-index:2;width:min(470px,100%);filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
+.p-hero-visual img{position:relative;z-index:2;width:min(410px,100%);filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
 .p-hero-visual .dot{z-index:1}
 .facts-bar{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr 1.3fr 1fr;padding:30px 0 34px;border-top:1px solid rgba(255,255,255,.16)}
 .facts-bar>div{padding:0 28px;border-left:1px solid rgba(255,255,255,.14)}
@@ -479,7 +479,6 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
 .about-grid .spec-list{margin:26px 0 30px}
 .about-img{border-radius:var(--r-lg);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
 .about-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
-body[data-prog="BBA"] .about-img img{object-position:left center}
 .curr{margin-top:36px}
 .sem{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;transition:border-color .25s,box-shadow .25s}
 .sem:first-child{border-top:1px solid var(--line)}
@@ -525,6 +524,7 @@ body[data-prog="BBA"] .about-img img{object-position:left center}
 .learn2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
 .learn2 .li{border-radius:var(--r-lg);overflow:hidden;background:#fff;border:1px solid var(--line)}
 .learn2 img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.learn2 img[src="learning-mca-1.webp"],.learn2 img[src="learning-bba-2.webp"]{object-position:center top} /* heads sit at the top edge */
 .learn2 .b{padding:22px 24px}
 .learn2 h4,.learn2 h3{font-size:19px;margin-bottom:6px}
 .learn2 p{font-size:14px;color:var(--muted)}

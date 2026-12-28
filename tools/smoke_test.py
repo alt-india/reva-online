@@ -279,6 +279,9 @@ def check_page(name, source, check):
               and unquote(a["href"][1:]) in page.ids for a in tags["a"]), "skip link targets an id")
     missing = [a.get("src", "(no src)") for a in tags["img"] if "alt" not in a]
     check(not missing, "all images have alt", missing)
+    srcset = [entry.split()[0] for a in tags["img"] for entry in a.get("srcset", "").split(",") if entry.strip()]
+    missing = [file for file in srcset if not Path(file.lstrip("/")).exists()]
+    check(not missing, "srcset files exist", missing)
     eager = [a for a in tags["img"] if a.get("loading", "").lower() != "lazy"]
     check(len(eager) <= 2, f"at most two non-lazy images (found {len(eager)})")
     unexpected = [a.get("src", "(no src)") for a in eager
