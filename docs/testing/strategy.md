@@ -21,7 +21,7 @@ The page posts to `/api/lead` on its own domain. The real destination is a Verce
 | `check_eligibility.py` | Eligibility on homepage cards against `PROGRAMMES` | No | Yes |
 | `check_agent_notices.py` | Every agent carries the site-status notice | No | Yes |
 | `test_lead_api.mjs` | `api/lead.js`, offline, with the upstream mocked | No | Yes |
-| `visual_check.js` | No sideways scrolling: six pages at 16 widths, 320 to 1920 | Yes | Yes |
+| `visual_check.js` | No sideways scrolling: six pages at 16 widths, 320 to 1920. Every banner fills the window at the same height, with Apply Now on the first screen: five pages at 13 window sizes | Yes | Yes |
 | `a11y_check.js` | axe WCAG 2.2 AA rules: six pages at 390 and 1280, with menus, tabs and form states open | Yes | Yes |
 | `enquiry_check.js` | The enquiry form at 320, 390 and 1280: every button that opens it, validation, focus, sending, success, failure and retry | No, starts its own | Yes |
 | `lighthouse_check.js` | Lighthouse mobile scores, median of three runs | No, starts its own | **No.** Run by hand |

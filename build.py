@@ -737,10 +737,13 @@ def programme_page(key, d):
         certs += f'''<span class="or">Or</span><div class="cchip"><span class="lg"><img src="microsoft-logo.png" alt="Microsoft" loading="lazy"></span><span><small>Free Certificate</small><b>AI Certification</b><i>from Microsoft</i></span></div>'''
     specs = ""
     if key == "mba":
-        specs = '<p class="specs-h">Specialisations</p><div class="specs-inline">' + "".join(
-            f'<a href="#{s}">{e(n)}</a>' for s, n, _, _ in MBA_SPECS) + '</div>'
+        specs = '<div class="spec-strip"><div class="container"><p class="specs-h">Specialisations</p><div class="specs-inline">' + "".join(
+            f'<a href="#{s}">{e(n)}</a>' for s, n, _, _ in MBA_SPECS) + '</div></div></div>'
     chip = f'<span class="spec-chip">{e(d["spec_chip"])}</span>' if d.get("spec_chip") else ""
     full_name = d["title"].replace(f" ({code})", "")
+    # A phone takes one of the smaller portraits: this is the largest thing on its first screen.
+    portrait = d["student"].removesuffix(".webp")
+    srcset = f'{portrait}-640.webp 640w, {portrait}-800.webp 800w, {portrait}.webp {IMG_SIZES[d["student"]][0]}w'
     # main.js rewrites #specTitle when an MBA specialisation is chosen.
     spec_id = ' id="specTitle"' if key == "mba" else ""
     title_html = (f'<h1>Online {code} <span{spec_id}>'
@@ -771,9 +774,10 @@ def programme_page(key, d):
 {chrome_top(key)}
 <main id="main">
 <section class="p-hero" id="top">
-  <div class="bg"></div>
-  <img class="knot" src="Banner-logo-gradint.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="container p-hero-grid">
+    <div class="p-hero-first">
+    <div class="bg"></div>
+    <img class="knot" src="Banner-logo-gradint.webp" alt="" aria-hidden="true" loading="lazy">
     <div class="p-hero-copy">
       <p class="crumb"><a href="/">Home</a> / <a href="/#programmes">Programmes</a> / {code}</p>
       <p class="kicker">UGC-entitled · NAAC A+</p>
@@ -785,6 +789,10 @@ def programme_page(key, d):
         <a href="#curriculum" class="link-u">View curriculum</a>
       </div>
     </div>
+    <div class="p-hero-visual">
+      <img src="{d["student"]}" srcset="{srcset}" sizes="(max-width:900px) min(88vw,440px), min(42vw,max(292px,calc(69vh - 165px)))" alt="{d["student_alt"]}" fetchpriority="high">
+    </div>
+    </div>
     <div class="facts-bar">
       <div><small>Duration</small><b>{d["duration"][0]}<span class="sep"></span>{d["duration"][1]}</b></div>
       <div><small>Eligibility</small><b>{e(d["elig"][0])}</b>{f"<i>{e(elig_note)}</i>" if elig_note else ""}</div>
@@ -793,13 +801,10 @@ def programme_page(key, d):
     </div>
     <div class="p-hero-more">
       <div class="certs-row{" two" if d["microsoft"] else ""}">{certs}</div>
-      {specs}
-    </div>
-    <div class="p-hero-visual">
-      <img src="{d["student"]}" alt="{d["student_alt"]}" fetchpriority="high">
     </div>
   </div>
 </section>
+{specs}
 
 <section class="benefits">
   <div class="container">
