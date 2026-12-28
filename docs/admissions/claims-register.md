@@ -32,13 +32,11 @@ These need the university or the CEO. Nothing here has been resolved by assumpti
 
 | Row | Problem | Who decides |
 |---|---|---|
-| C1, C2 | Our phone, WhatsApp number and email are not the ones on the official site | CEO |
-| C5 | "Official Partner of REVA University" is not on the official site and names no partner | CEO |
+| C5 | "its official partner" in the consent line is not on the official site and names no partner | CEO |
 | E1, E3 | The programme reports set minimum marks that the MBA and BBA pages do not mention | University |
 | E4 | BCA minimum is 45% in the programme report and is not on the programme page | University |
 | F6 | The registration fee amount, and whether it sits outside the programme fee | University |
 | P9 | BCA Semester 6 has the same title as Semester 5 on the official page | University |
-| O1 | No source, cohort or method is published for the 2.4x figure | University |
 | I2 | "two decades of academic rigour" | Removed 2026-12-27: it contradicts I3 on the same page | [Home](https://online.reva.edu.in/) "Who we are" | `DISPUTED` against I3, not used |
 | R6 | The strip is headed "Recognised & Accredited by", but most of its logos are rankings or a membership | CEO |
 
@@ -144,30 +142,26 @@ Written on branch `ws/4-seo`, checked against the official site on 2026-12-27.
 
 | # | Claim on our site | Where | Official source | Status |
 |---|---|---|---|---|
-| O1 | "2.4x average salary uplift within 2 years of graduation" | Homepage, twice | [Home](https://online.reva.edu.in/) "Who we are", same figure and period. It publishes no source, cohort or method | `VERIFIED` |
 | O2 | Roles and fields listed under careers | Programme pages | Official programme pages, except MBA, which is `ADAPTED` (P8) | `VERIFIED` |
-
-Never shorten O1 to "within 2 years", which says something different, and never put it in structured data.
 
 ## Contact details and identity
 
 | # | Claim on our site | Where | Official site | Status |
 |---|---|---|---|---|
-| C1 | Phone and WhatsApp +91 89519 60141 | Footer, form panels, `main.js` | +91 81053 66623 | `UNVERIFIED` |
-| C2 | admissions@revaonline.in | Footer | admissions.ol@reva.edu.in | `UNVERIFIED` |
+| C1 | Phone and WhatsApp +91 89519 60141 | Footer, form panels, `main.js` | +91 81053 66623 | Confirmed by the CEO, 2026-12-28 |
+| C2 | admissions@revaonline.in | Footer | admissions.ol@reva.edu.in | Confirmed by the CEO, 2026-12-28 |
 | C3 | "Our admissions counsellor will call you shortly" and "will call you back" | Enquiry form | No equivalent. This is a promise about our own team | `UNVERIFIED` |
 | C4 | Facebook, YouTube, Instagram and LinkedIn links | Footer | [Home](https://online.reva.edu.in/) footer | `VERIFIED` |
-| C5 | "Official Partner of REVA University"; "its official partner" in the consent line | Footer, enquiry form | Not found on any official page read | `UNVERIFIED` |
+| C5 | "its official partner" in the consent line | Enquiry form | Not found on any official page read. The footer line was removed on 2026-12-28 | `UNVERIFIED` |
 
-C1 and C2 were **not** changed to the official details. They have been here since the first upload and the
-revaonline.in domain belongs to this project, so they are probably the partner's own line. Changing them
-would send real enquiries somewhere else, which is the CEO's decision. **Open question:** which phone number,
-WhatsApp number and email should this site show, and who answers them?
+C1 and C2 differ from the official site on purpose. The CEO confirmed both on 2026-12-28 (issue #49).
 
 ## Claims taken off the site
 
 | Date | Was | Why |
 |---|---|---|
+| 2026-12-28 | "2.4x average salary uplift within 2 years of graduation" (was O1) | CEO request, issue #49. The official site shows the figure but publishes no source, cohort or method |
+| 2026-12-28 | "Official Partner of REVA University" in the footer | CEO request, issue #49 |
 | 2026-12-27 | MBA Semester 3: Entrepreneurship and International Startup Ecosystem (1 credit) | Commented out on the official page, absent from the MBA report. Our error |
 | 2026-12-27 | BBA Semester 6: Indian Constitution (1 credit) | Commented out on the official page, absent from the BBA report. Our error. The BCA course of the same name is official and stays |
 | 2026-12-27 | "within 2 years" beside 2.4x in the hero | Official period is "Within 2 years of graduation" |

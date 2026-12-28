@@ -19,7 +19,7 @@ import struct
 import sys
 from pathlib import Path
 
-SITE = "https://onlinereva.in/"
+SITE = "https://revaonline.in/"
 PROGRAMMES = ("mba", "mca", "bba", "bca")
 ap = argparse.ArgumentParser()
 ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)

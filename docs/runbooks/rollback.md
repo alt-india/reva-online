@@ -39,7 +39,8 @@ forward fix for a minor defect or when reverting would restore a worse problem.
 
 ## Restore production
 
-Production is `onlinereva.in` on Vercel Hobby. Merging to `main` deploys it: Vercel
+Production is on Vercel Hobby, at `onlinereva.in` until `revaonline.in` takes over
+([the domain](../../.claude/skills/golive/SKILL.md#the-domain)). Merging to `main` deploys it: Vercel
 reports a deployment on each merge commit. So a merged revert does change
 live traffic, unless a Vercel rollback is in force. A Vercel rollback leaves the
 repository unchanged. Track both actions in the incident.
@@ -90,7 +91,7 @@ This works only for a rollback to the holding page. `verify.sh public` always re
 eye, below, until the correction is merged and promoted.
 
 If the site should be public, also check it by eye. In a fresh session check HTTPS on both
-`onlinereva.in` and `www.onlinereva.in`. Follow redirects and verify the final
+`revaonline.in` and `www.revaonline.in`. Follow redirects and verify the final
 host, HTTP 200 and recognisable restored content. Compare a specific changed
 heading or asset with the intended deployment to detect stale or incorrect HTML.
 

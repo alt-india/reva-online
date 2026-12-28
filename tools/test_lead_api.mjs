@@ -290,10 +290,10 @@ test('only allowed fields go upstream, with the server time', async t => {
   const extra = { country: 'India', cc: '91', programme: 'MBA', city: 'Pune', start_when: 'undecided',
     source: 'reva-online-landing', utm_source: 'google', utm_medium: 'cpc', gclid: 'g1', fbclid: 'f1' };
   const sent = await deliver({ ...lead, ...extra, ts: '1999-01-01', hp_ref: '', email_suspect: 'x',
-    page: 'https://onlinereva.in/mba.html?token=private&utm_source=google#secret',
+    page: 'https://revaonline.in/mba.html?token=private&utm_source=google#secret',
     referrer: 'https://www.google.com/search?q=private', token: 'private', utm_private: 'x', nested: { a: 1 } });
   assert.deepEqual(sent, { ...lead, ...extra, ts: new Date(1000000).toISOString(),
-    page: 'https://onlinereva.in/mba.html', referrer: 'https://www.google.com' });
+    page: 'https://revaonline.in/mba.html', referrer: 'https://www.google.com' });
   const odd = await deliver({ ...lead, page: 'javascript:alert(1)', referrer: { a: 1 } });
   assert.ok(!('page' in odd) && !('referrer' in odd));
 });

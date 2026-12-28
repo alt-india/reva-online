@@ -13,7 +13,7 @@ git log --oneline --since="1 day ago"
 gh issue list --state open --limit 15 --json number,title,labels
 gh pr list --state open
 gh run list --limit 5
-curl -sS -o /dev/null -w "production: %{http_code}\n" -L https://onlinereva.in
+curl -sS -o /dev/null -w "production: %{http_code}\n" -L https://revaonline.in
 ```
 
 ## Format
