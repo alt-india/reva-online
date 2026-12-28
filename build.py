@@ -1140,7 +1140,6 @@ IMG_SIZES = {
     "about-bca.webp": (1482, 972),
     "about-mba.webp": (1482, 972),
     "about-mca.webp": (1482, 972),
-    "admission-featured.webp": (1500, 816),
     "AI_Digital_Skills_icon.png": (22, 22),
     "Banking-Case.svg": (20, 24),
     "Banner-logo-gradint.webp": (655, 664),
@@ -1189,7 +1188,6 @@ IMG_SIZES = {
     "location.svg": (20, 20),
     "mail.svg": (20, 20),
     "mba_reva_student.webp": (1040, 1500),
-    "MCA2.webp": (1164, 723),
     "mca_reva_student.webp": (965, 1500),
     "medal.svg": (18, 26),
     "mentorship2.svg": (27, 22),
@@ -1200,7 +1198,6 @@ IMG_SIZES = {
     "PMI.svg": (160, 74),
     "PrimeSol.svg": (160, 74),
     "Registration.svg": (26, 27),
-    "resource-featured.webp": (1500, 844),
     "reva-certificates11.webp": (235, 186),
     "reva-certificates12.webp": (384, 260),
     "reva-certificates13.webp": (608, 260),
@@ -1215,8 +1212,6 @@ IMG_SIZES = {
     "Reva-logo.svg": (287, 37),
     "REVA-University-student.webp": (1058, 1500),
     "REVA_about_new.webp": (1500, 684),
-    "student-corner-featured.webp": (1500, 844),
-    "support-featured.webp": (1500, 846),
     "Upload.svg": (23, 28),
     "Verification.svg": (23, 28),
     "youtube.svg": (19, 15),
@@ -1246,6 +1241,10 @@ def with_image_sizes(page):
     """Give every <img> its width and height so the browser can reserve space."""
     def add(match):
         tag = match[0]
+        for srcset in re.findall(r' srcset="([^"]+)"', tag):
+            for entry in srcset.split(","):
+                if not (ROOT / entry.split()[0]).exists():
+                    raise SystemExit(f"srcset names a missing file: {entry.split()[0]}")
         if " width=" in tag:
             return tag
         name = re.search(r' src="/?([^"]+)"', tag)[1]

@@ -1,6 +1,6 @@
 # Project status
 
-**Updated:** 2026-12-28, 00:25 IST, by chief-of-staff, with the release in PR #46.
+**Updated:** 2026-12-28, by chief-of-staff, with the new photographs (issue #47).
 GitHub Issues win if they disagree with this file.
 
 ## Where we are
@@ -17,6 +17,7 @@ Nothing. WS1 to WS12 are merged. New work starts from the university's comments.
 ## Finished since the last update
 | What | Where |
 |---|---|
+| All photographs replaced with the CEO's high-resolution set | Issue #47 |
 | Homepage and four programme pages redesigned; form, copy, search, accessibility and speed work; documentation | PR #46 |
 | Browser checks in CI: overflow, accessibility and the enquiry form | PR #46 |
 | Enquiries go through our own function | PR #11 |
@@ -40,7 +41,9 @@ Nothing. WS1 to WS12 are merged. New work starts from the university's comments.
 5. **The old Google script address is still in public git history**
    ([ADR 0004](../decisions/0004-lead-proxy.md)). Its owner should decide whether to change it.
 6. **A GA4 ID**, if we want visitor numbers ([setup](../metrics/analytics-setup.md)).
-7. **Branch protection on `main`.** Free on a public repository. Without it, nothing stops a
+7. **Photo rights and consent** for the set supplied on 28 December are not recorded. Confirm
+   both before going live.
+8. **Branch protection on `main`.** Free on a public repository. Without it, nothing stops a
    merge or push with failing checks, and that includes the launch switch.
 
 ## Not proven

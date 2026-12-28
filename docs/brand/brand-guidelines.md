@@ -53,7 +53,7 @@ Red `#E22A27`, ink `#121212`, cream `#F8F6F5`, white. Values and contrast limits
 - Alt text describes what is visible. Do not name anyone, or give them a job or result.
 - A new photograph of a person needs their written consent, and a record of where it came from.
 - Current set: supplied by the CEO in a shared Drive folder, 28 December 2026. Consent and usage rights are not recorded yet.
-- Keep the supplied resolution. Do not shrink or recompress a photograph without checking it on a high-density screen.
+- Keep the supplied resolution. Do not shrink or recompress a photograph without checking it on a high-density screen. The homepage portrait has a second, 800px file for phones, because the full one makes the page miss its load-time target.
 
 ## Icons and decoration
 Use an icon only when it helps someone find or recognise something, such as an admission step. It must match its label. No circles, blobs, rings or corner shapes.
