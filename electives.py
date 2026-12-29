@@ -54,7 +54,7 @@ def electives_section(key, mba_specs):
                       f'<table class="ctable el-t"><thead><tr><th scope="col">Sl. No</th><th scope="col">Course Title</th></tr></thead><tbody>{rows}</tbody></table></div></div>')
         if key in BRIDGE:
             bridge = '<div class="bridge rv"><b>Bridge courses</b>' + "".join(f"<span>{e(c)}</span>" for c in BRIDGE[key]) + "</div>"
-        kicker, h = "Electives", 'Explore your <em>elective courses</em>'
+        h = 'Explore your <em>elective courses</em>'
         intro = "One course is chosen from each elective group."
     else:
         if key == "mba":
@@ -77,7 +77,6 @@ def electives_section(key, mba_specs):
         pane_role = lambda slug: f' role="tabpanel" id="pane-{slug}" aria-labelledby="tab-{slug}"' if len(tabs) > 1 else ""
         panes = "".join(f'<div class="el-pane{" on" if i == 0 else ""}"{pane_role(slug)} data-t="{slug}"><div class="el-two">{spec_table(a, SPEC_COURSES[a])}{spec_table(b, SPEC_COURSES[b])}</div></div>'
                         for i, (slug, n, (a, b)) in enumerate(tabs))
-        kicker = "Specialization"
         intro = "The programme includes six courses in each field of specialization."
     # One tab has nothing to switch to, so BBA shows its courses without a button.
     tab_label = "Elective courses" if key in ELECTIVES else "Specializations"
@@ -85,7 +84,7 @@ def electives_section(key, mba_specs):
     return f'''
 <section class="journey electives" id="electives">
   <div class="container">
-    <div class="rv"><p class="kicker">{kicker}</p><h2>{h}</h2><p class="lead" style="margin-top:12px">{intro}</p></div>
+    <div class="rv"><h2>{h}</h2><p class="lead" style="margin-top:12px">{intro}</p></div>
     {bridge}
     {tab_row}
     <div class="el-body rv">{panes}</div>

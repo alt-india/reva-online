@@ -48,7 +48,6 @@ Plus Jakarta Sans, weights 300 to 800, served from our own files: `plus-jakarta-
 | `.lead` | 18px; 20px from 1600; 17px on phones | 400 |
 | Card text, tables | 16px; 18px from 1600; 15 or 16px on phones | 400 |
 | Labels, captions | 13px | 500 or 600 |
-| Kicker | 16px; 15px on phones; 14px in the banners. .06em tracking, red square before it | 400; 500 in the banners |
 
 `<em>` inside an h2 means red, not italic. It continues the line on laptops and takes its own line at 900 and below. For new work, use a size already in this table.
 
