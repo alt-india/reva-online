@@ -1,9 +1,11 @@
 # Claims register
 
-**Owner:** `academic-counsellor` · **Last full check:** 2026-12-27 (issue #38)
+**Owner:** `academic-counsellor` · **Last full check:** 2026-12-29 (issue #54)
 
 Every factual claim on the five pages, what the official site says, and how sure we are.
-"Checked" for every row below is 2026-12-27 unless the row says otherwise.
+"Checked" for every row below is 2026-12-29 unless the row says otherwise. That check compared the five
+pages both sites have: Home, MBA, MCA, BBA and BCA. Rows that cite another official page, or a programme
+report, were last read in full on 2026-12-27.
 
 ## Source of truth
 
@@ -36,9 +38,8 @@ These need the university or the CEO. Nothing here has been resolved by assumpti
 | E1, E3 | The programme reports set minimum marks that the MBA and BBA pages do not mention | University |
 | E4 | BCA minimum is 45% in the programme report and is not on the programme page | University |
 | F6 | The registration fee amount, and whether it sits outside the programme fee | University |
-| P9 | BCA Semester 6 has the same title as Semester 5 on the official page | University |
-| I2 | "two decades of academic rigour" | Removed 2026-12-27: it contradicts I3 on the same page | [Home](https://online.reva.edu.in/) "Who we are" | `DISPUTED` against I3, not used |
-| R6 | The strip is headed "Recognised & Accredited by", but most of its logos are rankings or a membership | CEO |
+| P9 | BCA Semester 6 has the same title as Semester 5 on the official page, so it does on ours | University |
+| P8 | The official MBA topics, roles and audience cover only international business, though five of the six pairs are in other fields or mix it with one | University |
 
 ## Recognition
 
@@ -46,10 +47,10 @@ These need the university or the CEO. Nothing here has been resolved by assumpti
 |---|---|---|---|---|
 | R1 | "UGC-entitled" | Homepage hero, benefits, FAQ, footer; MCA and MBA FAQ | [Home](https://online.reva.edu.in/) hero; [MCA](https://online.reva.edu.in/mca) FAQ | `VERIFIED` |
 | R2 | NAAC grade A+ | Homepage hero and About; page description | [Home](https://online.reva.edu.in/) hero and "Who we are" | `VERIFIED` |
-| R3 | "An AICTE-approved MCA" | Menu, on every page | [Home](https://online.reva.edu.in/) menu, same words | `VERIFIED` |
+| R3 | "An AICTE-approved MCA" | Not used. Removed from the menu before 2026-12-29 | [Home](https://online.reva.edu.in/) menu | `VERIFIED`, not used |
 | R4 | Evaluated by World Education Services (WES) | Homepage benefits | [Home](https://online.reva.edu.in/): "internationally evaluated by WES" | `VERIFIED` |
-| R5 | Degrees are offered "in accordance with applicable UGC regulations" | Homepage and MBA FAQ | [Home](https://online.reva.edu.in/) FAQ, same words | `VERIFIED` |
-| R6 | Ten logos under "Recognised & Accredited by": NBA, NIRF, AACSB Business Education Alliance member, QS World University Rankings, THE Interdisciplinary Science 2025, THE World University Rankings 2025, THE Impact Rankings, QS I-GAUGE Diamond, The Week, GHRDC | Homepage strip | [Home](https://online.reva.edu.in/) strip. Image files are byte-identical and the heading is the same | `VERIFIED`. The heading is `DISPUTED`: only NBA is an accreditor in the ordinary sense, and the AACSB mark says "Member" |
+| R5 | Degrees are offered "under the UGC regulations that apply to online degrees" | Homepage and programme FAQs | [Home](https://online.reva.edu.in/) FAQ: "in accordance with applicable UGC regulations" | `VERIFIED` |
+| R6 | Ten logos under "Accreditations, rankings and memberships": NBA, NIRF, AACSB Business Education Alliance member, QS World University Rankings, THE Interdisciplinary Science 2025, THE World University Rankings 2025, THE Impact Rankings, QS I-GAUGE Diamond, The Week, GHRDC | Homepage strip | [Home](https://online.reva.edu.in/) strip. Image files are byte-identical. Its heading, "Recognised & Accredited by", was not used because most of the logos are rankings or a membership | `VERIFIED` |
 
 No rank or score is quoted on our pages, and none may be added from the logos alone. The official alt
 text for this strip names the wrong bodies for several logos, so it is not a source for alt text here.
@@ -100,8 +101,8 @@ Every course title and credit was compared row by row with the official programm
 | P5 | Six MBA specialisation pairs, six courses in each field | Homepage, MBA | [MBA](https://online.reva.edu.in/mba) | `VERIFIED` |
 | P6 | BBA specialisation in Finance and Banking, starting in Semester 3 | Homepage, BBA | [BBA](https://online.reva.edu.in/bba) curriculum and FAQ | `VERIFIED` |
 | P7 | MCA electives (three groups) and bridge courses; BCA electives (five groups) | MCA, BCA | [MCA](https://online.reva.edu.in/mca), [BCA](https://online.reva.edu.in/bca) | `VERIFIED` |
-| P8 | MBA semester titles 3 and 4, topic list, roles and "right for you" list | MBA | [MBA](https://online.reva.edu.in/mba) shows only the International Business version of each | `ADAPTED` to cover all six pairs |
-| P9 | BCA Semester 6: "Generative AI, IoT & Major Project" | BCA | [BCA](https://online.reva.edu.in/bca) repeats the Semester 5 title here. Ours names the Semester 6 courses | `DISPUTED` |
+| P8 | MBA semester titles, roles, career fields and "who it is for" list | MBA | [MBA](https://online.reva.edu.in/mba), same titles, roles and audiences. The topic list on our page is six core course titles from the official curriculum, because the official list is International Business specialisation courses that not every student takes | `VERIFIED` |
+| P9 | BCA Semester 6: "Applied Artificial Intelligence, Security & Mobile Systems" | BCA | [BCA](https://online.reva.edu.in/bca), same title. The page also gives it to Semester 5 | `VERIFIED` against the page, which may be wrong |
 | P10 | BCA topic list includes "Web & Mobile App Development" | BCA | [BCA](https://online.reva.edu.in/bca) list says "Gain practical knowledge"; the courses are in its curriculum | `ADAPTED` |
 | P11 | 30% internal and 70% external assessment; online semester-end examinations with AI proctoring | All programme pages | All four official programme pages | `VERIFIED` |
 | P12 | Weekend live classes and recorded lectures | Homepage; programme pages | [Home](https://online.reva.edu.in/) benefits: "Weekend live classes, on-demand lectures" | `VERIFIED` |
@@ -122,7 +123,7 @@ or a programme does not reach 96 or 120. No official page needs an exception.
 | S5 | Nine certificate partner logos | Homepage | [Home](https://online.reva.edu.in/). Files are byte-identical | `VERIFIED` |
 | S6 | Career support (resume, interviews, career guidance); guest lectures and webinars | Programme pages | All four official programme pages | `VERIFIED` |
 | S7 | "75% Seats Filled", the same on all four programmes | Programme pages | All four official programme pages. CEO confirmed it stays | `VERIFIED`, `CEO` |
-| S8 | Six admission steps; documents include transcripts and government ID | All pages | [Home](https://online.reva.edu.in/) steps; [Admissions](https://online.reva.edu.in/admissions) documents. It also asks for a photograph (Q6), and a passport copy from international and NRI applicants only | `VERIFIED` |
+| S8 | Six admission steps; a registration fee applies (F6); documents include transcripts and government ID | All pages | [Home](https://online.reva.edu.in/) steps; [Admissions](https://online.reva.edu.in/admissions) documents. It also asks for a photograph (Q6), and a passport copy from international and NRI applicants only | `VERIFIED` |
 
 ## FAQ answers added for search (issue #35)
 
@@ -135,14 +136,14 @@ Written on branch `ws/4-seo`, checked against the official site on 2026-12-27.
 | Q3 | Duration, semesters and credits | Homepage and programme FAQ | P1 to P4 | `VERIFIED` |
 | Q4 | "Is the Online [programme] UGC-entitled?" Yes | Programme FAQ | All four official programme pages call the degree UGC-entitled. The [MCA](https://online.reva.edu.in/mca) FAQ gives the same answer | `VERIFIED` |
 | Q5 | Exams are online with AI proctoring for 70%. Assignments, quizzes and projects are part of the other 30% | Programme FAQ | Evaluation section on all four official programme pages | `VERIFIED` |
-| Q6 | Documents: mark sheets, government ID, passport size photograph, and others the university asks for | Homepage FAQ | [Admissions](https://online.reva.edu.in/admissions) FAQ, nearly word for word | `VERIFIED` |
-| Q7 | "EMI options and financial assistance may be available through approved financing partners" | Homepage FAQ | [Admissions](https://online.reva.edu.in/admissions) FAQ, same words. The visible part of that page is firmer: "Choose from EMI plans and term-wise fee payment options" | `VERIFIED`. No partner, rate or amount may be added |
+| Q6 | Documents: mark sheets, government ID, passport size photograph, and others the university asks for | Homepage FAQ | [Admissions](https://online.reva.edu.in/admissions) FAQ, same list | `VERIFIED` |
+| Q7 | The fee can be paid term by term; an EMI plan or financial assistance may be possible through an approved finance partner | Homepage FAQ | [Admissions](https://online.reva.edu.in/admissions) FAQ, same facts. The visible part of that page is firmer: "Choose from EMI plans and term-wise fee payment options" | `VERIFIED`. No partner, rate or amount may be added |
 
 ## Outcomes
 
 | # | Claim on our site | Where | Official source | Status |
 |---|---|---|---|---|
-| O2 | Roles and fields listed under careers | Programme pages | Official programme pages, except MBA, which is `ADAPTED` (P8) | `VERIFIED` |
+| O2 | Roles and fields listed under careers | Programme pages | All four official programme pages, same roles | `VERIFIED` |
 
 ## Contact details and identity
 
@@ -160,6 +161,10 @@ C1 and C2 differ from the official site on purpose. The CEO confirmed both on 20
 
 | Date | Was | Why |
 |---|---|---|
+| 2026-12-29 | MBA roles: Financial Analyst, Marketing Manager, HR Manager, Operations Manager | Not on the official MBA page. Replaced with its five roles, issue #54 |
+| 2026-12-29 | MBA career fields: finance, human resources, operations, analytics | Not on the official MBA page. Replaced with its fields, issue #54 |
+| 2026-12-29 | MBA audiences: aspiring managers, finance professionals, graduates | Not on the official MBA page. Replaced with its six audiences, issue #54 |
+| 2026-12-29 | BCA is assessed through "coding projects and practical assessments" | Not in the official evaluation section. The page now states the 30% and 70% split |
 | 2026-12-28 | "2.4x average salary uplift within 2 years of graduation" (was O1) | CEO request, issue #49. The official site shows the figure but publishes no source, cohort or method |
 | 2026-12-28 | "Official Partner of REVA University" in the footer | CEO request, issue #49 |
 | 2026-12-27 | MBA Semester 3: Entrepreneurship and International Startup Ecosystem (1 credit) | Commented out on the official page, absent from the MBA report. Our error |
@@ -173,13 +178,15 @@ The last two were supported by the official site and were removed by choice, not
 
 ## Limits of this check
 
-- Official pages were read as a visitor sees them, on 2026-12-27. The programme reports were read as extracted text.
+- The five shared pages were read as a visitor sees them on 2026-12-29, with every tab opened. Other official pages were read that way on 2026-12-27. The programme reports were read as extracted text.
 - The UGC letter at `/assets/images/documents/UGC.pdf` is a scan and was not read. Under the CEO's
   designation it does not need to be, but nobody here should say they have seen it.
 - No claim was confirmed by phone, by email or with a regulator.
 
 ## Rules
 
+0. Use the official facts, names and numbers. Write the sentences ourselves: the university does not want
+   its pages duplicated. Course, programme and certificate names stay exactly as they are there.
 1. A new claim goes in this register, with its URL and date, before it goes on the site.
 2. If the official site changes or contradicts us, mark the row `DISPUTED` and raise an issue.
 3. Recheck fees, eligibility, seats and recognition at every intake.
