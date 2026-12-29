@@ -618,8 +618,8 @@ PROGRAMMES = {
     student="mba_reva_student.webp", student_alt="Smiling man in a navy suit holding a laptop", microsoft=False,
     duration=("24 Months", "4 Sem"), elig=("Bachelor's Degree", ""), fee="₹1,40,000",
     about_h='What you study <em>in the MBA</em>', about_img="about-mba.webp",
-    about=["Management Principles & Organizational Behaviour", "Marketing Management", "Human Resource Management",
-           "Applied Business Research", "International Business Law & Regulatory Compliance", "Strategic Management"],
+    about=["International Business Environment", "Global Marketing Management", "Export–Import Management",
+           "International Trade Policy & Practices", "Global Business Challenges & Trends", "International Business Law & Arbitration"],
     curr_intro="Four semesters. The first two cover management foundations; the last two cover your two specialisations and a major project.",
     sems=[
       ("Management Foundations & Business Essentials", [("Management Principles & Organizational Behaviour", 4), ("Managerial Economics & Business Environment", 4), ("Accounting for Managers", 4), ("Quantitative Techniques for Business Decisions", 4), ("Digital Business & Enterprise Systems", 4), ("Business Communication & Managerial Skills", 3)], 23),
@@ -668,12 +668,12 @@ PROGRAMMES = {
           ("Are there projects in the BBA?", "Yes, two: Capstone Project – I in Semester 4 and Capstone Project – II in Semester 6.")]),
  "bca": dict(
     code="BCA", title="Bachelor of Computer Applications (BCA)", meta_title="Online BCA | REVA University Online",
-    desc="An online BCA over three years, covering programming, databases, web and mobile development, cloud computing and machine learning, with a major project in the final semester.",
+    desc="An online BCA in programming, databases, web and mobile development, cloud computing and machine learning, with a major project in the final semester.",
     student="bca_reva_student.webp", student_alt="Smiling young woman holding a laptop", microsoft=True,
     duration=("36 Months", "6 Sem"), elig=("10+2", "/ Equivalent"), fee="₹1,30,000",
     about_h='What you study <em>in the BCA</em>', about_img="about-bca.webp",
     about=["Advanced Programming & Development", "Artificial Intelligence & Machine Learning", "Cloud Computing & Distributed Systems",
-           "Database Design & Data Engineering", "Web & Mobile App Development", "Industry-Ready Projects & Problem Solving"],
+           "Database Design & Data Engineering", "Gain practical knowledge", "Industry-Ready Projects & Problem Solving"],
     curr_intro="Six semesters, from programming basics to a major project. You choose one elective from each of five groups.",
     sems=[
       ("Computing Foundations & Problem Solving", [("Communicative English", 2), ("Digital Fundamentals and Computer Architecture", 4), ("Mathematics for Computer Applications-I", 4), ("Problem Solving using C", 5), ("Indian Knowledge System", 2)], 17),
@@ -780,7 +780,7 @@ def programme_page(key, d):
     <img class="knot" src="Banner-logo-gradint.webp" alt="" aria-hidden="true" loading="lazy">
     <div class="p-hero-copy">
       <p class="crumb"><a href="/">Home</a> / <a href="/#programmes">Programmes</a> / {code}</p>
-      <p class="kicker">UGC-entitled degree · NAAC A+ university</p>
+      <p class="kicker">UGC-entitled degree · NAAC A+</p>
       {title_html}
       {chip}
       <p class="sub">{e(d["desc"])}</p>

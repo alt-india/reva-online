@@ -38,8 +38,6 @@ These need the university or the CEO. Nothing here has been resolved by assumpti
 | E1, E3 | The programme reports set minimum marks that the MBA and BBA pages do not mention | University |
 | E4 | BCA minimum is 45% in the programme report and is not on the programme page | University |
 | F6 | The registration fee amount, and whether it sits outside the programme fee | University |
-| P9 | BCA Semester 6 has the same title as Semester 5 on the official page, so it does on ours | University |
-| P8 | The official MBA topics, roles and audience cover only international business, though five of the six pairs are in other fields or mix it with one | University |
 
 ## Recognition
 
@@ -101,9 +99,9 @@ Every course title and credit was compared row by row with the official programm
 | P5 | Six MBA specialisation pairs, six courses in each field | Homepage, MBA | [MBA](https://online.reva.edu.in/mba) | `VERIFIED` |
 | P6 | BBA specialisation in Finance and Banking, starting in Semester 3 | Homepage, BBA | [BBA](https://online.reva.edu.in/bba) curriculum and FAQ | `VERIFIED` |
 | P7 | MCA electives (three groups) and bridge courses; BCA electives (five groups) | MCA, BCA | [MCA](https://online.reva.edu.in/mca), [BCA](https://online.reva.edu.in/bca) | `VERIFIED` |
-| P8 | MBA semester titles, roles, career fields and "who it is for" list | MBA | [MBA](https://online.reva.edu.in/mba), same titles, roles and audiences. The topic list on our page is six core course titles from the official curriculum, because the official list is International Business specialisation courses that not every student takes | `VERIFIED` |
-| P9 | BCA Semester 6: "Applied Artificial Intelligence, Security & Mobile Systems" | BCA | [BCA](https://online.reva.edu.in/bca), same title. The page also gives it to Semester 5 | `VERIFIED` against the page, which may be wrong |
-| P10 | BCA topic list includes "Web & Mobile App Development" | BCA | [BCA](https://online.reva.edu.in/bca) list says "Gain practical knowledge"; the courses are in its curriculum | `ADAPTED` |
+| P8 | MBA semester titles, roles, career fields and "who it is for" list | MBA | [MBA](https://online.reva.edu.in/mba), same titles, topics, roles and audiences. The topics are International Business specialisation courses. On 2026-12-29 the CEO said to follow the official page as it is | `VERIFIED` |
+| P9 | BCA Semester 6: "Applied Artificial Intelligence, Security & Mobile Systems" | BCA | [BCA](https://online.reva.edu.in/bca), same title. The page also gives it to Semester 5. On 2026-12-29 the CEO said to follow the page as it is | `VERIFIED` against the page, which may be wrong |
+| P10 | BCA topic list, including "Gain practical knowledge" | BCA | [BCA](https://online.reva.edu.in/bca) same list. On 2026-12-29 the CEO said to follow the official page as it is | `VERIFIED` |
 | P11 | 30% internal and 70% external assessment; online semester-end examinations with AI proctoring | All programme pages | All four official programme pages | `VERIFIED` |
 | P12 | Weekend live classes and recorded lectures | Homepage; programme pages | [Home](https://online.reva.edu.in/) benefits: "Weekend live classes, on-demand lectures" | `VERIFIED` |
 | P13 | A faculty council sets each curriculum and reviews it every year | Homepage programmes | [Home](https://online.reva.edu.in/): "curated by a faculty council, reviewed annually" | `VERIFIED` |
