@@ -459,7 +459,7 @@ $('#lead').addEventListener('submit', async e => {
     const why = $('#failedWhy');
     if (why) {
       if (lastStatus === 429) {
-        why.textContent = 'Too many attempts were made in a short time. Please wait two '
+        why.textContent = 'Too many attempts were made in a short time. Please wait ten '
           + 'minutes and try again, or contact us on WhatsApp.';
       } else if (lastStatus >= 400 && lastStatus < 500) {
         why.textContent = 'Some details could not be accepted. Please review them and try '

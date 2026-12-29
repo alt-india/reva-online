@@ -40,11 +40,11 @@ Plus Jakarta Sans, weights 300 to 800, served from our own files: `plus-jakarta-
 
 | Role | Size | Weight |
 |---|---|---|
-| Homepage h1 | `clamp(36px, 4.6vw, 60px)`; 34px at 560 and below | 700 |
-| Programme h1 | `clamp(38px, 4.6vw, 60px)`; the second line is `clamp(21px, 2.3vw, 30px)` | 700 |
+| Homepage h1 | `clamp(36px, 4.6vw, 60px)`; 34px at 560 and below; 31px at 375 and below | 700 |
+| Programme h1 | `clamp(38px, 4.6vw, 60px)`; the second line is `clamp(21px, 2.3vw, 30px)`. At 375 and below: 34px and `clamp(16.5px, 5.4vw, 21px)` | 700 |
 | h2 | `clamp(34px, 2.9vw, 46px)`; 28px at 900 and below | 700 |
 | Card heading | 18 to 32px, usually 20 to 24; one or two pixels less on phones | 700 |
-| Hero lead | 17px; 16px on the homepage at 560 and below | 300 |
+| Hero lead | 17px; 16px on phones; 15px at 375 and below; 15.5px on programme pages in laptop windows under 820px high | 300 |
 | `.lead` | 18px; 20px from 1600; 17px on phones | 400 |
 | Card text, tables | 16px; 18px from 1600; 15 or 16px on phones | 400 |
 | Labels, captions | 13px | 500 or 600 |
@@ -85,7 +85,7 @@ The official site uses 12 to 14px for much of its text. Ours is larger in the se
 | Component | Class | States and rules |
 |---|---|---|
 | Button | `.btn` with `.btn-red`, `.btn-dark`, `.btn-line` or `.btn-line-w` | Hover darkens and lifts 1px; the arrow moves 4px. One red button per group |
-| Logo strip | `.logo-band`, `.logos` | Does not move. Every logo has alt text. Ten recognition logos, 44px high: five columns at 1100 and below, two at 560 and below. `.logos.partners` is 56px high |
+| Logo strip | `.logo-band`, `.logos` | Does not move. Every logo has alt text. Ten recognition logos, 52px high: five columns at 1100 and below, two at 560 and below. `.logos.partners` is 62px high |
 | Programme card | `.mba`, `.card` | Shows duration, credits, eligibility and "Total programme fee" |
 | Facts bar | `.facts-bar` | Full container width. Duration, eligibility, total programme fee, admission. Four columns; two from 600 to 900; one below |
 | Semester accordion | `details.sem` | First one open. Rows must add up to the stated total |
