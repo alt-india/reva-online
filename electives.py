@@ -58,7 +58,7 @@ def electives_section(key, mba_specs):
         intro = "You choose one course from each group."
     else:
         if key == "mba":
-            tabs = [(slug, name, MBA_SPEC_PAIRS[slug]) for slug, name, _, _ in mba_specs]
+            tabs = [(slug, name, MBA_SPEC_PAIRS[slug]) for slug, name, _ in mba_specs]
             h = 'Which two fields <em>will you study?</em>'
         elif key == "bba":
             tabs = [("banking-finance", "Finance and Banking", ("Banking", "BBA Finance"))]

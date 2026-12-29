@@ -18,17 +18,17 @@ ARR = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 CHEVRON = '<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>'
 
 MBA_SPECS = [
-    ("finance-business-analytics", "Finance and Business Analytics", "MBA-Finance-and-Business-Analytics.webp",
+    ("finance-business-analytics", "Finance and Business Analytics",
      "Financial decision-making combined with Python, SQL and predictive analytics."),
-    ("finance-human-resource", "Finance and Human Resource", "MBA-Finance-and-HR.webp",
+    ("finance-human-resource", "Finance and Human Resource",
      "Finance combined with talent management, employment law and people analytics."),
-    ("finance-international-business", "Finance and International Business", "MBA-Finance-and-International-Business.webp",
+    ("finance-international-business", "Finance and International Business",
      "Finance combined with export-import management, trade policy and global marketing."),
-    ("finance-marketing", "Finance and Marketing", "MBA-Finance-and-Marketing.webp",
+    ("finance-marketing", "Finance and Marketing",
      "Finance combined with brand management, consumer behaviour and marketing analytics."),
-    ("finance-operations-management", "Finance and Operations Management", "MBA-Finance-and-Operations-Management.webp",
+    ("finance-operations-management", "Finance and Operations Management",
      "Finance combined with operations strategy, quality management and supply chains."),
-    ("hr-marketing", "Human Resource and Marketing", "MBA-HR-and-Marketing.webp",
+    ("hr-marketing", "Human Resource and Marketing",
      "Talent management and people analytics combined with branding and consumer behaviour."),
 ]
 
@@ -331,7 +331,7 @@ def programmes_panel(current=""):
         title = d["title"].replace(f' ({d["code"]})', "")
         return (f'<div class="deg"><a class="deg-a" href="{key}.html"{here}><b>{d["code"]}</b><span>{e(title)}</span>'
                 f'<small>{d["duration"][0].lower()} · {d["fee"]} total fee</small></a>{extra}</div>')
-    specs = "".join(f'<li><a href="mba.html#{s}">{e(n)}</a></li>' for s, n, _, _ in MBA_SPECS)
+    specs = "".join(f'<li><a href="mba.html#{s}">{e(n)}</a></li>' for s, n, _ in MBA_SPECS)
     return f'''
         <div class="degs-pg">
           <p class="drop-h">Postgraduate</p>
@@ -411,7 +411,7 @@ def cta_block():
 </section>'''
 
 def footer():
-    mba = "\n".join(f'        <li><a href="mba.html#{s}">MBA – {e(n)}</a></li>' for s, n, _, _ in MBA_SPECS)
+    mba = "\n".join(f'        <li><a href="mba.html#{s}">MBA – {e(n)}</a></li>' for s, n, _ in MBA_SPECS)
     return f'''
 <footer class="pattern-bg">
   <div class="container f-grid">
@@ -738,7 +738,7 @@ def programme_page(key, d):
     specs = ""
     if key == "mba":
         specs = '<div class="spec-strip"><div class="container"><p class="specs-h">Specialisations</p><div class="specs-inline">' + "".join(
-            f'<a href="#{s}">{e(n)}</a>' for s, n, _, _ in MBA_SPECS) + '</div></div></div>'
+            f'<a href="#{s}">{e(n)}</a>' for s, n, _ in MBA_SPECS) + '</div></div></div>'
     chip = f'<span class="spec-chip">{e(d["spec_chip"])}</span>' if d.get("spec_chip") else ""
     full_name = d["title"].replace(f" ({code})", "")
     # A phone takes one of the smaller portraits: this is the largest thing on its first screen.
