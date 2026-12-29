@@ -591,8 +591,8 @@ PROGRAMMES = {
     student="mca_reva_student.webp", student_alt="Smiling man in glasses holding a tablet", microsoft=True,
     duration=("24 Months", "4 Sem"), elig=("Bachelor's Degree", "(Min. 50%)"), fee="₹1,40,000",
     about_h='What you study <em>in the MCA</em>', about_img="about-mca.webp",
-    about=["Advanced Programming & Development", "Cloud Computing & AI Technologies", "Artificial Intelligence & Machine Learning",
-           "Database Design & Data Engineering", "Cyber Security & Secure Computing", "Industry-Ready Projects & Problem Solving"],
+    about=["Advanced Programming & Development", "Artificial Intelligence & Machine Learning", "Cyber Security & Secure Computing", "Cloud Computing & AI Technologies",
+           "Database Design & Data Engineering", "Industry Ready Projects & Problem Solving"],
     curr_intro="Four semesters, with practical labs in the first three and a major project in the fourth.",
     sems=[
       ("Programming Foundations & Software Engineering", [("Mathematics for Computer Applications", 4), ("Object Oriented Programming using JAVA", 4), ("Relational Database Management Systems", 4), ("Operating Systems", 4), ("Software Engineering", 4), "Practical Courses", ("JAVA Lab", 2), ("RDBMS Lab", 2)], 24),
@@ -672,8 +672,8 @@ PROGRAMMES = {
     student="bca_reva_student.webp", student_alt="Smiling young woman holding a laptop", microsoft=True,
     duration=("36 Months", "6 Sem"), elig=("10+2", "/ Equivalent"), fee="₹1,30,000",
     about_h='What you study <em>in the BCA</em>', about_img="about-bca.webp",
-    about=["Advanced Programming & Development", "Artificial Intelligence & Machine Learning", "Cloud Computing & Distributed Systems",
-           "Database Design & Data Engineering", "Gain practical knowledge", "Industry-Ready Projects & Problem Solving"],
+    about=["Advanced Programming & Development", "Gain practical knowledge", "Artificial Intelligence & Machine Learning", "Cloud Computing & Distributed Systems",
+           "Database Design & Data Engineering", "Industry Ready Projects & Problem Solving"],
     curr_intro="Six semesters, from programming basics to a major project. You choose one elective from each of five groups.",
     sems=[
       ("Computing Foundations & Problem Solving", [("Communicative English", 2), ("Digital Fundamentals and Computer Architecture", 4), ("Mathematics for Computer Applications-I", 4), ("Problem Solving using C", 5), ("Indian Knowledge System", 2)], 17),
