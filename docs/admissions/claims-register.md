@@ -99,7 +99,7 @@ Every course title and credit was compared row by row with the official programm
 | P6 | BBA specialisation in Finance and Banking, starting in Semester 3 | Homepage, BBA | [BBA](https://online.reva.edu.in/bba) curriculum and FAQ | `VERIFIED` |
 | P7 | MCA electives (three groups) and bridge courses; BCA electives (five groups) | MCA, BCA | [MCA](https://online.reva.edu.in/mca), [BCA](https://online.reva.edu.in/bca) | `VERIFIED` |
 | P8 | MBA semester titles, roles, career fields and "who it is for" list | MBA | [MBA](https://online.reva.edu.in/mba), same titles, topics, roles and audiences. The topics are International Business specialisation courses. On 2026-12-29 the CEO said to follow the official page as it is | `VERIFIED` |
-| P9 | BCA Semester 6: "Applied Artificial Intelligence, Security & Mobile Systems" | BCA | [BCA](https://online.reva.edu.in/bca), same title. The page also gives it to Semester 5. On 2026-12-29 the CEO said to follow the page as it is | `VERIFIED` against the page, which may be wrong |
+| P9 | BCA Semester 5: "Machine Learning, Blockchain & Mobile Systems". BCA Semester 6: "Gen AI, IoT & Intelligent Applications" | BCA | Corrected titles supplied by the CEO on 2026-12-29, after REVA confirmed that the Semester 6 title on its [BCA page](https://online.reva.edu.in/bca) was wrong. On that date the page still showed "Applied Artificial Intelligence, Security & Mobile Systems" for both semesters. The Semester 5 title was supplied as "Block Chain"; we spell it "Blockchain", as in the course name | `VERIFIED` by the CEO; recheck against the page once REVA updates it |
 | P10 | BCA topic list, including "Gain practical knowledge" | BCA | [BCA](https://online.reva.edu.in/bca) same list. On 2026-12-29 the CEO said to follow the official page as it is | `VERIFIED` |
 | P11 | 30% internal and 70% external assessment; online semester-end examinations with AI proctoring | All programme pages | All four official programme pages | `VERIFIED` |
 | P12 | Weekend live classes and recorded lectures | Homepage; programme pages | [Home](https://online.reva.edu.in/) benefits: "Weekend live classes, on-demand lectures" | `VERIFIED` |
@@ -170,6 +170,7 @@ C1 and C2 differ from the official site on purpose. The CEO confirmed both on 20
 | 2026-12-27 | BCA Semester 5: "Applied AI, Blockchain & Mobile Systems" | Official title is "Applied Artificial Intelligence, Security & Mobile Systems" |
 | 2026-12-27 | "built around verified career outcomes" | On the official home page, but it asserts evidence that nobody has shown us. Not needed |
 | 2026-12-27 | "Our team replies within 24 hours, every weekday" and "Average response under 24 hours" | The official site says this about the university's own team. Our number and inbox are different (C1, C2), and nothing measures our reply time |
+| 2026-12-29 | BCA Semesters 5 and 6: "Applied Artificial Intelligence, Security & Mobile Systems" | REVA confirmed the published Semester 6 title was wrong; both replaced with the corrected titles in P9 |
 
 The last two were supported by the official site and were removed by choice, not because they are false.
 
