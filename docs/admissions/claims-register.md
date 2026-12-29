@@ -56,7 +56,7 @@ text for this strip names the wrong bodies for several logos, so it is not a sou
 
 | # | Claim on our site | Where | Official source | Status |
 |---|---|---|---|---|
-| I1 | 16,000+ on-campus students | Homepage About | [Home](https://online.reva.edu.in/) "Who we are". The [About](https://online.reva.edu.in/about-us) page says "15,000+ Learners" | `VERIFIED` |
+| I1 | 16,000+ on-campus students | Homepage About | [Home](https://online.reva.edu.in/) "Who we are". The [About](https://online.reva.edu.in/about-us) page says "Trusted by 15,000+ Learners", so our About Us page uses that figure (#75) | `VERIFIED` |
 | I2 | "20+ years of legacy" and "two decades of academic rigour" | About Us recognition | [About](https://online.reva.edu.in/about-us/): "20+ Yrs of Legacy"; [Admissions](https://online.reva.edu.in/admissions): "Two decades of academic rigour" | `VERIFIED`. Used by CEO decision, 2026-12-29: follow REVA's site. It also gives I3 (2012), so keep the two in separate sections |
 | I3 | Established 2012 | Homepage hero | [Home](https://online.reva.edu.in/) hero | `VERIFIED` |
 | I4 | Postal address, Rukmini Knowledge Park | Footer | [Home](https://online.reva.edu.in/) footer | `VERIFIED` |
@@ -144,7 +144,7 @@ come from `PROGRAMMES`, so the rows above cover them.
 | ID | Claim | Where | Source | Status |
 |---|---|---|---|---|
 | G1 | Vision, three mission statements and learning philosophy, word for word | About Us | [About](https://online.reva.edu.in/about-us/) | `VERIFIED`, quoted exactly |
-| G2 | Messages from Dr. P. Shyama Raju (Founder and Chancellor) and Dr. M. Dhanamjaya (Registrar) | About Us leadership | [About](https://online.reva.edu.in/about-us/) | `VERIFIED`. Whole sentences, unchanged; each message is an excerpt |
+| G2 | Messages from Dr. P. Shyama Raju (Founder and Chancellor) and Dr. M. Dhanamjaya (Registrar) | About Us leadership | [About](https://online.reva.edu.in/about-us/) | `VERIFIED`. Each message is shown in full as it appears on that page, unchanged |
 | G3 | Photographs of the Chancellor and the Registrar | About Us leadership | Chancellor: [About](https://online.reva.edu.in/about-us/), `Founder-Chancellor-REVA-University.webp` (cropped). Registrar: [Registrar's Message](https://www.reva.edu.in/registrar-s-message) (cropped) | Both checked on 29 December 2026 against the captioned photographs on the university's [leadership page](https://www.reva.edu.in/leadership-management). **Do not use the Registrar photo on online.reva.edu.in** (`Pro-Chancellor.png`): it shows someone else (#70). Check any photograph of a named person against a second official page before using it |
 | G4 | Curriculum developed with industry partners; senior academicians and industry professionals as faculty; degrees with the same academic weight as on-campus programmes; live and recorded classes, LMS, mentorship, forums | About Us learning experience | [About](https://online.reva.edu.in/about-us/) | `VERIFIED` |
 | G5 | Two intakes, January and August | Admissions banner | [Admissions](https://online.reva.edu.in/admissions): "Two intakes - January - August" | `VERIFIED` |
