@@ -15,7 +15,8 @@ The PDF is not in this repository, because the repository is public. Ask the CEO
 |---|---|
 | Above and below the logo | 2x |
 | Left and right of the logo | 4x |
-| Between the symbol and the name | 3.5x |
+
+In the horizontal logo, the gap between the symbol and the name is fixed at 3.5x. Do not widen or narrow it.
 
 **NAAC logo.** REVA has its own NAAC A+ logo. The same two colour versions apply. Beside the REVA logo, it lines up with the top and bottom of the symbol and is never larger than the REVA logo. This site states the grade in words and does not use the NAAC logo.
 
