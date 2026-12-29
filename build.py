@@ -58,10 +58,6 @@ UNIVERSITY = {
         "addressRegion": "Karnataka",
         "addressCountry": "IN",
     },
-    "sameAs": [
-        "https://www.facebook.com/REVAUniversityofficial/",
-        "https://www.youtube.com/@revauniversity_official",
-    ],
 }
 
 SITE_NODES = [
@@ -87,10 +83,6 @@ SITE_NODES = [
             "telephone": "+918951960141",
             "email": "admissions@revaonline.in",
         },
-        "sameAs": [
-            "https://www.instagram.com/revauniversity_online",
-            "https://www.linkedin.com/in/reva-online-1426b1448",
-        ],
     },
     {
         "@type": "WebSite",
@@ -430,13 +422,6 @@ def footer():
       <div class="f-row"><img src="location.svg" alt="" loading="lazy"><span>Rukmini Knowledge Park, Kattigenahalli, Yelahanka, Bangalore, Karnataka, India, 560&nbsp;064</span></div>
       <div class="f-row"><img src="calling.svg" alt="" loading="lazy"><a href="tel:+918951960141">+91 89519 60141</a></div>
       <div class="f-row"><img src="mail.svg" alt="" loading="lazy"><a href="mailto:admissions@revaonline.in">admissions@revaonline.in</a></div>
-      <h2 class="f-follow">Connect with us</h2>
-      <div class="f-social">
-        <a href="https://www.facebook.com/REVAUniversityofficial/" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)"><img src="facebook.svg" alt="" loading="lazy"></a>
-        <a href="https://www.youtube.com/@revauniversity_official" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"><img src="youtube.svg" alt="" loading="lazy"></a>
-        <a href="https://www.instagram.com/revauniversity_online" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><img src="instagram.svg" alt="" loading="lazy"></a>
-        <a href="https://www.linkedin.com/in/reva-online-1426b1448" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><img src="linkden.svg" alt="" loading="lazy"></a>
-      </div>
     </div>
     <div>
       <h2>Programmes</h2>
@@ -799,7 +784,6 @@ def programme_page(key, d):
     <img class="knot" src="Banner-logo-gradint.webp" alt="" aria-hidden="true" loading="lazy">
     <div class="p-hero-copy">
       <p class="crumb"><a href="/">Home</a> / <a href="/#programmes">Programmes</a> / {code}</p>
-      <p class="kicker">UGC-entitled degree · NAAC A+</p>
       {title_html}
       {chip}
       <p class="sub">{e(d["desc"])}</p>
@@ -827,7 +811,7 @@ def programme_page(key, d):
 
 <section class="benefits">
   <div class="container">
-    <div class="rv"><p class="kicker">Programme overview</p><h2>Why choose <span style="color:var(--red)">REVA</span> Online</h2>
+    <div class="rv"><h2>Why choose <span style="color:var(--red)">REVA</span> Online</h2>
     <p class="lead" style="margin-top:12px">Live and recorded classes, career support, practical projects and industry insights.</p></div>
     <div class="why4">
       <div class="rv"><img src="Flexible-Learning.svg" alt="" loading="lazy"><h3>Flexible learning</h3><p>Attend live classes or access recorded lectures at any time.</p></div>
@@ -837,7 +821,6 @@ def programme_page(key, d):
     </div>
     <div class="about-grid">
       <div class="rv">
-        <p class="kicker">About the programme</p>
         <h2 class="abt">{d["about_h"].replace("<em>", '<span style="color:var(--red)">').replace("</em>", "</span>")}</h2>
         <ul class="spec-list">{about}</ul>
         <a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a>
@@ -849,7 +832,7 @@ def programme_page(key, d):
 
 <section class="programs grid-bg" id="curriculum">
   <div class="container">
-    <div class="rv"><p class="kicker">Programme structure</p><h2>Detailed semester-wise <em>curriculum</em></h2>
+    <div class="rv"><h2>Detailed semester-wise <em>curriculum</em></h2>
     <p class="lead" style="margin-top:12px">{e(d["curr_intro"])} <b style="color:var(--ink)">{total} credits in total.</b></p></div>
     <div class="curr">
       {"".join(sem_html(i, *s) for i, s in enumerate(d["sems"]))}
@@ -861,7 +844,7 @@ def programme_page(key, d):
 
 <section class="journey">
   <div class="container">
-    <div class="rv"><p class="kicker">Evaluation</p><h2>A structured <span style="color:var(--red)">evaluation process</span></h2>
+    <div class="rv"><h2>A structured <span style="color:var(--red)">evaluation process</span></h2>
     <p class="lead" style="margin-top:12px">{e(d["eval_intro"])}</p></div>
     <div class="eval">
       <div class="ev rv"><div class="ev-h"><small>Internal assessment</small><b>30%</b></div><div class="bar"><i style="width:30%"></i></div>
@@ -874,7 +857,7 @@ def programme_page(key, d):
 
 <section class="benefits grid-bg">
   <div class="container">
-    <div class="head rv" style="margin-bottom:0"><div><p class="kicker">Online learning</p><h2>A technology-enabled <span style="color:var(--red)">learning experience</span></h2>
+    <div class="head rv" style="margin-bottom:0"><div><h2>A technology-enabled <span style="color:var(--red)">learning experience</span></h2>
     <p class="lead" style="margin-top:12px">{e(d["learn_intro"])}</p></div><a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a></div>
     <div class="learn2">{"".join(f'<div class="li rv"><img src="{im}" alt="" loading="lazy"><div class="b"><h3>{e(t)}</h3><p>{e(p)}</p></div></div>' for im, t, p in d["learn_cards"])}</div>
     <div class="tiles rv">{tiles_html}</div>
@@ -883,7 +866,7 @@ def programme_page(key, d):
 
 <section class="faq">
   <div class="container">
-    <div class="rv"><p class="kicker">Careers</p><h2>Career opportunities <em>after the {code}</em></h2></div>
+    <div class="rv"><h2>Career opportunities <em>after the {code}</em></h2></div>
     <div class="career">
       <div class="cbox rv"><h3>Career pathways <em>and roles</em></h3><p>{e(d["career_intro"])}</p><h4>Roles</h4><ul>{roles}</ul></div>
       <div class="csup">
@@ -891,7 +874,7 @@ def programme_page(key, d):
         <div class="rv"><h3>Industry exposure</h3><p>Guest lectures and webinars with industry professionals.</p></div>
       </div>
     </div>
-    <div class="rv" id="eligibility"><p class="kicker">Admission criteria</p><h2>Eligibility and <span style="color:var(--red)">learner profiles</span></h2>
+    <div class="rv" id="eligibility"><h2>Eligibility and <span style="color:var(--red)">learner profiles</span></h2>
     <p class="lead">Eligibility: <b>{e(elig_line)}</b></p></div>
     <div class="fit">{fit}</div>
   </div>
@@ -899,7 +882,7 @@ def programme_page(key, d):
 
 <section class="p-steps grid-dark">
   <div class="container">
-    <div class="head rv"><div><p class="kicker">Admissions</p><h2>A structured admission process <em>in six steps</em></h2></div><a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a></div>
+    <div class="head rv"><div><h2>A structured admission process <em>in six steps</em></h2></div><a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a></div>
     <div class="steps">{steps_html}</div>
   </div>
 </section>
@@ -907,7 +890,6 @@ def programme_page(key, d):
 <section class="faq" id="faq">
   <div class="container faq-grid">
     <div class="rv">
-      <p class="kicker">Admissions support</p>
       <h2>Frequently asked questions <em>about the {code}</em></h2>
       <p class="lead">For further information, please contact an admissions counsellor.</p>
       <a href="#" class="faq-help js-enquire"><img src="calling.svg" alt="" loading="lazy"><div><b>Talk to a counsellor</b><span>Request a free callback</span></div></a>
@@ -925,7 +907,7 @@ def programme_page(key, d):
 
 
 # ------------------------------------------------------------------ about, admissions, contact
-def info_banner(crumb, kicker, h1, line, sub, ctas, portrait, facts):
+def info_banner(crumb, h1, line, sub, ctas, portrait, facts):
     """The programme banner for a page that is not a programme. facts: (label, value, note), value may be HTML."""
     bar = "".join(f'<div><small>{t}</small><b>{v}</b>{f"<i>{n}</i>" if n else ""}</div>' for t, v, n in facts)
     return f'''<section class="p-hero" id="top">
@@ -935,7 +917,6 @@ def info_banner(crumb, kicker, h1, line, sub, ctas, portrait, facts):
     <img class="knot" src="Banner-logo-gradint.webp" alt="" aria-hidden="true" loading="lazy">
     <div class="p-hero-copy">
       <p class="crumb"><a href="/">Home</a> / {crumb}</p>
-      <p class="kicker">{kicker}</p>
       <h1>{h1} <span>{line}</span></h1>
       <p class="sub">{sub}</p>
       <div class="hero-ctas">{ctas}</div>
@@ -967,11 +948,10 @@ def info_page(key, kind, crumb, title, desc, sections):
     return head(title, desc, f"{key}.html", graph) + body
 
 
-def faq_section(kicker, heading, pairs):
+def faq_section(heading, pairs):
     return f'''<section class="faq" id="faq">
   <div class="container faq-grid">
     <div class="rv">
-      <p class="kicker">{kicker}</p>
       <h2>{heading}</h2>
       <p class="lead">For further information, please contact an admissions counsellor.</p>
       <a href="#" class="faq-help js-enquire"><img src="calling.svg" alt="" loading="lazy"><div><b>Talk to a counsellor</b><span>Request a free callback</span></div></a>
@@ -1001,7 +981,7 @@ def about_page():
         <figcaption><b>{e(x["name"])}</b><span>{e(x["role"])}</span></figcaption>
       </figure>''' for x in sp.LEADERS)
     banner = info_banner(
-        "About Us", "About REVA University Online", "About REVA Online", "Online degrees from REVA University",
+        "About Us", "About REVA Online", "Online degrees from REVA University",
         "Flexible, UGC-entitled programmes for learners and working professionals.",
         f'<a href="/#programmes" class="btn btn-red">Explore programmes {ARR}</a><a href="#vision" class="link-u">Vision and mission</a>',
         ("REVA-University-student.webp", "Smiling graduate in a cap and gown holding a degree scroll"),
@@ -1014,7 +994,6 @@ def about_page():
 <section class="benefits">
   <div class="container about-grid">
     <div class="rv">
-      <p class="kicker">About REVA</p>
       <h2>A legacy of academic excellence, <em>delivered online</em></h2>
       <p class="lead">REVA University was established under the leadership of Dr. P. Shyama Raju to make quality, industry-relevant education accessible to all. The REVA Centre for Distance and Online Education (CDOE) extends the university’s academic programmes to learners worldwide through flexible, technology-driven education.</p>
       <p class="lead">The university is entitled by UGC, approved by AICTE and accredited with an A+ grade by NAAC. It is recognised for education, innovation, research and student development, and has 16,000+ students on campus.</p>
@@ -1025,7 +1004,7 @@ def about_page():
 
 <section class="journey" id="vision">
   <div class="container">
-    <div class="rv"><p class="kicker">Vision and mission</p><h2>Shaping the future of <em>online education</em></h2></div>
+    <div class="rv"><h2>Shaping the future of <em>online education</em></h2></div>
     <div class="vm">
       <div class="vm-v rv">
         <div><h3>Vision</h3><p>{e(sp.VISION)}</p></div>
@@ -1038,7 +1017,7 @@ def about_page():
 
 <section class="benefits" id="learning">
   <div class="container">
-    <div class="rv"><p class="kicker">Learning experience</p><h2>A structured and flexible <em>learning environment</em></h2>
+    <div class="rv"><h2>A structured and flexible <em>learning environment</em></h2>
     <p class="lead lead-gap">Live classes, faculty mentorship and peer learning support each stage of the programme.</p></div>
     <div class="why4 why3">{strengths}</div>
     <div class="fit">{learning}</div>
@@ -1047,7 +1026,7 @@ def about_page():
 
 <section class="certs grid-dark" id="recognition">
   <div class="container">
-    <div class="rv"><p class="kicker">Recognition and accreditation</p><h2>Recognised by India’s <em>higher education bodies</em></h2>
+    <div class="rv"><h2>Recognised by India’s <em>higher education bodies</em></h2>
     <p class="lead">Each online programme reflects REVA University’s commitment to academic quality, credibility and learner success.</p></div>
     <div class="cert-grid">{marks}</div>
   </div>
@@ -1057,7 +1036,7 @@ def about_page():
 
 <section class="programs" id="leadership">
   <div class="container">
-    <div class="rv"><p class="kicker">Leadership</p><h2>Guided by experienced <em>academic leadership</em></h2></div>
+    <div class="rv"><h2>Guided by experienced <em>academic leadership</em></h2></div>
     <div class="leaders">{leaders}
     </div>
   </div>
@@ -1076,7 +1055,7 @@ def admissions_page():
     docs = "".join(f'<div class="rv"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in sp.DOCUMENTS)
     payment = "".join(f'<div class="tri-c rv"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in sp.PAYMENT)
     banner = info_banner(
-        "Admissions", "Admissions open", "Admissions", "Online MBA, MCA, BBA and BCA programmes",
+        "Admissions", "Admissions", "Online MBA, MCA, BBA and BCA programmes",
         "A guided online admission process for working professionals and fresh graduates.",
         f'<a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a><a href="#process" class="link-u">View admission process</a>',
         ("mba_reva_student.webp", "Smiling man in a navy suit holding a laptop"),
@@ -1090,7 +1069,7 @@ def admissions_page():
 
 <section class="programs" id="programme-fees">
   <div class="container">
-    <div class="head rv"><div><p class="kicker">Eligibility and fees</p><h2>Programme eligibility <em>and total fees</em></h2>
+    <div class="head rv"><div><h2>Programme eligibility <em>and total fees</em></h2>
     <p class="lead">Admission is open to working professionals and fresh graduates across India. The fee stated is the total for all semesters.</p></div></div>
     <div class="fee-cards">{cards}</div>
   </div>
@@ -1098,14 +1077,14 @@ def admissions_page():
 
 <section class="p-steps grid-dark" id="process">
   <div class="container">
-    <div class="head rv"><div><p class="kicker">Admission process</p><h2>From enquiry to enrolment <em>in six steps</em></h2></div><a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a></div>
+    <div class="head rv"><div><h2>From enquiry to enrolment <em>in six steps</em></h2></div><a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a></div>
     <div class="steps">{admission_steps()}</div>
   </div>
 </section>
 
 <section class="benefits" id="documents">
   <div class="container">
-    <div class="rv"><p class="kicker">Required documents</p><h2>Documents for <em>your application</em></h2>
+    <div class="rv"><h2>Documents for <em>your application</em></h2>
     <p class="lead lead-gap">Documents are uploaded online as soft copies in PDF or JPG format, each under 5 MB.</p></div>
     <div class="fit fit4">{docs}</div>
   </div>
@@ -1113,18 +1092,18 @@ def admissions_page():
 
 <section class="journey" id="payment">
   <div class="container">
-    <div class="rv"><p class="kicker">Financial assistance</p><h2>Flexible <em>payment options</em></h2>
+    <div class="rv"><h2>Flexible <em>payment options</em></h2>
     <p class="lead lead-gap">The university works with eight financing partners and offers several payment structures.</p></div>
     <div class="tri">{payment}</div>
   </div>
 </section>
 
-{faq_section("Admissions support", "Frequently asked questions <em>about admissions</em>", sp.ADMISSIONS_FAQS)}''')
+{faq_section("Frequently asked questions <em>about admissions</em>", sp.ADMISSIONS_FAQS)}''')
 
 
 def contact_page():
     banner = info_banner(
-        "Contact Us", "Admissions support", "Contact Us", "Connect with the admissions team",
+        "Contact Us", "Contact Us", "Connect with the admissions team",
         "The admissions team is available to assist with programmes, eligibility, fees and the application process.",
         f'<a href="#" class="btn btn-red js-enquire">Request a callback {ARR}</a><a href="tel:+918951960141" class="link-u">Call now</a>',
         ("bca_reva_student.webp", "Smiling young woman holding a laptop"),
@@ -1140,7 +1119,6 @@ def contact_page():
 <section class="benefits" id="campus">
   <div class="container about-grid">
     <div class="rv">
-      <p class="kicker">Campus address</p>
       <h2>REVA University, <em>Bangalore</em></h2>
       <address class="reach">
         <div><img src="location.svg" alt="" loading="lazy"><p><b>Address</b>Rukmini Knowledge Park, Kattigenahalli, Yelahanka, Bangalore, Karnataka, India, 560&nbsp;064<br><a href="{sp.MAP_URL}" target="_blank" rel="noopener">Open in Maps{NEW_TAB}</a></p></div>
@@ -1158,7 +1136,7 @@ def contact_page():
   </div>
 </section>
 
-{faq_section("Help and FAQs", "Frequently asked <em>questions</em>", sp.CONTACT_FAQS)}''')
+{faq_section("Frequently asked <em>questions</em>", sp.CONTACT_FAQS)}''')
 
 
 INFO_PAGES = {"about": about_page, "admissions": admissions_page, "contact": contact_page}

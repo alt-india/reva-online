@@ -136,7 +136,7 @@ def common(name, source, canonical):
     check(name, "organisation email is in the footer", org["contactPoint"]["email"] in footer)
     for part in ("streetAddress", "addressLocality", "addressRegion"):
         check(name, f"organisation {part} is in the footer", org["address"][part] in footer)
-    for link in org["sameAs"] + nodes["CollegeOrUniversity"]["sameAs"]:
+    for link in org.get("sameAs", []) + nodes["CollegeOrUniversity"].get("sameAs", []):
         check(name, f"{link} is linked on the page", f'href="{link}"' in source)
     return nodes, title, desc
 

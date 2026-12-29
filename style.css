@@ -28,8 +28,6 @@ h1,h2,h3,h4{letter-spacing:-.025em;line-height:1.14;font-weight:700}
 h2{font-size:clamp(34px,2.9vw,46px);text-wrap:balance}
 h2 em{font-style:normal;color:var(--red)}
 @media (max-width:900px){h2 em{display:block}}
-.kicker{font-size:16px;font-weight:400;letter-spacing:.06em;color:var(--ink);margin-bottom:12px;display:flex;gap:10px}
-.kicker::before{content:"";flex:none;width:8px;height:8px;margin-top:.5em;background:var(--red);border-radius:1px}
 .lead{color:var(--muted);font-size:18px;max-width:1000px;text-wrap:pretty}
 @media (min-width:561px){.lead b{white-space:nowrap}}
 
@@ -141,7 +139,6 @@ section>.container{position:relative;z-index:1}
 .hero{background:var(--ink);color:#fff;overflow:hidden;isolation:isolate}
 .hero-grid{flex:1;display:grid;grid-template-columns:1.02fr .98fr;gap:32px;position:relative;z-index:1}
 .hero-copy{align-self:center;padding:24px 0}
-.hero .kicker{color:rgba(255,255,255,.86);margin-bottom:22px}
 .hero h1{font-size:clamp(36px,4.6vw,60px);font-weight:700;margin-bottom:22px;max-width:640px;text-wrap:balance}
 .hero h1 em{font-style:normal;color:#F0413E}
 .hero .sub{color:rgba(255,255,255,.76);font-size:17px;max-width:540px;margin-bottom:36px}
@@ -160,7 +157,7 @@ section>.container{position:relative;z-index:1}
 
 /* ---------- logo bands ---------- */
 .logo-band{padding:32px 0 36px;background:#fff;border-bottom:1px solid var(--line)}
-.logo-band .kicker{margin-bottom:22px}
+.logo-band .strip-h{font-size:18px;letter-spacing:-.01em;margin-bottom:22px}
 .logos{display:flex;justify-content:space-between;align-items:center;gap:24px}
 .logos img{height:52px;width:auto;max-width:124px;object-fit:contain}
 .logos.partners img{height:62px;min-width:0;flex:0 1 auto}
@@ -229,7 +226,6 @@ section>.container{position:relative;z-index:1}
 
 /* ---------- certifications ---------- */
 .certs{background:var(--ink);color:#fff}
-.certs .kicker{color:rgba(255,255,255,.86)}
 .certs h2 em{color:#F0413E}
 .certs .lead{color:rgba(255,255,255,.76);margin-top:12px}
 .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
@@ -311,11 +307,6 @@ footer{background-color:var(--cream);border-top:1px solid var(--line);padding:56
 .f-about{max-width:280px;margin-bottom:20px}
 .f-row{display:flex;gap:12px;align-items:flex-start;max-width:280px}
 .f-row img{width:18px;height:18px;margin-top:2px;flex:none}
-.f-social{display:flex;gap:10px}
-footer .f-follow{margin:24px 0 12px}
-.f-social a{width:44px;height:44px;border-radius:50%;border:1px solid #F2C4C3;display:grid;place-items:center;transition:.25s;background:#fff}
-.f-social a:hover{background:var(--pink);border-color:var(--red);transform:translateY(-2px)}
-.f-social img{width:18px;height:18px}
 footer h2{color:var(--ink);font-size:17px;font-weight:700;margin-bottom:16px}
 footer h3{color:var(--ink);font-size:15px;font-weight:600;margin:10px 0 4px}
 footer ul{list-style:none}
@@ -395,7 +386,6 @@ footer li a:hover,footer li button:hover{color:var(--red)}
 }
 @media (max-width:560px){
   section{padding:44px 0}
-  .kicker{font-size:15px;margin-bottom:10px}
   .hero h1{font-size:34px}
   .hero .sub{font-size:16px}
   .hero-meta b{font-size:26px}
@@ -458,7 +448,6 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
 .p-hero-visual{grid-column:2;grid-row:1/3}
 .facts-bar{grid-column:1/-1;grid-row:3}
 .crumb{font-size:13px;color:rgba(255,255,255,.65);margin-bottom:18px}
-.p-hero .kicker{color:rgba(255,255,255,.86);margin-bottom:16px}
 .crumb a:hover{color:#fff}
 .p-hero h1{font-size:clamp(38px,4.6vw,60px);font-weight:700;margin-bottom:18px}
 .p-hero h1 span{display:block;margin-top:8px;font-size:clamp(21px,2.3vw,30px);font-weight:600;line-height:1.25;letter-spacing:-.015em}
@@ -502,7 +491,7 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
 }
 /* laptop windows with little height: the same banner, set tighter */
 @media (min-width:901px) and (max-height:819px){
-  .crumb,.p-hero .kicker,.p-hero h1,.p-hero .spec-chip{margin-bottom:10px}
+  .crumb,.p-hero h1,.p-hero .spec-chip{margin-bottom:10px}
   .p-hero h1{font-size:clamp(36px,3.4vw,46px)}
   .p-hero h1 span{margin-top:4px;font-size:22px}
   .p-hero .sub{font-size:15.5px;max-width:600px;margin-bottom:16px}
@@ -513,7 +502,6 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
 }
 @media (min-width:901px) and (max-width:1100px){.facts-bar b{font-size:18px}}
 /* The banners keep their own type; the larger sizes are for the sections below. */
-.hero .kicker,.p-hero .kicker{font-size:14px;font-weight:500}
 .hero .btn,.p-hero .btn{font-size:15px;font-weight:600}
 .why4{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:32px;padding-bottom:40px;border-bottom:1px solid var(--line)}
 .why4 img{width:46px;height:46px;margin:0 0 12px}
@@ -601,7 +589,6 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
 .fit p{font-size:16px;color:var(--muted)}
 .p-steps{background:var(--ink);color:#fff}
 .p-steps .head h2{color:#fff}
-.p-steps .head .kicker{color:#fff}
 .p-steps .step{text-align:left;padding:0 6px 0 0}
 .p-steps .step .ic{background:#fff;border-color:#fff;margin-left:0}
 .p-steps .step p{color:rgba(255,255,255,.7)}
@@ -627,7 +614,7 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
   .career ul{font-size:16px}
   .ctable,.el-two .el-t td{font-size:15px}
   .ctable th{font-size:14px}
-  .crumb,.p-hero .kicker,.p-hero h1,.p-hero .spec-chip{margin-bottom:10px}
+  .crumb,.p-hero h1,.p-hero .spec-chip{margin-bottom:10px}
   .p-hero .sub{font-size:16px;margin-bottom:18px}
   .p-hero-visual{flex:1 1 0;min-height:200px;flex-direction:column;align-items:center;justify-content:flex-start;align-self:auto;margin:16px -18px 0;overflow:hidden}
   .p-hero-visual img{position:relative;inset:auto;flex:none;width:min(88%,440px);height:auto;margin-top:auto}
@@ -679,7 +666,7 @@ body[data-prog] main>.benefits+.programs{border-top:1px solid var(--line)}
 }
 /* small phones: tighter, so the words and the face still share one screen */
 @media (max-width:375px){
-  .hero .kicker,.hero h1{margin-bottom:14px}
+  .hero h1{margin-bottom:14px}
   .hero h1{font-size:31px}
   .hero .sub{font-size:15px;margin-bottom:18px}
   .hero-meta{margin-top:16px;padding-top:14px}

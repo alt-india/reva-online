@@ -169,7 +169,7 @@ come from `PROGRAMMES`, so the rows above cover them.
 | C1 | Phone and WhatsApp +91 89519 60141 | Footer, form panels, `main.js` | +91 81053 66623 | Confirmed by the CEO, 2026-12-28 |
 | C2 | admissions@revaonline.in | Footer | admissions.ol@reva.edu.in | Confirmed by the CEO, 2026-12-28 |
 | C3 | "Share your details to request a call from an admissions counsellor" and "Your request for a call … has gone to the admissions team" | Enquiry form | No equivalent. It describes the request and does not promise a call or a time | Description of our own form |
-| C4 | Facebook, YouTube, Instagram and LinkedIn links | Footer | [Home](https://online.reva.edu.in/) footer | `VERIFIED` |
+| C4 | Facebook, YouTube, Instagram and LinkedIn links | Not shown for now (removed at the CEO's request, #73) | [Home](https://online.reva.edu.in/) footer | `VERIFIED` |
 
 C1 and C2 differ from the official site on purpose. The CEO confirmed both on 2026-12-28 (issue #49).
 
