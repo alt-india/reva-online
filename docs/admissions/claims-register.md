@@ -44,7 +44,7 @@ These need the university or the CEO. Nothing here has been resolved by assumpti
 |---|---|---|---|---|
 | R1 | "UGC-entitled" | Homepage hero, benefits, FAQ, footer; MCA and MBA FAQ | [Home](https://online.reva.edu.in/) hero; [MCA](https://online.reva.edu.in/mca) FAQ | `VERIFIED` |
 | R2 | NAAC grade A+ | Homepage hero and About; page description | [Home](https://online.reva.edu.in/) hero and "Who we are" | `VERIFIED` |
-| R3 | "An AICTE-approved MCA" | Not used. Removed from the menu before 2026-12-29 | [Home](https://online.reva.edu.in/) menu | `VERIFIED`, not used |
+| R3 | The university is approved by AICTE | About Us overview | [About](https://online.reva.edu.in/about-us/): "Entitled by UGC, approved by AICTE, and accredited with an A+ Grade by NAAC" | `VERIFIED`, about the university. Do not write "AICTE-approved MCA" |
 | R4 | The degrees are evaluated internationally by World Education Services (WES). Never say WES evaluated the university | Homepage benefits | [Home](https://online.reva.edu.in/): "internationally evaluated by WES" | `VERIFIED` |
 | R5 | Degrees are offered "under the UGC regulations that apply to online degrees" | Homepage and programme FAQs | [Home](https://online.reva.edu.in/) FAQ: "in accordance with applicable UGC regulations" | `VERIFIED` |
 | R6 | Ten logos under "Accreditations, rankings and memberships": NBA, NIRF, AACSB Business Education Alliance member, QS World University Rankings, THE Interdisciplinary Science 2025, THE World University Rankings 2025, THE Impact Rankings, QS I-GAUGE Diamond, The Week, GHRDC | Homepage strip | [Home](https://online.reva.edu.in/) strip. Eight image files are byte-identical; `reva-certificates8.svg` and `reva-certificates11.webp` are different files showing the same logos. Its heading, "Recognised & Accredited by", was not used because most of the logos are rankings or a membership | `VERIFIED` |
@@ -57,7 +57,7 @@ text for this strip names the wrong bodies for several logos, so it is not a sou
 | # | Claim on our site | Where | Official source | Status |
 |---|---|---|---|---|
 | I1 | 16,000+ on-campus students | Homepage About | [Home](https://online.reva.edu.in/) "Who we are". The [About](https://online.reva.edu.in/about-us) page says "15,000+ Learners" | `VERIFIED` |
-| I2 | "two decades of academic rigour" | Removed 2026-12-27: it contradicts I3 on the same page | [Home](https://online.reva.edu.in/) "Who we are" | `DISPUTED` against I3, not used |
+| I2 | "20+ years of legacy" and "two decades of academic rigour" | About Us recognition | [About](https://online.reva.edu.in/about-us/): "20+ Yrs of Legacy"; [Admissions](https://online.reva.edu.in/admissions): "Two decades of academic rigour" | `VERIFIED`. Used by CEO decision, 2026-12-29: follow REVA's site. It also gives I3 (2012), so keep the two in separate sections |
 | I3 | Established 2012 | Homepage hero | [Home](https://online.reva.edu.in/) hero | `VERIFIED` |
 | I4 | Postal address, Rukmini Knowledge Park | Footer | [Home](https://online.reva.edu.in/) footer | `VERIFIED` |
 | I5 | Photographs show REVA students | Not claimed anywhere on the site. The CEO confirmed it for the earlier photographs only (issue #18); all were replaced on 2026-12-28 (issue #47) | None for the current set | `UNVERIFIED`, not used |
@@ -134,7 +134,27 @@ Written on branch `ws/4-seo`, checked against the official site on 2026-12-27.
 | Q4 | "Is the Online [programme] UGC-entitled?" Yes | Programme FAQ | All four official programme pages call the degree UGC-entitled. The [MCA](https://online.reva.edu.in/mca) FAQ gives the same answer | `VERIFIED` |
 | Q5 | Exams are online with AI proctoring for 70%. Assignments, quizzes and projects are part of the other 30% | Programme FAQ | Evaluation section on all four official programme pages | `VERIFIED` |
 | Q6 | Documents: mark sheets, government ID, passport-size photograph, and others the university asks for | Homepage FAQ | [Admissions](https://online.reva.edu.in/admissions) FAQ, same list | `VERIFIED` |
-| Q7 | The fee can be paid term by term; an EMI plan or financial assistance may be possible through an approved finance partner | Homepage FAQ | [Admissions](https://online.reva.edu.in/admissions) FAQ, same facts. The visible part of that page is firmer: "Choose from EMI plans and term-wise fee payment options" | `VERIFIED`. No partner, rate or amount may be added |
+| Q7 | The fee can be paid term by term; an EMI plan or financial assistance may be available through an approved finance partner. 0% EMI for 12 months through NBFC partners, eight financing partners, corporate sponsorship with a letter of support and GST invoicing | Homepage and Admissions FAQ; Admissions payment options | [Admissions](https://online.reva.edu.in/admissions), FAQ and payment section, read 2026-12-29 | `VERIFIED`. Do not name a partner or publish an instalment amount |
+
+## About Us, Admissions and Contact pages (issue #65)
+
+Read as a visitor sees them on 2026-12-29. Fees, durations, credits and eligibility on the Admissions page
+come from `PROGRAMMES`, so the rows above cover them.
+
+| ID | Claim | Where | Source | Status |
+|---|---|---|---|---|
+| G1 | Vision, three mission statements and learning philosophy, word for word | About Us | [About](https://online.reva.edu.in/about-us/) | `VERIFIED`, quoted exactly |
+| G2 | Messages from Dr. P. Shyama Raju (Founder and Chancellor) and Dr. M. Dhanamjaya (Registrar) | About Us leadership | [About](https://online.reva.edu.in/about-us/) | `VERIFIED`. Whole sentences, unchanged; each message is an excerpt |
+| G3 | Photographs of the Chancellor and the Registrar | About Us leadership | [About](https://online.reva.edu.in/about-us/), `Founder-Chancellor-REVA-University.webp` (cropped) and `Registrar.png` | REVA's own published photographs. Ask the university for larger originals |
+| G4 | Curriculum developed with industry partners; senior academicians and industry professionals as faculty; degrees with the same academic weight as on-campus programmes; live and recorded classes, LMS, mentorship, forums | About Us learning experience | [About](https://online.reva.edu.in/about-us/) | `VERIFIED` |
+| G5 | Two intakes, January and August | Admissions banner | [Admissions](https://online.reva.edu.in/admissions): "Two intakes - January - August" | `VERIFIED` |
+| G6 | Merit-based admission; most programmes have no entrance examination | Admissions banner and FAQ | [Admissions](https://online.reva.edu.in/admissions): "Most programmes are merit-based, no exam" | `VERIFIED`. Keep "most" |
+| G7 | Fully online application, about 10 minutes | Admissions banner | [Admissions](https://online.reva.edu.in/admissions) | `VERIFIED` |
+| G8 | Documents as PDF or JPG, under 5 MB each; passport copy for international and NRI applicants only | Admissions documents | [Admissions](https://online.reva.edu.in/admissions) | `VERIFIED` |
+| G9 | International and SAARC students welcome; scholarships may be available as announced; LMS access after admission is confirmed and the fee is paid | Admissions FAQ | [Admissions](https://online.reva.edu.in/admissions) FAQ | `VERIFIED`. Keep "eligible" and "may" |
+| G10 | Reply within 24 hours; most enquiries addressed within standard working hours | Contact banner and FAQ | [Contact](https://online.reva.edu.in/contactus): "Reply within 24 hrs" and FAQ | `VERIFIED` for REVA's team. Used by CEO decision, 2026-12-29: follow REVA's site. Enquiries here reach our own number and inbox (C1, C2), so our team must meet it |
+| G11 | Free counselling | Contact banner | [Contact](https://online.reva.edu.in/contactus): "Free counselling" | `VERIFIED` |
+| G12 | Campus address and map link | Contact | [Contact](https://online.reva.edu.in/contactus) | `VERIFIED` |
 
 ## Outcomes
 
@@ -169,10 +189,10 @@ C1 and C2 differ from the official site on purpose. The CEO confirmed both on 20
 | 2026-12-27 | "within 2 years" beside 2.4x in the hero | Official period is "Within 2 years of graduation" |
 | 2026-12-27 | BCA Semester 5: "Applied AI, Blockchain & Mobile Systems" | Official title is "Applied Artificial Intelligence, Security & Mobile Systems" |
 | 2026-12-27 | "built around verified career outcomes" | On the official home page, but it asserts evidence that nobody has shown us. Not needed |
-| 2026-12-27 | "Our team replies within 24 hours, every weekday" and "Average response under 24 hours" | The official site says this about the university's own team. Our number and inbox are different (C1, C2), and nothing measures our reply time |
+| 2026-12-27 | "Our team replies within 24 hours, every weekday" and "Average response under 24 hours" | The official site says this about the university's own team. Our number and inbox are different (C1, C2), and nothing measures our reply time. "Reply within 24 hours" returned on the Contact page on 2026-12-29, see G10 |
 | 2026-12-29 | BCA Semesters 5 and 6: "Applied Artificial Intelligence, Security & Mobile Systems" | REVA confirmed the published Semester 6 title was wrong; both replaced with the corrected titles in P9 |
 
-The career-outcomes line ("built around verified career outcomes") and the two response-time lines ("within 24 hours") appear on the official site. They were removed by choice, for the reasons given in their rows, not because they are false.
+The career-outcomes line ("built around verified career outcomes") and the two response-time lines ("within 24 hours") appear on the official site. They were removed by choice, for the reasons given in their rows, not because they are false. The 24-hour reply is now used on the Contact page only (G10).
 
 ## Limits of this check
 

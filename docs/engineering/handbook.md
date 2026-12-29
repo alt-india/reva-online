@@ -7,7 +7,7 @@ easier without hiding qualifications, adding urgency or slowing the first view.
 ## Find the source
 
 Python 3 runs `build.py`, which writes `index.html`, `mba.html`, `mca.html`,
-`bba.html`, `bca.html`, `404.html`, `holding.html`, `robots.txt`, `sitemap.xml`
+`bba.html`, `bca.html`, `about.html`, `admissions.html`, `contact.html`, `404.html`, `holding.html`, `robots.txt`, `sitemap.xml`
 and, while the site is held, `vercel.json`. All of these are build output. Never
 edit them by hand. The next build will overwrite the change.
 
@@ -18,6 +18,7 @@ edit them by hand. The next build will overwrite the change.
 | Programme details | Relevant `PROGRAMMES` entry in `build.py` |
 | Shared programme layout and semester tables | `programme_page()` and `sem_html()` |
 | Specializations | `electives.py` |
+| About Us, Admissions and Contact words | `site_pages.py` |
 | Header and menus | `chrome_top()`, `programmes_panel()` and `MENU` in `build.py` |
 | Closing call to action | `cta_block()` in `build.py` |
 | Footer, mobile action bar, enquiry form | `footer()` in `build.py` |

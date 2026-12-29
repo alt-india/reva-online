@@ -8,7 +8,7 @@ const path = require('path');
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8899';
 const OUT = process.env.OUT || '/tmp/shots';
-const PAGES = (process.env.PAGES || 'index.html,mba.html,mca.html,bba.html,bca.html,404.html').split(',');
+const PAGES = (process.env.PAGES || 'index.html,mba.html,mca.html,bba.html,bca.html,about.html,admissions.html,contact.html,404.html').split(',');
 const WIDTHS = (process.env.WIDTHS || '320,360,390,430,480,600,680,768,820,900,960,1024,1100,1280,1440,1920')
   .split(',').map(Number);
 
@@ -68,7 +68,7 @@ const WIDTHS = (process.env.WIDTHS || '320,360,390,430,480,600,680,768,820,900,9
     [1024, 768], [1280, 640], [1366, 640], [1440, 800], [1440, 900], [1920, 1080]];
   for (const [w, h] of BANNERS) {
     const want = Math.max(h, 640);
-    for (const pg of ['index', 'mba', 'mca', 'bba', 'bca'].filter(p => PAGES.includes(`${p}.html`))) {
+    for (const pg of ['index', 'mba', 'mca', 'bba', 'bca', 'about', 'admissions', 'contact'].filter(p => PAGES.includes(`${p}.html`))) {
       const page = await browser.newPage();
       await page.setViewport({ width: w, height: h, deviceScaleFactor: 1 });
       await page.goto(`${BASE}/${pg}.html`, { waitUntil: 'networkidle2', timeout: 30000 });

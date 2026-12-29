@@ -52,7 +52,8 @@ do the work in Claude — and say which happened.
 ## 6. Hard rules that survive any interruption
 1. **₹0 incremental spend.** No paid anything, ever, without explicit CEO approval.
 2. **Never edit the generated pages** — `index.html`, `mba.html`, `mca.html`,
-   `bba.html`, `bca.html`. Edit `build.py` or `home.html` and regenerate.
+   `bba.html`, `bca.html`, `about.html`, `admissions.html`, `contact.html`. Edit `build.py`,
+   `home.html` or `site_pages.py` and regenerate.
 3. **Never submit to the live lead endpoint.** It receives real student enquiries.
 4. **Never invent a fact.** Check `docs/admissions/claims-register.md`.
 5. **Never fabricate** test results, reviews, approvals or sources.

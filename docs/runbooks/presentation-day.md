@@ -42,7 +42,7 @@ On the preview link, on the laptop that will present and on a real phone:
 ## 3. The presenter, 30 minutes before
 - [ ] Logged in to Vercel in the browser being used, and the link opens. Test after a restart.
 - [ ] Notifications off, laptop charging, phone hotspot ready.
-- [ ] All five pages open in tabs.
+- [ ] All eight pages open in tabs.
 - [ ] Backup saved on the laptop: a full-page screenshot of each page, in case the network
       or the login fails.
 
