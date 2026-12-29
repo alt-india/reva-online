@@ -997,8 +997,8 @@ def about_page():
     leaders = "".join(f'''
       <figure class="leader rv">
         <img src="{x["img"]}" alt="{e(x["name"])}" loading="lazy">
-        <div><blockquote><p>“{e(x["quote"])}”</p></blockquote>
-        <figcaption><b>{e(x["name"])}</b><span>{e(x["role"])}</span></figcaption></div>
+        <blockquote><p>“{e(x["quote"])}”</p></blockquote>
+        <figcaption><b>{e(x["name"])}</b><span>{e(x["role"])}</span></figcaption>
       </figure>''' for x in sp.LEADERS)
     banner = info_banner(
         "About Us", "About REVA University Online", "About REVA Online", "Online degrees from REVA University",
@@ -1081,7 +1081,7 @@ def admissions_page():
         f'<a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a><a href="#process" class="link-u">View admission process</a>',
         ("mba_reva_student.webp", "Smiling man in a navy suit holding a laptop"),
         [("Intakes", "January and August", "Two intakes each year"), ("Application", "Fully online", "Takes about 10 minutes"),
-         ("Admission basis", "Merit-based", "Most programmes do not require an entrance examination"),
+         ("Admission basis", "Merit-based", "For most programmes, with no entrance examination"),
          ("Mode of learning", "Online", "Live weekend classes and on-demand lectures")])
     return info_page("admissions", None, "Admissions", "Admissions: Eligibility, Fees and Process | REVA University Online",
         "Admission to the online MBA, MCA, BBA and BCA of REVA University: eligibility, total fees, "
