@@ -19,7 +19,7 @@ FORBIDDEN = {"aggregateRating", "review", "award", "ratingValue", "reviewCount"}
 ROOT = Path.cwd()
 SITE = "https://revaonline.in/"
 OUTPUTS = PAGES + ("holding.html", "robots.txt", "sitemap.xml", "vercel.json")
-SPECIALISATIONS = ("finance-business-analytics", "finance-human-resource",
+SPECIALIZATIONS = ("finance-business-analytics", "finance-human-resource",
                    "finance-international-business", "finance-marketing",
                    "finance-operations-management", "hr-marketing")
 
@@ -102,17 +102,17 @@ def destination(path):
     return parse(path.read_text())
 
 
-def check_specialisations(page, check):
+def check_specializations(page, check):
     tabs = [a["data-t"] for a in page.tags["button"] if "data-t" in a]
     panes = [a.get("data-t", "") for a in page.tags["div"]
              if "el-pane" in a.get("class", "").split()]
-    for slug in SPECIALISATIONS:
+    for slug in SPECIALIZATIONS:
         check("#" + slug in page.spec_links and tabs.count(slug) == panes.count(slug) == 1,
-              f"specialisation #{slug} has link, tab and panel")
+              f"specialization #{slug} has link, tab and panel")
     js = Path("main.js").read_text()
     check(any(a.get("src", "").split("?")[0].lstrip("/") == "main.js"
               for a in page.tags["script"]) and "location.hash" in js and "hashchange" in js,
-          "loads specialisation hash handler")
+          "loads specialization hash handler")
 
 
 def approved(source):
@@ -228,7 +228,7 @@ def resolves(name, link):
         if not url.fragment or path.suffix != ".html":
             return True
         fragment = unquote(url.fragment)
-        if path == ROOT / "mba.html" and fragment in SPECIALISATIONS:
+        if path == ROOT / "mba.html" and fragment in SPECIALIZATIONS:
             return True  # The six tab targets are checked separately.
         return fragment in destination(path).ids
     except (ValueError, OSError, RuntimeError):
@@ -242,7 +242,7 @@ def reject_constant(value):
 def check_page(name, source, check):
     page = parse(source)
     if name == "mba.html":
-        check_specialisations(page, check)
+        check_specializations(page, check)
     tags = page.tags
     for tag in ("h1", "main", "nav", "header"):
         count = len(tags[tag])

@@ -345,7 +345,7 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       ['502', FAIL, 2, /our side/],
       ['timeout', 'hang', 2, /our side/],
       ['offline', 'offline', 2, /offline/],
-      ['429', { status: 429, contentType: 'application/json', body: '{}' }, 1, /few attempts/],
+      ['429', { status: 429, contentType: 'application/json', body: '{}' }, 1, /many attempts/],
       ['400', { status: 400, contentType: 'application/json', body: '{}' }, 1, /could not be accepted/],
       ['honeypot 204', { status: 204 }, 1, /could not confirm/],
       ['200 HTML page', { status: 200, contentType: 'text/html', body: '<html>Sign in</html>' }, 1, /our side/]
@@ -402,7 +402,7 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       await page.click('#failedEdit');
       const editing = await state(page);
       check(editing.form && !editing.failed && editing.focus === 'name' && editing.submits === 'Request a callback',
-        at('Check my details returns to the form'), editing);
+        at('Review my details returns to the form'), editing);
       await fill(page, { phone: '6999999988' });
       s.reply = OK;
       await submit(page);
@@ -468,7 +468,7 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       await s.close();
     }
 
-    // ---------------------------------------------------------- MBA specialisation state
+    // ---------------------------------------------------------- MBA specialization state
     {
       const s = await open(size, 'mba.html#finance-marketing'), { page } = s;
       const spec = () => page.evaluate(() => {
@@ -480,7 +480,7 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       const names = await page.$$eval('.el-tabs button', els => Object.fromEntries(els.map(b => [b.dataset.t, b.textContent])));
       const expect = id => `#${id} | ${names[id]} | #${id} | ${id} | ${id}`;
       const steps = [
-        ['a specialisation link', async () => {}, expect('finance-marketing')],
+        ['a specialization link', async () => {}, expect('finance-marketing')],
         ['another tab', () => page.evaluate(() => document.querySelector('.el-tabs [data-t="hr-marketing"]').click()), expect('hr-marketing')],
         ['a link under the heading', () => page.evaluate(() => document.querySelector('.specs-inline a[href="#finance-human-resource"]').click()), expect('finance-human-resource')],
         ['back', () => page.evaluate(() => history.back()), expect('hr-marketing')],

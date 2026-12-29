@@ -78,7 +78,7 @@ Check the homepage and all four programme pages. Record the revision, page, brow
 
 - **Understanding.** Ask someone new to name the university, how study works and the next step.
 - **Menus and form.** Use touch and keyboard. Try Escape, the close button and pressing outside. Check that focus returns and scrolling is restored.
-- **Tabs.** Arrow keys, Home and End. On MBA, check Back and a direct link to a specialisation.
+- **Tabs.** Arrow keys, Home and End. On MBA, check Back and a direct link to a specialization.
 - **Accessibility.** A screen reader pass, 200% text, reduced motion, and whether alt text is useful.
 - **Appearance.** Before and after screenshots at the same widths. `SHOOT=1` with `visual_check.js` takes them; nothing compares them automatically.
 

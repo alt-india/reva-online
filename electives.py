@@ -1,4 +1,4 @@
-"""Electives (MCA, BCA) and specialisation courses (MBA, BBA), taken from the original programme pages."""
+"""Electives (MCA, BCA) and specialization courses (MBA, BBA), taken from the original programme pages."""
 from html import escape as e
 
 SPEC_COURSES = {
@@ -12,7 +12,7 @@ SPEC_COURSES = {
   "BBA Finance": [("Financial Market and Services", "Sem 3"), ("Personal and Behavioural Finance", "Sem 4"), ("Security Analysis and Portfolio Management", "Sem 5"), ("International Finance Management", "Sem 5"), ("Financial Derivatives", "Sem 6"), ("Project Finance", "Sem 6")],
 }
 
-MBA_SPEC_PAIRS = {  # slug -> the two specialisation tracks
+MBA_SPEC_PAIRS = {  # slug -> the two specialization tracks
   "finance-business-analytics": ("Finance", "Business Analytics"),
   "finance-human-resource": ("Finance", "Human Resource"),
   "finance-international-business": ("Finance", "International Business"),
@@ -54,22 +54,22 @@ def electives_section(key, mba_specs):
                       f'<table class="ctable el-t"><thead><tr><th scope="col">Sl. No</th><th scope="col">Course Title</th></tr></thead><tbody>{rows}</tbody></table></div></div>')
         if key in BRIDGE:
             bridge = '<div class="bridge rv"><b>Bridge courses</b>' + "".join(f"<span>{e(c)}</span>" for c in BRIDGE[key]) + "</div>"
-        kicker, h = "Electives", 'Choose your <em>electives</em>'
-        intro = "You choose one course from each group."
+        kicker, h = "Electives", 'Explore your <em>elective courses</em>'
+        intro = "One course is chosen from each elective group."
     else:
         if key == "mba":
             tabs = [(slug, name, MBA_SPEC_PAIRS[slug]) for slug, name, _ in mba_specs]
-            h = 'Which two fields <em>will you study?</em>'
+            h = 'Select your MBA <em>dual specialization</em>'
         elif key == "bba":
             tabs = [("banking-finance", "Finance and Banking", ("Banking", "BBA Finance"))]
-            h = 'Your BBA specialisation: <em>Finance and Banking</em>'
+            h = 'BBA specialization <em>in Finance and Banking</em>'
         else:
-            # Previously this branch fell through to the BBA specialisation, so a
+            # Previously this branch fell through to the BBA specialization, so a
             # new programme would have published BBA's facts under its own name.
             # Fail the build instead: wrong facts are worse than no page.
             raise ValueError(
-                f"electives_section: no specialisation data for programme {key!r}. "
-                "Add its specialisations here before generating its page -- "
+                f"electives_section: no specialization data for programme {key!r}. "
+                "Add its specializations here before generating its page -- "
                 "falling back to another programme's data would publish wrong facts."
             )
         btns = "".join(f'<button type="button" class="{"on" if i == 0 else ""}" role="tab" id="tab-{slug}" aria-controls="pane-{slug}" aria-selected="{"true" if i == 0 else "false"}" data-t="{slug}">{e(n)}</button>' for i, (slug, n, _) in enumerate(tabs))
@@ -77,10 +77,10 @@ def electives_section(key, mba_specs):
         pane_role = lambda slug: f' role="tabpanel" id="pane-{slug}" aria-labelledby="tab-{slug}"' if len(tabs) > 1 else ""
         panes = "".join(f'<div class="el-pane{" on" if i == 0 else ""}"{pane_role(slug)} data-t="{slug}"><div class="el-two">{spec_table(a, SPEC_COURSES[a])}{spec_table(b, SPEC_COURSES[b])}</div></div>'
                         for i, (slug, n, (a, b)) in enumerate(tabs))
-        kicker = "Specialisation"
-        intro = "You take six courses in each field."
+        kicker = "Specialization"
+        intro = "The programme includes six courses in each field of specialization."
     # One tab has nothing to switch to, so BBA shows its courses without a button.
-    tab_label = "Elective courses" if key in ELECTIVES else "Specialisations"
+    tab_label = "Elective courses" if key in ELECTIVES else "Specializations"
     tab_row = f'<div class="el-tabs rv" role="tablist" aria-label="{tab_label}">{btns}</div>' if len(tabs) > 1 else ""
     return f'''
 <section class="journey electives" id="electives">

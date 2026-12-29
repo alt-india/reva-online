@@ -11,5 +11,5 @@ Static site (HTML/CSS/JS, no framework). Pages: `index.html`, `mba.html`, `mca.h
 ## Lead form
 The form posts to our own function, `api/lead.js`, which checks each enquiry and forwards it. The destination address is the `LEAD_ENDPOINT` environment variable in Vercel. **Never put that address in `main.js` or anywhere else in this repository**: the site and the repository are public. The fields sent on are listed in `FIELDS` in `api/lead.js`.
 
-## MBA specialisations
-`mba.html#finance-marketing` (etc.) shows that specialisation in the hero title. Slugs are in `MBA_SPECS` in `build.py`.
+## MBA specializations
+`mba.html#finance-marketing` (etc.) shows that specialization in the hero title. Slugs are in `MBA_SPECS` in `build.py`.
