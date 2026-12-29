@@ -207,8 +207,8 @@ function syncCountry() {
   }
   if (phoneHint) {
     if (!opt) phoneHint.textContent = 'mobile number';
-    else if (opt.value === '91') phoneHint.textContent = '10 digit mobile number';
-    else if (countryMin(opt) === countryMax(opt)) phoneHint.textContent = countryMin(opt) + ' digit mobile number';
+    else if (opt.value === '91') phoneHint.textContent = '10-digit mobile number';
+    else if (countryMin(opt) === countryMax(opt)) phoneHint.textContent = countryMin(opt) + '-digit mobile number';
     else phoneHint.textContent = 'mobile number';
   }
   if (!phoneErr.hidden) {

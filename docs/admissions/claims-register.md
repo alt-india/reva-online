@@ -48,7 +48,7 @@ These need the university or the CEO. Nothing here has been resolved by assumpti
 | R1 | "UGC-entitled" | Homepage hero, benefits, FAQ, footer; MCA and MBA FAQ | [Home](https://online.reva.edu.in/) hero; [MCA](https://online.reva.edu.in/mca) FAQ | `VERIFIED` |
 | R2 | NAAC grade A+ | Homepage hero and About; page description | [Home](https://online.reva.edu.in/) hero and "Who we are" | `VERIFIED` |
 | R3 | "An AICTE-approved MCA" | Not used. Removed from the menu before 2026-12-29 | [Home](https://online.reva.edu.in/) menu | `VERIFIED`, not used |
-| R4 | Evaluated by World Education Services (WES) | Homepage benefits | [Home](https://online.reva.edu.in/): "internationally evaluated by WES" | `VERIFIED` |
+| R4 | The degrees are evaluated internationally by World Education Services (WES). Never say WES evaluated the university | Homepage benefits | [Home](https://online.reva.edu.in/): "internationally evaluated by WES" | `VERIFIED` |
 | R5 | Degrees are offered "under the UGC regulations that apply to online degrees" | Homepage and programme FAQs | [Home](https://online.reva.edu.in/) FAQ: "in accordance with applicable UGC regulations" | `VERIFIED` |
 | R6 | Ten logos under "Accreditations, rankings and memberships": NBA, NIRF, AACSB Business Education Alliance member, QS World University Rankings, THE Interdisciplinary Science 2025, THE World University Rankings 2025, THE Impact Rankings, QS I-GAUGE Diamond, The Week, GHRDC | Homepage strip | [Home](https://online.reva.edu.in/) strip. Image files are byte-identical. Its heading, "Recognised & Accredited by", was not used because most of the logos are rankings or a membership | `VERIFIED` |
 
@@ -136,7 +136,7 @@ Written on branch `ws/4-seo`, checked against the official site on 2026-12-27.
 | Q3 | Duration, semesters and credits | Homepage and programme FAQ | P1 to P4 | `VERIFIED` |
 | Q4 | "Is the Online [programme] UGC-entitled?" Yes | Programme FAQ | All four official programme pages call the degree UGC-entitled. The [MCA](https://online.reva.edu.in/mca) FAQ gives the same answer | `VERIFIED` |
 | Q5 | Exams are online with AI proctoring for 70%. Assignments, quizzes and projects are part of the other 30% | Programme FAQ | Evaluation section on all four official programme pages | `VERIFIED` |
-| Q6 | Documents: mark sheets, government ID, passport size photograph, and others the university asks for | Homepage FAQ | [Admissions](https://online.reva.edu.in/admissions) FAQ, same list | `VERIFIED` |
+| Q6 | Documents: mark sheets, government ID, passport-size photograph, and others the university asks for | Homepage FAQ | [Admissions](https://online.reva.edu.in/admissions) FAQ, same list | `VERIFIED` |
 | Q7 | The fee can be paid term by term; an EMI plan or financial assistance may be possible through an approved finance partner | Homepage FAQ | [Admissions](https://online.reva.edu.in/admissions) FAQ, same facts. The visible part of that page is firmer: "Choose from EMI plans and term-wise fee payment options" | `VERIFIED`. No partner, rate or amount may be added |
 
 ## Outcomes
@@ -151,7 +151,7 @@ Written on branch `ws/4-seo`, checked against the official site on 2026-12-27.
 |---|---|---|---|---|
 | C1 | Phone and WhatsApp +91 89519 60141 | Footer, form panels, `main.js` | +91 81053 66623 | Confirmed by the CEO, 2026-12-28 |
 | C2 | admissions@revaonline.in | Footer | admissions.ol@reva.edu.in | Confirmed by the CEO, 2026-12-28 |
-| C3 | "Our admissions counsellor will call you shortly" and "will call you back" | Enquiry form | No equivalent. This is a promise about our own team | `UNVERIFIED` |
+| C3 | "Share your details to request a call from an admissions counsellor" and "Your request for a call … has gone to the admissions team" | Enquiry form | No equivalent. It describes the request and does not promise a call or a time | Description of our own form |
 | C4 | Facebook, YouTube, Instagram and LinkedIn links | Footer | [Home](https://online.reva.edu.in/) footer | `VERIFIED` |
 | C5 | "its official partner" in the consent line | Enquiry form | Not found on any official page read. The footer line was removed on 2026-12-28 | `UNVERIFIED` |
 
