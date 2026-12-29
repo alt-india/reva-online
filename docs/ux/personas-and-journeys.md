@@ -28,7 +28,7 @@
 | What will I study? | Yes | Full curriculum with credits |
 | How are exams held? | Yes | Online and proctored; 30% internal, 70% final |
 | When does the next intake start, and when does it close? | No | Needs the university |
-| Who will call me, and when? | Partly | "An admissions counsellor will call you back". No time is given |
+| Who will call me, and when? | Partly | The form says it requests a call from an admissions counsellor. No time is given |
 
 The "No" rows matter most. Get answers from the university; never fill them with guesses.
 

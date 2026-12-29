@@ -77,9 +77,9 @@ Keep these four apart. Mixing them is the quickest way to lose a careful reader.
 - Invented figures, testimonials, employers, rankings or deadlines.
 - A partner's logo or name in a way that suggests more than the agreement says.
 
-## Waiting on the CEO or the university
-1. The heading "Recognised & accredited by", which sits above rankings and a membership.
-2. Who "its official partner" in the enquiry form's consent line is.
-3. Whether to keep "75% Seats Filled", which is the same on all four programmes.
+## Settled by the CEO
+- The logo strip is headed "Accreditations, rankings and memberships" (issue #54).
+- The consent line names REVA University only (issue #54).
+- "75% Seats Filled" stays, as on the official programme pages.
 
-All three are explained in the [full-site critique](critiques/2026-12-27-full-site.md).
+The background is in the [full-site critique](critiques/2026-12-27-full-site.md).

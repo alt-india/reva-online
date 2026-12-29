@@ -237,7 +237,7 @@ def programme_faqs(d):
         (f"How long is the Online {code}, and how many credits is it?",
          f"{months.capitalize()} across {sems} semesters, for a total of {_credits(d)} credits."),
         (f"Is the Online {code} UGC-entitled?",
-         f"Yes. The Online {code} is UGC-entitled and is offered by REVA University in accordance with applicable UGC regulations."),
+         f"Yes. The Online {code} is UGC-entitled. REVA University offers it under the UGC regulations that apply to online degrees."),
         ("How are exams conducted?",
          "Semester-end exams are held online with AI-enabled proctoring and carry 70% of the marks. "
          "Internal assessment, such as assignments, quizzes and projects, carries the other 30%."),
@@ -480,7 +480,7 @@ def footer():
         <div class="hp" aria-hidden="true"><label for="hp_ref">Leave this field empty</label><input id="hp_ref" name="hp_ref" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
 
         <h3 id="mTitle">Request a callback</h3>
-        <p class="sub">Share your details and an admissions counsellor will call you back.</p>
+        <p class="sub">Share your details to request a call from an admissions counsellor.</p>
         <div class="field"><label for="name">Full Name <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" placeholder="Enter your full name" required aria-describedby="nameErr"><div class="err" id="nameErr" hidden></div></div>
           <div class="field"><label for="phone">Mobile Number <span class="req" aria-hidden="true">*</span></label><div class="phone-box" id="phoneBox"><select class="cc" id="cc" name="cc" aria-label="Country code">
               <option value="91" data-name="India" data-min="10" data-max="10" data-start="[6-9][0-9]{{9}}" selected>+91 India</option>
@@ -549,15 +549,15 @@ def footer():
               <option value="84" data-name="Vietnam" data-min="9" data-max="9">+84 Vietnam</option>
               <option value="263" data-name="Zimbabwe" data-min="9" data-max="9">+263 Zimbabwe</option>
           </select>
-          <div class="hint" id="phoneHint">10 digit mobile number</div>
+          <div class="hint" id="phoneHint">10-digit mobile number</div>
           <div class="err" id="phoneErr" role="alert" hidden></div></div>
-          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com"><div class="hint" id="emailHint" hidden>That email looks incomplete. We will still call you on your mobile.</div></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com"><div class="hint" id="emailHint" hidden>That email looks incomplete. You can still send your request.</div></div>
           <div class="field"><label for="programme">Programme</label>
             <select id="programme" name="programme"><option value="">Select</option><option>MBA</option><option>MCA</option><option>BBA</option><option>BCA</option></select></div>
           <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" placeholder="Your city"></div>
         <div class="field"><label for="startWhen">When would you like to start?</label>
           <select id="startWhen" name="start_when"><option value="">Select</option><option value="immediately">Immediately</option><option value="within_1_month">Within a month</option><option value="within_3_months">Within 3 months</option><option value="undecided">Not decided yet</option></select></div>
-        <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="consentErr"> I authorise REVA University and its official partner to contact me via call, SMS, email or WhatsApp.</label>
+        <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="consentErr"> I authorise REVA University to contact me via call, SMS, email or WhatsApp.</label>
         <div class="err" id="consentErr" hidden></div>
         <button class="btn btn-red" type="submit" id="leadSubmit"><span>Request a callback</span> {ARR}</button>
       </div>
@@ -570,7 +570,7 @@ def footer():
         <a class="btn btn-line" id="failedCall" href="tel:+918951960141">Call an admissions counsellor</a>
         <a class="btn btn-line" id="failedWa" href="#" target="_blank" rel="noopener">Message on WhatsApp</a>
       </div>
-      <div class="ok" id="ok" tabindex="-1" role="group" aria-labelledby="okTitle" aria-describedby="okText"><div class="tick" aria-hidden="true">✓</div><b id="okTitle">Request sent</b><span id="okText">An admissions counsellor will call you back on the mobile number you gave.</span><a class="btn btn-red wa" id="waBtn" href="https://wa.me/918951960141" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+      <div class="ok" id="ok" tabindex="-1" role="group" aria-labelledby="okTitle" aria-describedby="okText"><div class="tick" aria-hidden="true">✓</div><b id="okTitle">Request sent</b><span id="okText">Your request for a call on the mobile number you gave has gone to the admissions team.</span><a class="btn btn-red wa" id="waBtn" href="https://wa.me/918951960141" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
     </form>
   </div>
 </div>
@@ -587,12 +587,12 @@ LEARN_TILES = [("Learn-1.svg", "Recorded lectures"), ("Learn-2.svg", "Live sessi
 PROGRAMMES = {
  "mca": dict(
     code="MCA", title="Master of Computer Applications (MCA)", meta_title="Online MCA | REVA University Online",
-    desc="A two-year online MCA covering programming, databases, cloud computing, artificial intelligence and machine learning, with a major project in the final semester.",
+    desc="An online MCA over two years, covering programming, databases, cloud computing, artificial intelligence and machine learning, with a major project in the final semester.",
     student="mca_reva_student.webp", student_alt="Smiling man in glasses holding a tablet", microsoft=True,
     duration=("24 Months", "4 Sem"), elig=("Bachelor's Degree", "(Min. 50%)"), fee="₹1,40,000",
     about_h='What you study <em>in the MCA</em>', about_img="about-mca.webp",
-    about=["Advanced Programming & Development", "Cloud Computing & AI Technologies", "Artificial Intelligence & Machine Learning",
-           "Database Design & Data Engineering", "Cyber Security (elective)", "Industry Projects & Problem Solving"],
+    about=["Advanced Programming & Development", "Artificial Intelligence & Machine Learning", "Cyber Security & Secure Computing", "Cloud Computing & AI Technologies",
+           "Database Design & Data Engineering", "Industry Ready Projects & Problem Solving"],
     curr_intro="Four semesters, with practical labs in the first three and a major project in the fourth.",
     sems=[
       ("Programming Foundations & Software Engineering", [("Mathematics for Computer Applications", 4), ("Object Oriented Programming using JAVA", 4), ("Relational Database Management Systems", 4), ("Operating Systems", 4), ("Software Engineering", 4), "Practical Courses", ("JAVA Lab", 2), ("RDBMS Lab", 2)], 24),
@@ -601,43 +601,43 @@ PROGRAMMES = {
       ("Research, Innovation & Industry Project", [("Research Methodology", 4), ("Deep Learning", 4), ("Elective Course-2", 4), ("Elective Course-3", 4), "Project", ("Major Project Work and Viva-voce", 8)], 24),
     ],
     eval_intro="Internal assessment counts for 30% of your marks and the semester-end examination for 70%.",
-    learn_intro="Practise in virtual coding labs and cloud environments, with AI tools and software projects.",
-    learn_cards=[("learning-mca-1.webp", "Coding practice", "Write and test code in virtual labs and on cloud platforms, and build projects that develop technical and problem-solving skills."),
-                 ("learning-mca-2.webp", "Learn with faculty and peers", "Live classes, mentorship, coding activities and group projects.")],
+    learn_intro="Practise by coding in virtual labs, working in the cloud and building software with AI tools.",
+    learn_cards=[("learning-mca-1.webp", "Coding practice", "Write and test code in virtual labs and on cloud platforms, then use what you learn in projects."),
+                 ("learning-mca-2.webp", "Faculty and classmates", "Join live classes, get mentoring, and code and build projects in groups.")],
     tile3=("code-3.svg", "Coding labs"),
-    career_intro="Graduates can build careers in software engineering, AI, cloud computing, cybersecurity, full-stack development and data analytics.",
+    career_intro="Fields open to graduates include software engineering, full-stack development, cloud computing, cybersecurity, AI and data analytics.",
     roles=["Software Developer", "Full Stack Developer", "Cloud Engineer", "AI Engineer", "Cyber Security Associate"],
     fit=[("Working professionals", "Advance your technology career while you work."), ("Future founders", "Launch technology products."), ("IT graduates", "Strengthen your software development skills."),
          ("Career switchers", "Move into a technology career."), ("Specialists", "Go deeper into AI, cloud computing or cybersecurity."), ("Remote students", "Study from anywhere with an internet connection.")],
-    faqs=[("Does the curriculum include practical learning?", "Yes. You work on projects, programming exercises, labs and industry applications."),
-          ("Are emerging technologies covered?", "Yes. The programme includes AI, machine learning and cloud computing, and cybersecurity is available as an elective."),
-          ("Can MCA graduates pursue technical leadership roles?", "Yes. The programme prepares you for both technical specialist and leadership positions.")]),
+    faqs=[("Is there practical work in the MCA?", "Yes. You complete labs, programming exercises and projects, including work based on industry applications."),
+          ("Does the MCA cover newer technologies?", "Yes. AI, machine learning and cloud computing are part of the course, and you can add cybersecurity as an elective."),
+          ("Is the MCA useful for technical leadership?", "Yes. It prepares you for leadership roles as well as specialist technical ones.")]),
  "mba": dict(
     code="MBA", title="Master of Business Administration", meta_title="Online MBA | REVA University Online",
     desc="A two-year online MBA for working professionals. You take two specialisations, chosen from six pairs across finance, marketing, HR, operations, analytics and international business.",
     student="mba_reva_student.webp", student_alt="Smiling man in a navy suit holding a laptop", microsoft=False,
     duration=("24 Months", "4 Sem"), elig=("Bachelor's Degree", ""), fee="₹1,40,000",
     about_h='What you study <em>in the MBA</em>', about_img="about-mba.webp",
-    about=["Management Principles & Organizational Behaviour", "Strategic Management", "Marketing & Human Resource Management",
-           "Applied Business Research", "Dual Specialisation", "Major Industry Project"],
-    curr_intro="Four semesters. The first two cover management foundations; the last two cover your dual specialisation and a major industry project.",
+    about=["International Business Environment", "Global Marketing Management", "Export–Import Management",
+           "International Trade Policy & Practices", "Global Business Challenges & Trends", "International Business Law & Arbitration"],
+    curr_intro="Four semesters. The first two cover management foundations; the last two cover your two specialisations and a major project.",
     sems=[
       ("Management Foundations & Business Essentials", [("Management Principles & Organizational Behaviour", 4), ("Managerial Economics & Business Environment", 4), ("Accounting for Managers", 4), ("Quantitative Techniques for Business Decisions", 4), ("Digital Business & Enterprise Systems", 4), ("Business Communication & Managerial Skills", 3)], 23),
       ("Core Business Functions & Contemporary Practices", [("Marketing Management", 4), ("Human Resource Management", 4), ("Corporate Social Responsibility & Global Ethics", 4), ("Applied Business Research", 4), ("International Business Law & Regulatory Compliance", 4), ("Contemporary Business Case Studies", 3)], 23),
-      ("Strategy & Specialized Expertise", [("Strategic Management", 4), ("Indian Knowledge System", 2), ("Specialization-1 Course-1", 3), ("Specialization-1 Course-2", 3), ("Specialization-1 Course-3", 3), ("Specialization-2 Course-1", 3), ("Specialization-2 Course-2", 3), ("Specialization-2 Course-3", 3)], 24),
-      ("Advanced Practice & Industry Project", [("Major Project / Industry Project", 8), ("Specialization-1 Course-4", 3), ("Specialization-1 Course-5", 3), ("Specialization-1 Course-6", 3), ("Specialization-2 Course-4", 3), ("Specialization-2 Course-5", 3), ("Specialization-2 Course-6", 3)], 26),
+      ("Global Strategy & Specialized Expertise", [("Strategic Management", 4), ("Indian Knowledge System", 2), ("Specialization-1 Course-1", 3), ("Specialization-1 Course-2", 3), ("Specialization-1 Course-3", 3), ("Specialization-2 Course-1", 3), ("Specialization-2 Course-2", 3), ("Specialization-2 Course-3", 3)], 24),
+      ("Advanced International Practice & Industry Project", [("Major Project / International Industry Project", 8), ("Specialization-1 Course-4", 3), ("Specialization-1 Course-5", 3), ("Specialization-1 Course-6", 3), ("Specialization-2 Course-4", 3), ("Specialization-2 Course-5", 3), ("Specialization-2 Course-6", 3)], 26),
     ],
-    eval_intro="You are assessed through case studies, projects and tests during the semester, then a semester-end examination.",
+    eval_intro="Internal assessment counts for 30% of your marks and the semester-end examination for 70%.",
     learn_intro="Study business cases, market examples and digital strategy.",
     learn_cards=[("learning-mba-1.webp", "Business practice", "Work through market examples, business scenarios and practical applications."),
-                 ("learning-mba-2.webp", "Learn with faculty and peers", "Live classes, academic discussions, mentorship and group activities.")],
+                 ("learning-mba-2.webp", "Faculty and classmates", "Join live classes and discussions, get mentoring and work in groups.")],
     tile3=("global-ler.svg", "Business cases"),
-    career_intro="Graduates can explore roles in finance, marketing, human resources, operations, analytics and international business.",
-    roles=["Business Development Manager", "Financial Analyst", "Marketing Manager", "HR Manager", "Operations Manager"],
-    fit=[("Working professionals", "Prepare for management roles."), ("Aspiring managers", "Build leadership and business skills."), ("Entrepreneurs", "Grow your business."),
-         ("Career switchers", "Move into a new business function."), ("Finance professionals", "Strengthen your financial decision-making."), ("Graduates", "Start a management career.")],
+    career_intro="Fields open to graduates include international business, trade, marketing and business development.",
+    roles=["International Business Manager", "Export–Import Manager", "International Trade Professional", "International Business Consultant", "Business Development Manager"],
+    fit=[("Working professionals", "Add international business skills to your experience."), ("International business aspirants", "Learn how companies trade and operate across countries."), ("Export and import professionals", "Deepen your knowledge of trade."),
+         ("Global marketing professionals", "Learn to market in more than one country."), ("Entrepreneurs", "Take your business into new countries."), ("Career switchers", "Prepare to move into international business.")],
     faqs=[("How many specialisation courses are there?", "Six in each of your two specialisations."),
-          ("Does the programme include a major project?", "Yes. The major project is in Semester 4 and carries 8 credits.")]),
+          ("Is there a major project?", "Yes, in Semester 4. It carries 8 credits.")]),
  "bba": dict(
     code="BBA", title="Bachelor of Business Administration", meta_title="Online BBA – Finance and Banking | REVA University Online",
     desc="A three-year online BBA in Finance and Banking, covering accounting, economics, marketing and business law alongside banking courses.",
@@ -654,26 +654,26 @@ PROGRAMMES = {
       ("Business Research, Entrepreneurship & Banking Expertise", [("Business Research Methods", 4), ("Entrepreneurship and Startup Development", 4), ("Specialization-1 Course-3", 3), ("Specialization-1 Course-4", 3), ("Specialization-2 Course-3", 3), ("Specialization-2 Course-4", 3)], 20),
       ("Capstone Project & Advanced Banking Practice", [("Capstone Project – II", 5), ("Specialization-1 Course-5", 3), ("Specialization-1 Course-6", 3), ("Specialization-2 Course-5", 3), ("Specialization-2 Course-6", 3)], 17),
     ],
-    eval_intro="You are assessed through case studies, projects and tests during the semester, then a semester-end examination.",
-    learn_intro="Study banking operations, corporate and investment banking, risk management and banking technology.",
-    learn_cards=[("learning-bba-1.webp", "Banking practice", "Work through banking scenarios, financial services examples and customer situations."),
-                 ("learning-bba-2.webp", "Learn with faculty and peers", "Live classes, academic discussions, mentorship and group activities.")],
+    eval_intro="Internal assessment counts for 30% of your marks and the semester-end examination for 70%.",
+    learn_intro="Lessons cover how banks operate, corporate and investment banking, risk and the technology banks use.",
+    learn_cards=[("learning-bba-1.webp", "Banking practice", "Work through banking scenarios, customer situations and examples from financial services."),
+                 ("learning-bba-2.webp", "Faculty and classmates", "Join live classes and discussions, get mentoring and work in groups.")],
     tile3=("Banking-Case.svg", "Banking case studies"),
-    career_intro="Graduates can explore roles in banking, financial services, corporate banking and operations.",
+    career_intro="Fields open to graduates include financial services, corporate banking and banking operations.",
     roles=["Banking Operations Executive", "Relationship Executive", "Investment Banking Associate", "Financial Services Executive", "Banking Operations Professional"],
-    fit=[("Aspiring banking professionals", "Build skills for a banking career."), ("Banking services aspirants", "Explore banking operations and services."), ("Investment banking aspirants", "Develop investment banking knowledge."),
-         ("Future entrepreneurs", "Understand banking and financial institutions."), ("Commerce and business students", "Build business and banking knowledge."), ("Career-focused students", "Prepare for different roles in banking.")],
+    fit=[("Aspiring banking professionals", "Gain skills you can use in a bank."), ("Banking services aspirants", "Find out how banks run and what they offer."), ("Investment banking aspirants", "Learn how investment banking works."),
+         ("Future entrepreneurs", "See how banks and other financial institutions work."), ("Commerce and business students", "Add banking to your business knowledge."), ("Career-focused students", "Prepare for different roles in banking.")],
     faqs=[("Which banking courses are included?", "Management of Banks and Financial Institutions, Corporate Banking, Investment Banking, Banking Regulation and Risk Management, Banking Technology and Operations, and International Banking Operations."),
-          ("When does the banking specialisation start?", "In Semester 3. It continues through Semesters 4, 5 and 6."),
-          ("Does the programme include projects?", "Yes. Capstone Project – I is in Semester 4 and Capstone Project – II is in Semester 6.")]),
+          ("When do the banking courses start?", "In Semester 3. They continue through Semesters 4, 5 and 6."),
+          ("Are there projects in the BBA?", "Yes, two: Capstone Project – I in Semester 4 and Capstone Project – II in Semester 6.")]),
  "bca": dict(
     code="BCA", title="Bachelor of Computer Applications (BCA)", meta_title="Online BCA | REVA University Online",
-    desc="A three-year online BCA covering programming, databases, web and mobile development, cloud computing and machine learning, with a major project in the final semester.",
+    desc="An online BCA in programming, databases, web and mobile development, cloud computing and machine learning, with a major project in the final semester.",
     student="bca_reva_student.webp", student_alt="Smiling young woman holding a laptop", microsoft=True,
     duration=("36 Months", "6 Sem"), elig=("10+2", "/ Equivalent"), fee="₹1,30,000",
     about_h='What you study <em>in the BCA</em>', about_img="about-bca.webp",
-    about=["Advanced Programming & Development", "Artificial Intelligence & Machine Learning", "Cloud Computing & Distributed Systems",
-           "Database Design & Data Engineering", "Web & Mobile App Development", "Industry Projects & Problem Solving"],
+    about=["Advanced Programming & Development", "Gain practical knowledge", "Artificial Intelligence & Machine Learning", "Cloud Computing & Distributed Systems",
+           "Database Design & Data Engineering", "Industry Ready Projects & Problem Solving"],
     curr_intro="Six semesters, from programming basics to a major project. You choose one elective from each of five groups.",
     sems=[
       ("Computing Foundations & Problem Solving", [("Communicative English", 2), ("Digital Fundamentals and Computer Architecture", 4), ("Mathematics for Computer Applications-I", 4), ("Problem Solving using C", 5), ("Indian Knowledge System", 2)], 17),
@@ -681,22 +681,22 @@ PROGRAMMES = {
       ("Database Systems, Networking & Software Design", [("Relational Database Management System", 4), ("Python Programming", 4), ("Computer Networks", 4), ("Elective Course-1", 4), "Practical Courses", ("Python Programming Lab", 2), ("RDBMS Lab", 2)], 20),
       ("Web Frameworks, Cloud Infrastructure & Modern Engineering", [("Cloud Computing", 4), ("Web Application Development Framework", 4), ("Software Engineering", 4), ("Design Thinking and Innovation", 2), ("Elective Course-2", 4), "Practical Courses", ("Cloud Computing Lab", 2), ("Web Application Development Framework Lab", 2)], 22),
       ("Applied Artificial Intelligence, Security & Mobile Systems", [("Blockchain Technology", 4), ("Machine Learning", 4), ("Mobile App Development", 4), ("Entrepreneurship and Startup Ecosystem", 2), ("Elective Course-3", 4), "Practical Courses", ("Machine Learning Lab", 2)], 20),
-      ("Generative AI, IoT & Major Project", [("Generative AI", 4), ("Internet of Things", 4), ("Elective Course-4", 4), ("Elective Course-5", 4), "Project", ("Major Project", 5)], 21),
+      ("Applied Artificial Intelligence, Security & Mobile Systems", [("Generative AI", 4), ("Internet of Things", 4), ("Elective Course-4", 4), ("Elective Course-5", 4), "Project", ("Major Project", 5)], 21),
     ],
-    eval_intro="You are assessed through assignments, coding projects and practical assessments during the semester, then a semester-end examination.",
-    learn_intro="Watch recorded lectures, join live coding sessions and practise with guided exercises.",
-    learn_cards=[("learning-bca-1.webp", "Coding practice", "Sessions with industry experts, live coding and guided practice."),
-                 ("learning-bca-2.webp", "Learn with faculty and peers", "Coding communities, discussion forums and group projects.")],
+    eval_intro="Internal assessment counts for 30% of your marks and the semester-end examination for 70%.",
+    learn_intro="Watch recorded lectures, code along in live sessions and work through guided exercises.",
+    learn_cards=[("learning-bca-1.webp", "Coding practice", "Code live in class, hear from industry experts and practise with guidance."),
+                 ("learning-bca-2.webp", "Faculty and classmates", "Join coding communities and forums, and work on projects together.")],
     tile3=("code-3.svg", "Coding exercises"),
-    career_intro="Graduates can build careers in software engineering, AI, cloud computing, cybersecurity, full-stack development and data analytics.",
+    career_intro="Fields open to graduates include software engineering, full-stack development, cloud computing, cybersecurity, AI and data analytics.",
     roles=["Software Developer", "Full Stack Developer", "Cloud Engineer", "AI Engineer", "Cyber Security Associate"],
     fit=[("Class 12 graduates", "Start a career in computing."), ("Aspiring software developers", "Learn to design, write and test code."), ("Future IT professionals", "Prepare for a career in technology."),
-         ("Technology enthusiasts", "Turn an interest in technology into working skills."), ("Problem solvers", "Create software for real problems."), ("Future innovators", "Study machine learning, blockchain and generative AI.")],
-    faqs=[("Who should take the Online BCA?", "Students interested in programming, software development and technology."),
-          ("Which technologies are covered?", "Programming, databases, web technologies, cloud computing, AI and machine learning. Cybersecurity is available as an elective."),
-          ("Does the BCA include practical learning?", "Yes. The programme includes coding exercises, projects, labs and practical assignments."),
+         ("Technology enthusiasts", "Turn an interest in technology into working skills."), ("Problem solvers", "Write software that solves practical problems."), ("Future innovators", "Study machine learning, blockchain and generative AI.")],
+    faqs=[("Who should take the Online BCA?", "Students who want to learn programming and software development, or who are interested in technology."),
+          ("Which technologies are covered?", "Programming, web technologies, databases, AI, machine learning and cloud computing. You can add cybersecurity as an elective."),
+          ("Is there practical work in the BCA?", "Yes. You complete labs, coding exercises, assignments and projects."),
           ("Can I take an MCA after the BCA?", "The BCA prepares you for postgraduate study such as the MCA. Our MCA asks for a bachelor's degree with at least 50% marks, so check your eligibility with an admissions counsellor."),
-          ("Are emerging technologies included?", "Yes. You are introduced to AI, cloud computing, blockchain and generative AI, and can choose electives in cybersecurity.")]),
+          ("Does the BCA cover newer technologies?", "Yes. The courses introduce AI, cloud computing, blockchain and generative AI, and you can choose electives in cybersecurity.")]),
 }
 
 def sem_html(i, name, rows, total):
@@ -780,7 +780,7 @@ def programme_page(key, d):
     <img class="knot" src="Banner-logo-gradint.webp" alt="" aria-hidden="true" loading="lazy">
     <div class="p-hero-copy">
       <p class="crumb"><a href="/">Home</a> / <a href="/#programmes">Programmes</a> / {code}</p>
-      <p class="kicker">UGC-entitled · NAAC A+</p>
+      <p class="kicker">UGC-entitled degree · NAAC A+</p>
       {title_html}
       {chip}
       <p class="sub">{e(d["desc"])}</p>
@@ -808,13 +808,13 @@ def programme_page(key, d):
 
 <section class="benefits">
   <div class="container">
-    <div class="rv"><p class="kicker">Programme overview</p><h2>Why study with <span style="color:var(--red)">REVA</span> Online?</h2>
-    <p class="lead" style="margin-top:12px">Live and recorded classes, career support and projects drawn from industry.</p></div>
+    <div class="rv"><p class="kicker">Programme overview</p><h2>What you get with <span style="color:var(--red)">REVA</span> Online</h2>
+    <p class="lead" style="margin-top:12px">Live and recorded classes, career support, practical projects and industry insights.</p></div>
     <div class="why4">
       <div class="rv"><img src="Flexible-Learning.svg" alt="" loading="lazy"><h3>Flexible learning</h3><p>Attend live classes or watch recordings at any time.</p></div>
-      <div class="rv"><img src="Career-Support.svg" alt="" loading="lazy"><h3>Career support</h3><p>Get guidance on resumes, interviews and career options.</p></div>
-      <div class="rv"><img src="Expert-Faculty.svg" alt="" loading="lazy"><h3>Experienced faculty</h3><p>Learn from experienced faculty and industry professionals.</p></div>
-      <div class="rv"><img src="Industry-Aligned-Curriculum.svg" alt="" loading="lazy"><h3>Practical projects</h3><p>Work on projects that use examples from industry.</p></div>
+      <div class="rv"><img src="Career-Support.svg" alt="" loading="lazy"><h3>Career support</h3><p>Help with your resume, interviews and career decisions.</p></div>
+      <div class="rv"><img src="Expert-Faculty.svg" alt="" loading="lazy"><h3>Experienced faculty</h3><p>Taught by experienced faculty, with input from industry professionals.</p></div>
+      <div class="rv"><img src="Industry-Aligned-Curriculum.svg" alt="" loading="lazy"><h3>Practical projects</h3><p>Learn by doing projects, with insights from industry along the way.</p></div>
     </div>
     <div class="about-grid">
       <div class="rv">
@@ -868,11 +868,11 @@ def programme_page(key, d):
     <div class="career">
       <div class="cbox rv"><h3>Fields and roles <em>to consider</em></h3><p>{e(d["career_intro"])}</p><h4>Roles</h4><ul>{roles}</ul></div>
       <div class="csup">
-        <div class="rv"><h3>Career support</h3><p>Help with your resume, interview preparation and career planning.</p></div>
+        <div class="rv"><h3>Career support</h3><p>Support with writing your resume, preparing for interviews and planning your career.</p></div>
         <div class="rv"><h3>Contact with industry</h3><p>Guest lectures and webinars with industry professionals.</p></div>
       </div>
     </div>
-    <div class="rv" id="eligibility"><p class="kicker">Eligibility and fit</p><h2>Is this {code} <span style="color:var(--red)">right for you?</span></h2>
+    <div class="rv" id="eligibility"><p class="kicker">Eligibility and fit</p><h2>Who the {code} <span style="color:var(--red)">is for</span></h2>
     <p class="lead">Eligibility: <b>{e(elig_line)}</b></p></div>
     <div class="fit">{fit}</div>
   </div>
@@ -889,7 +889,7 @@ def programme_page(key, d):
   <div class="container faq-grid">
     <div class="rv">
       <p class="kicker">FAQs</p>
-      <h2>Frequently asked <em>questions</em></h2>
+      <h2>Questions about <em>the {code}</em></h2>
       <p class="lead">Question not listed here? Ask an admissions counsellor.</p>
       <a href="#" class="faq-help js-enquire"><img src="calling.svg" alt="" loading="lazy"><div><b>Talk to a counsellor</b><span>Request a free callback</span></div></a>
     </div>
@@ -949,7 +949,7 @@ def home_page():
     if marker not in body:
         raise SystemExit(f"home.html is missing the marker {marker}")
     body = body.replace(marker, faq_items(home_faqs()), 1)
-    title = "REVA University Online | UGC-Entitled Online MBA, MCA, BBA & BCA"
+    title = "Online MBA, MCA, BBA & BCA | REVA University Online"
     desc = " ".join(f"{names}: total fee {fee}, {m.lower()}, {cr} credits."
                     for names, (fee, m, cr) in _grouped(lambda d: (d["fee"], d["duration"][0], _credits(d))))
     desc += " UGC-entitled, REVA University."
@@ -976,7 +976,7 @@ APPROVED_FOR_PUBLIC = False
 
 # Bump when the consent wording changes, so stored consent can be traced to the
 # exact text the student agreed to rather than to whatever the site says today.
-CONSENT_VERSION = "2026-12-27.1"
+CONSENT_VERSION = "2026-12-29.1"
 
 # ---------------------------------------------------------------------------
 # ANALYTICS
