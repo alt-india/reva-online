@@ -499,8 +499,8 @@ $('#lead').addEventListener('submit', async e => {
   submission = { answers: '', id: '' };
 });
 
-/* ---------- elective and specialisation tabs ---------- */
-// On the MBA page the URL hash is the one record of which specialisation is
+/* ---------- elective and specialization tabs ---------- */
+// On the MBA page the URL hash is the one record of which specialization is
 // chosen. The heading, the links under it, the tabs and the table all follow it,
 // so back, forward and shared links agree. MCA and BCA tabs only switch a table.
 const specTitle = $('#specTitle');

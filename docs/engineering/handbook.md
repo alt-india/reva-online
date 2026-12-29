@@ -17,7 +17,7 @@ edit them by hand. The next build will overwrite the change.
 | Home metadata, FAQs and assembly | `home_page()` and `home_faqs()` in `build.py` |
 | Programme details | Relevant `PROGRAMMES` entry in `build.py` |
 | Shared programme layout and semester tables | `programme_page()` and `sem_html()` |
-| Specialisations | `electives.py` |
+| Specializations | `electives.py` |
 | Header and menus | `chrome_top()`, `programmes_panel()` and `MENU` in `build.py` |
 | Closing call to action | `cta_block()` in `build.py` |
 | Footer, mobile action bar, enquiry form | `footer()` in `build.py` |

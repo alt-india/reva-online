@@ -42,26 +42,29 @@ Plus Jakarta Sans, weights 300 to 800, served from our own files: `plus-jakarta-
 |---|---|---|
 | Homepage h1 | `clamp(36px, 4.6vw, 60px)`; 34px at 560 and below | 700 |
 | Programme h1 | `clamp(38px, 4.6vw, 60px)`; the second line is `clamp(21px, 2.3vw, 30px)` | 700 |
-| h2 | `clamp(28px, 3.4vw, 42px)`; 28px at 560 and below | 700 |
-| Card heading | 15 to 30px, usually 17 or 19 | 700 |
+| h2 | `clamp(34px, 2.9vw, 46px)`; 28px at 900 and below | 700 |
+| Card heading | 18 to 32px, usually 20 to 24; one or two pixels less on phones | 700 |
 | Hero lead | 17px; 16px on the homepage at 560 and below | 300 |
-| `.lead`, body | 16px | 400 |
-| Card text, tables | 14px | 400 |
+| `.lead` | 18px; 20px from 1600; 17px on phones | 400 |
+| Card text, tables | 16px; 18px from 1600; 15 or 16px on phones | 400 |
 | Labels, captions | 13px | 500 or 600 |
-| Kicker | 14px, .06em tracking, red square before it | 500 |
+| Kicker | 16px; 15px on phones; 14px in the banners. .06em tracking, red square before it | 400; 500 in the banners |
 
-`<em>` inside an h2 means red on its own line, not italic. For new work, use 13, 14, 16, 19, 24 or the h1/h2 scale. Do not add sizes.
+`<em>` inside an h2 means red, not italic. It continues the line on laptops and takes its own line at 900 and below. For new work, use a size already in this table.
+
+The official site uses 12 to 14px for much of its text. Ours is larger in the sections below the banner because small text left the page looking empty (CEO, 2026-12-29, issue #61). The banners were approved as they were, so their type stays separate.
 
 ## Layout
-- `.container`: up to 1240px, with 24px side margins; 18px at 900 and below.
-- Homepage sections: 104px top and bottom; 76px at 900 and below; 56px at 560 and below.
-- Programme sections: 84px; 60px at 900 and below. Neighbours on the same background share one gap.
+- `.container`: up to 1480px. Side margins are at least 48px from 1200, 24px below that, and 18px at 900 and below.
+- Homepage sections: 72px top and bottom; 56px at 900 and below; 44px at 560 and below.
+- Programme sections: 64px; 52px at 900 and below; 42px at 560 and below. Neighbours on the same background share one gap.
 - Grid gaps: 16, 22 or 24px. Two-column text and image: 56 or 64px.
 - Backgrounds alternate cream, white and ink.
 
 ### Breakpoints
 | Width | What changes |
 |---|---|
+| 1600px and up | Reading text grows by about 2px |
 | 1100px | Steps go to three columns, recognition logos to five, footer to two |
 | 1024px | The header: full bar from 1024, accordion below. `wideMenu` in `main.js` uses the same value, so change both together |
 | 900px | The main layout switch: mostly single column, bottom action bar. CSS only |
@@ -97,7 +100,7 @@ Plus Jakarta Sans, weights 300 to 800, served from our own files: `plus-jakarta-
 **Motion.** Sections marked `.rv` fade up 24px over .8s, only if `main.js` runs and they start below the fold. `prefers-reduced-motion` turns off all animation and transitions.
 
 ### Tabs
-Used for specialisation pairs on MBA and elective courses on MCA and BCA. The row is a `tablist`, each button a `tab` with `aria-selected`, each pane a `tabpanel`. Tab reaches the chosen tab only; Left, Right, Home and End move between them. The chosen tab is red. At 900 and below the row scrolls sideways. On MBA the choice is also kept in the page address.
+Used for specialization pairs on MBA and elective courses on MCA and BCA. The row is a `tablist`, each button a `tab` with `aria-selected`, each pane a `tabpanel`. Tab reaches the chosen tab only; Left, Right, Home and End move between them. The chosen tab is red. On laptops the tabs fill the full width; six become three by two. At 900 and below the row scrolls sideways. On MBA the choice is also kept in the page address.
 
 ### Enquiry form
 - The title and the submit button both say "Request a callback".

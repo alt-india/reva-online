@@ -1,19 +1,21 @@
 # Content style guide
 
-**Owner:** `copywriter` · **Updated:** 2026-12-27 · **Issue:** #39
+**Owner:** `copywriter` · **Updated:** 2026-12-29 · **Issues:** #39, #61
 
 For anyone writing or editing words on this site. Facts come from online.reva.edu.in and are recorded in the [claims register](../admissions/claims-register.md). This guide covers how to say them.
 
 ## Voice
-Write like a good admissions counsellor: friendly, direct, and able to give the number when asked. The best line on the site already does this: "Speak to a counsellor before you decide."
+Write in the formal, professional register of the official REVA site. The CEO asked for this on 2026-12-29 (issue #61). Clear and specific, but never chatty: no slang, no contractions, no rhetorical questions in headings.
 
 1. **Answer first.** Put the fact in the first few words.
 2. **Be specific.** If a sentence would suit any university, replace it with a number, a name or a step.
-3. **Say "you".** Short sentences, everyday words. Many readers use English as a second language and are on a phone.
+3. **Name the subject.** Headings name what the section covers: "Programme structure", "Eligibility and learner profiles". Keep sentences short. Many readers use English as a second language and are on a phone.
 4. **Do not oversell.** Say what the programme teaches and how it works. Never promise a job, salary or result.
 
 | Instead of | Write |
 |---|---|
+| A faculty council sets each curriculum and reviews it every year | Each curriculum is curated by a faculty council and undergoes an annual review |
+| Which two fields will you study? | Select your MBA dual specialization |
 | Industry-Focused Curriculum for Real-World Learning | 96 credits over four semesters |
 | A Transparent & Credible Evaluation Process | 30% coursework, 70% final examination |
 | A Simple & Hassle-Free Admission Process | Six steps from counselling to enrolment |
@@ -35,21 +37,21 @@ Two labels open the enquiry form. Use them exactly.
 - A link must lead to what it names. "Eligibility" goes to eligibility, never to the form.
 
 ## Spelling and style
-British and Indian spelling.
+British and Indian spelling, with one exception: **specialization** takes a z, as on the official site (CEO, 2026-12-29).
 
 | Write | Not |
 |---|---|
 | programme | program, except computer programs |
-| specialisation | specialization |
+| specialization, specialized | specialisation, specialised |
 | enrol, enrolment, enrolled | enroll, enrollment |
 | postgraduate, undergraduate | post graduate, under graduate |
 | two-year, AI-driven, hands-on, industry-focused, before a noun | two year, AI driven, hands on |
 | Java, Big Data, UI/UX | JAVA, Bigdata, UI / UX |
-| Finance and Banking (the BBA specialisation) | Banking & Finance, Finance & Banking |
+| Finance and Banking (the BBA specialization) | Banking & Finance, Finance & Banking |
 | Bengaluru | Bangalore, unless quoting an official address |
 
 - **Headings and labels:** sentence case. "Apply Now" and official programme and course names are the exceptions.
-- **Ampersands:** only in official names and course titles. Specialisation pairs use "and".
+- **Ampersands:** only in official names and course titles. Specialization pairs use "and".
 - **Dashes:** prefer a full stop or comma to a long dash.
 - **First use:** give the full name with the short form, such as Master of Computer Applications (MCA). Then use MCA. Explain LMS as "the online learning portal (LMS)".
 

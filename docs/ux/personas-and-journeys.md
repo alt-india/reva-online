@@ -11,7 +11,7 @@
 | **Likely programme** | MBA | BCA or BBA | MCA | BCA or BBA |
 | **Wants** | To move up without leaving work | A recognised first degree, studied from home | A way into technology | To know the money is well spent |
 | **Main worry** | Time, and what the employer will think | Whether an online degree counts | Whether they qualify and can keep up | Whether the university is genuine, and the full cost |
-| **Looks for first** | Class times, fee, specialisations | Eligibility, validity, subjects | Eligibility, bridge courses, projects | Recognition, total fee, someone to call |
+| **Looks for first** | Class times, fee, specializations | Eligibility, validity, subjects | Eligibility, bridge courses, projects | Recognition, total fee, someone to call |
 | **Basis in the site** | "Working professionals" and weekend classes | "Class 12 graduates" on BCA; 10+2 entry | "Career switchers"; MCA bridge courses | **None.** A guess to test first |
 
 ## What they need to know, and whether the site tells them

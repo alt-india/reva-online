@@ -19,7 +19,7 @@ student's browser --POST /api/lead--> api/lead.js --POST--> Google Apps Script (
 | Part | What it is |
 |---|---|
 | `build.py` | Programme facts (`PROGRAMMES`), shared fragments, page templates, launch switch, launch files |
-| `home.html`, `electives.py` | Homepage body; MBA specialisation content |
+| `home.html`, `electives.py` | Homepage body; MBA specialization content |
 | Generated files | Committed next to their source. Never edited by hand |
 | `style.css`, `main.js` | One stylesheet and one script, edited by hand |
 | `api/lead.js` | The only server code |

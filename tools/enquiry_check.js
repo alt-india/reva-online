@@ -468,7 +468,7 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       await s.close();
     }
 
-    // ---------------------------------------------------------- MBA specialisation state
+    // ---------------------------------------------------------- MBA specialization state
     {
       const s = await open(size, 'mba.html#finance-marketing'), { page } = s;
       const spec = () => page.evaluate(() => {
@@ -480,7 +480,7 @@ const FAIL = { status: 502, contentType: 'application/json', body: '{"error":"up
       const names = await page.$$eval('.el-tabs button', els => Object.fromEntries(els.map(b => [b.dataset.t, b.textContent])));
       const expect = id => `#${id} | ${names[id]} | #${id} | ${id} | ${id}`;
       const steps = [
-        ['a specialisation link', async () => {}, expect('finance-marketing')],
+        ['a specialization link', async () => {}, expect('finance-marketing')],
         ['another tab', () => page.evaluate(() => document.querySelector('.el-tabs [data-t="hr-marketing"]').click()), expect('hr-marketing')],
         ['a link under the heading', () => page.evaluate(() => document.querySelector('.specs-inline a[href="#finance-human-resource"]').click()), expect('finance-human-resource')],
         ['back', () => page.evaluate(() => history.back()), expect('hr-marketing')],
