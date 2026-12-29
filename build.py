@@ -1455,7 +1455,7 @@ IMG_SIZES = {
     "Pearson_logo.webp": (240, 78),
     "PMI.svg": (160, 74),
     "PrimeSol.svg": (160, 74),
-    "registrar-dhanamjaya.webp": (104, 128),
+    "registrar-m-dhanamjaya.webp": (180, 180),
     "Registration.svg": (26, 27),
     "reva-certificates11.webp": (235, 186),
     "reva-certificates12.webp": (384, 260),
