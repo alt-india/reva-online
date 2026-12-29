@@ -232,15 +232,15 @@ def programme_faqs(d):
     code, months, sems = d["code"], d["duration"][0].lower(), _digits(d["duration"][1])
     return [
         (f"What is the total fee for the Online {code}?",
-         f"{d['fee']}. That is the total programme fee for all {sems} semesters, not a yearly fee."),
-        (f"Who is eligible for the Online {code}?", f"You need {_elig(d)}."),
-        (f"How long is the Online {code}, and how many credits is it?",
+         f"{d['fee']}. That is the total programme fee for all {sems} semesters, not an annual fee."),
+        (f"Who is eligible for the Online {code}?", f"Applicants require {_elig(d)}."),
+        (f"What is the duration of the Online {code}, and how many credits does it carry?",
          f"{months.capitalize()} across {sems} semesters, for a total of {_credits(d)} credits."),
         (f"Is the Online {code} UGC-entitled?",
          f"Yes. The Online {code} is UGC-entitled. REVA University offers it under the UGC regulations that apply to online degrees."),
         ("How are examinations conducted?",
          "Semester-end examinations are held online with AI-enabled proctoring and carry 70% of the marks. "
-         "Internal assessment, such as assignments, quizzes and projects, carries the other 30%."),
+         "Internal assessment, such as assignments, quizzes and projects, carries the remaining 30%."),
     ] + d["faqs"]
 
 
@@ -258,9 +258,9 @@ def home_faqs():
                       for names, (m, sem, cr) in _grouped(lambda d: (*d["duration"], _credits(d))))
     elig = " ".join(f"{names}: {what.removeprefix('a ')}." for names, what in _grouped(_elig))
     return [("What is the total fee for each programme?",
-             f"The total programme fee is {fees}. That covers all semesters and is not a yearly fee."),
+             f"The total programme fee is {fees}. That covers all semesters and is not an annual fee."),
             ("Who is eligible to apply?", elig),
-            ("How long are the programmes, and how many credits are they?", length)]
+            ("What is the duration of each programme, and how many credits does it carry?", length)]
 
 
 def faq_items(pairs, first_open=False):
@@ -555,7 +555,7 @@ def footer():
           <div class="field"><label for="programme">Programme</label>
             <select id="programme" name="programme"><option value="">Select</option><option>MBA</option><option>MCA</option><option>BBA</option><option>BCA</option></select></div>
           <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" placeholder="Your city"></div>
-        <div class="field"><label for="startWhen">When would you like to start?</label>
+        <div class="field"><label for="startWhen">Preferred start date</label>
           <select id="startWhen" name="start_when"><option value="">Select</option><option value="immediately">Immediately</option><option value="within_1_month">Within a month</option><option value="within_3_months">Within 3 months</option><option value="undecided">Not decided yet</option></select></div>
         <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="consentErr"> I authorise REVA University to contact me via call, SMS, email or WhatsApp.</label>
         <div class="err" id="consentErr" hidden></div>
@@ -563,10 +563,10 @@ def footer():
       </div>
       <div class="failed" id="failed" tabindex="-1" role="group" aria-labelledby="failedTitle" aria-describedby="failedWhy" hidden>
         <div class="tick tick-warn" aria-hidden="true">!</div>
-        <b id="failedTitle">Your request did not go through</b>
-        <span id="failedWhy">Something went wrong on our side. Your details are kept, so you can try again.</span>
+        <b id="failedTitle">Your request could not be submitted</b>
+        <span id="failedWhy">A technical error occurred on our side. Your details have been retained. Please try again.</span>
         <button type="submit" class="btn btn-red" id="failedRetry"><span>Try again</span></button>
-        <button type="button" class="btn btn-line" id="failedEdit">Check my details</button>
+        <button type="button" class="btn btn-line" id="failedEdit">Review my details</button>
         <a class="btn btn-line" id="failedCall" href="tel:+918951960141">Call an admissions counsellor</a>
         <a class="btn btn-line" id="failedWa" href="#" target="_blank" rel="noopener">Message on WhatsApp</a>
       </div>
@@ -609,9 +609,9 @@ PROGRAMMES = {
     roles=["Software Developer", "Full Stack Developer", "Cloud Engineer", "AI Engineer", "Cyber Security Associate"],
     fit=[("Working professionals", "Advance your technology career while continuing to work."), ("Startup aspirants", "Develop the skills to launch technology products."), ("IT graduates", "Strengthen your software development expertise."),
          ("Career switchers", "Transition into a technology career."), ("Aspiring specialists", "Develop deeper knowledge of AI, cloud computing or cybersecurity."), ("Remote learners", "Study from any location with an internet connection.")],
-    faqs=[("Does the MCA include practical work?", "Yes. You complete labs, programming exercises and projects, including work based on industry applications."),
-          ("Does the MCA cover emerging technologies?", "Yes. AI, machine learning and cloud computing are part of the course, and you can add cybersecurity as an elective."),
-          ("Does the MCA prepare graduates for technical leadership?", "Yes. It prepares you for leadership roles as well as specialist technical ones.")]),
+    faqs=[("Does the MCA include practical work?", "Yes. The programme includes labs, programming exercises and projects, including work based on industry applications."),
+          ("Does the MCA cover emerging technologies?", "Yes. The curriculum includes AI, machine learning and cloud computing, and cybersecurity is available as an elective."),
+          ("Does the MCA prepare graduates for technical leadership?", "Yes. The programme prepares graduates for both leadership and specialist technical roles.")]),
  "mba": dict(
     code="MBA", title="Master of Business Administration", meta_title="Online MBA | REVA University Online",
     desc="A two-year online MBA for working professionals. It offers a dual specialization, chosen from six pairs across finance, marketing, HR, operations, analytics and international business.",
@@ -636,8 +636,8 @@ PROGRAMMES = {
     roles=["International Business Manager", "Export–Import Manager", "International Trade Professional", "International Business Consultant", "Business Development Manager"],
     fit=[("Working professionals", "Complement your experience with international business skills."), ("International business aspirants", "Understand how companies trade and operate across countries."), ("Export and import professionals", "Strengthen your knowledge of international trade."),
          ("Global marketing professionals", "Develop marketing skills for international markets."), ("Entrepreneurs", "Prepare to expand your business internationally."), ("Career switchers", "Prepare to transition into international business.")],
-    faqs=[("How many specialization courses does the MBA include?", "Six in each of your two specializations."),
-          ("Does the MBA include a major project?", "Yes, in Semester 4. It carries 8 credits.")]),
+    faqs=[("How many specialization courses does the MBA include?", "The programme includes six courses in each of the two chosen specializations."),
+          ("Does the MBA include a major project?", "Yes. The major project is undertaken in Semester 4 and carries 8 credits.")]),
  "bba": dict(
     code="BBA", title="Bachelor of Business Administration", meta_title="Online BBA – Finance and Banking | REVA University Online",
     desc="A three-year online BBA in Finance and Banking, covering accounting, economics, marketing and business law alongside banking courses.",
@@ -664,8 +664,8 @@ PROGRAMMES = {
     fit=[("Aspiring banking professionals", "Develop practical skills for the banking sector."), ("Banking services aspirants", "Understand banking operations and services."), ("Investment banking aspirants", "Study the principles of investment banking."),
          ("Aspiring entrepreneurs", "Understand how banks and other financial institutions operate."), ("Commerce and business students", "Complement your business knowledge with banking."), ("Career-focused students", "Prepare for a range of roles in banking.")],
     faqs=[("Which banking courses are included?", "Management of Banks and Financial Institutions, Corporate Banking, Investment Banking, Banking Regulation and Risk Management, Banking Technology and Operations, and International Banking Operations."),
-          ("When do the banking courses commence?", "In Semester 3. They continue through Semesters 4, 5 and 6."),
-          ("Does the BBA include projects?", "Yes, two: Capstone Project – I in Semester 4 and Capstone Project – II in Semester 6.")]),
+          ("When do the banking courses commence?", "The banking courses commence in Semester 3 and continue through Semesters 4, 5 and 6."),
+          ("Does the BBA include projects?", "Yes. The programme includes two projects: Capstone Project – I in Semester 4 and Capstone Project – II in Semester 6.")]),
  "bca": dict(
     code="BCA", title="Bachelor of Computer Applications (BCA)", meta_title="Online BCA | REVA University Online",
     desc="An online BCA in programming, databases, web and mobile development, cloud computing and machine learning, with a major project in the final semester.",
@@ -692,11 +692,11 @@ PROGRAMMES = {
     roles=["Software Developer", "Full Stack Developer", "Cloud Engineer", "AI Engineer", "Cyber Security Associate"],
     fit=[("Higher secondary graduates", "Begin a career in computing."), ("Aspiring software developers", "Learn to design, develop and test software."), ("Aspiring IT professionals", "Prepare for a career in technology."),
          ("Technology enthusiasts", "Develop an interest in technology into practical skills."), ("Problem solvers", "Develop software that addresses practical problems."), ("Aspiring innovators", "Study machine learning, blockchain and generative AI.")],
-    faqs=[("Who is the Online BCA designed for?", "Students who want to learn programming and software development, or who are interested in technology."),
-          ("Which technologies are covered?", "Programming, web technologies, databases, AI, machine learning and cloud computing. You can add cybersecurity as an elective."),
-          ("Does the BCA include practical work?", "Yes. You complete labs, coding exercises, assignments and projects."),
-          ("Can I pursue an MCA after the BCA?", "The BCA prepares you for postgraduate study such as the MCA. Our MCA asks for a bachelor's degree with at least 50% marks, so check your eligibility with an admissions counsellor."),
-          ("Does the BCA cover emerging technologies?", "Yes. The courses introduce AI, cloud computing, blockchain and generative AI, and you can choose electives in cybersecurity.")]),
+    faqs=[("Who is the Online BCA designed for?", "The programme is designed for students who wish to study programming and software development, or who have an interest in technology."),
+          ("Which technologies are covered?", "The programme covers programming, web technologies, databases, AI, machine learning and cloud computing. Cybersecurity is available as an elective."),
+          ("Does the BCA include practical work?", "Yes. The programme includes labs, coding exercises, assignments and projects."),
+          ("Can I pursue an MCA after the BCA?", "The BCA prepares graduates for postgraduate study such as the MCA. The Online MCA requires a bachelor's degree with a minimum of 50%. An admissions counsellor can confirm your eligibility."),
+          ("Does the BCA cover emerging technologies?", "Yes. The courses introduce AI, cloud computing, blockchain and generative AI, and electives in cybersecurity are available.")]),
 }
 
 def sem_html(i, name, rows, total):

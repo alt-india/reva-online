@@ -202,14 +202,14 @@ for key in PROGRAMMES:
 
     answers = {k: faq.get(q, "") for k, q in dict(
         fee=f"What is the total fee for the Online {code}?", elig=f"Who is eligible for the Online {code}?",
-        length=f"How long is the Online {code}, and how many credits is it?").items()}
+        length=f"What is the duration of the Online {code}, and how many credits does it carry?").items()}
     for where, said in (("description", desc), ("fee answer", answers["fee"])):
         check(key, f"{where} fee", re.findall(r"₹[\d,]*\d", said), [fee])
     check(key, "fee answer semesters", f"all {sems} semesters" in answers["fee"])
     check(key, "length answer", re.findall(r"\d+", answers["length"]), [months, sems, str(credits)])
     check(key, "description months and credits", f"{months} months, {credits} credits" in desc)
     check(key, "description eligibility", criterion(one(r"Eligibility: (.*)$", desc)), facts[key]["elig"])
-    check(key, "eligibility answer", criterion(one(r"^You need (.*)$", answers["elig"])), facts[key]["elig"])
+    check(key, "eligibility answer", criterion(one(r"^Applicants require (.*)$", answers["elig"])), facts[key]["elig"])
 
 related = {k: re.findall(r'<li><a href="(\w+)\.html"><b>Online (\w+)</b><span>(\d+) Months · (\d+) credits · (₹[\d,]+) total fee',
                          one(r'<section class="related">(.*?)</section>', pages[k])) for k in PROGRAMMES}
@@ -243,7 +243,7 @@ for where, said, pattern, fields in (
     ("description", desc, rf"Online {CODES}: total fee (?P<fee>₹[\d,]*\d), (?P<m>\d+) months, (?P<c>\d+) credits\.", ("fee", "months", "credits")),
     ("fee answer", faq.get("What is the total fee for each programme?", ""), rf"(?P<fee>₹[\d,]*\d) for the Online {CODES}", ("fee",)),
     ("eligibility answer", faq.get("Who is eligible to apply?", ""), rf"Online {CODES}: (?P<elig>.*?)\.(?= Online |$)", ("elig",)),
-    ("length answer", faq.get("How long are the programmes, and how many credits are they?", ""),
+    ("length answer", faq.get("What is the duration of each programme, and how many credits does it carry?", ""),
      rf"Online {CODES} take (?P<m>\d+) months across (?P<s>\d+) semesters and carry (?P<c>\d+) credits each\.", ("months", "sems", "credits")),
 ):
     got = by_code(pattern, said)

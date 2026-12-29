@@ -231,7 +231,7 @@
           <div class="field"><label for="programme">Programme</label>
             <select id="programme" name="programme"><option value="">Select</option><option>MBA</option><option>MCA</option><option>BBA</option><option>BCA</option></select></div>
           <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" placeholder="Your city"></div>
-        <div class="field"><label for="startWhen">When would you like to start?</label>
+        <div class="field"><label for="startWhen">Preferred start date</label>
           <select id="startWhen" name="start_when"><option value="">Select</option><option value="immediately">Immediately</option><option value="within_1_month">Within a month</option><option value="within_3_months">Within 3 months</option><option value="undecided">Not decided yet</option></select></div>
         <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="consentErr"> I authorise REVA University to contact me via call, SMS, email or WhatsApp.</label>
         <div class="err" id="consentErr" hidden></div>
@@ -239,10 +239,10 @@
       </div>
       <div class="failed" id="failed" tabindex="-1" role="group" aria-labelledby="failedTitle" aria-describedby="failedWhy" hidden>
         <div class="tick tick-warn" aria-hidden="true">!</div>
-        <b id="failedTitle">Your request did not go through</b>
-        <span id="failedWhy">Something went wrong on our side. Your details are kept, so you can try again.</span>
+        <b id="failedTitle">Your request could not be submitted</b>
+        <span id="failedWhy">A technical error occurred on our side. Your details have been retained. Please try again.</span>
         <button type="submit" class="btn btn-red" id="failedRetry"><span>Try again</span></button>
-        <button type="button" class="btn btn-line" id="failedEdit">Check my details</button>
+        <button type="button" class="btn btn-line" id="failedEdit">Review my details</button>
         <a class="btn btn-line" id="failedCall" href="tel:+918951960141">Call an admissions counsellor</a>
         <a class="btn btn-line" id="failedWa" href="#" target="_blank" rel="noopener">Message on WhatsApp</a>
       </div>

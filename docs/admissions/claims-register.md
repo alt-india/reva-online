@@ -113,7 +113,7 @@ or a programme does not reach 96 or 120. No official page needs an exception.
 
 | # | Claim on our site | Where | Official source | Status |
 |---|---|---|---|---|
-| S1 | Every learner is paired with an industry mentor, with fortnightly conversations | Homepage benefits | [Home](https://online.reva.edu.in/) "1:1 mentorship that compounds" | `VERIFIED` |
+| S1 | Each learner is assigned an industry mentor, with a fortnightly mentoring session | Homepage benefits | [Home](https://online.reva.edu.in/) "1:1 mentorship that compounds" | `VERIFIED` |
 | S2 | Free certifications, in three groups, with the named providers | Homepage certifications | [Home](https://online.reva.edu.in/) "Get FREE AI Certifications" | `VERIFIED` |
 | S3 | Free Gen AI certificate from Pearson | All programme pages | All four official programme pages | `VERIFIED` |
 | S4 | MCA and BCA: Pearson **or** Microsoft certificate | MCA, BCA | [MCA](https://online.reva.edu.in/mca), [BCA](https://online.reva.edu.in/bca): "Or" between the two | `VERIFIED` |
@@ -128,7 +128,7 @@ Written on branch `ws/4-seo`, checked against the official site on 2026-12-27.
 
 | # | Answer | Where | Official source | Status |
 |---|---|---|---|---|
-| Q1 | Total fee for each programme, "not a yearly fee" | Homepage and programme FAQ | F1 to F4 | `VERIFIED`, `CEO` |
+| Q1 | Total fee for each programme, "not an annual fee" | Homepage and programme FAQ | F1 to F4 | `VERIFIED`, `CEO` |
 | Q2 | Who is eligible | Homepage and programme FAQ | E1 to E4. The answers repeat the programme pages, so they carry the same open question on minimum marks | `VERIFIED` against the page, `DISPUTED` by the reports |
 | Q3 | Duration, semesters and credits | Homepage and programme FAQ | P1 to P4 | `VERIFIED` |
 | Q4 | "Is the Online [programme] UGC-entitled?" Yes | Programme FAQ | All four official programme pages call the degree UGC-entitled. The [MCA](https://online.reva.edu.in/mca) FAQ gives the same answer | `VERIFIED` |

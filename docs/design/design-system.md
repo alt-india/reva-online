@@ -108,7 +108,7 @@ Used for specialization pairs on MBA and elective courses on MCA and BCA. The ro
 - While sending, the button says "Sending…" and ignores further presses.
 - **Field focus is dark:** an ink border and a soft ink shadow. Error red (`#C62828`) is only for errors and the required star. The ticked consent box and the submit button stay brand red.
 - Errors for name, mobile and consent appear together beside their fields. Focus goes to the first.
-- The failure panel keeps what was typed. It offers Try again, Check my details, a phone call and WhatsApp.
+- The failure panel keeps what was typed. It offers Try again, Review my details, a phone call and WhatsApp.
 - Focus stays inside the dialog and returns on close. It closes with X, Escape or the backdrop.
 
 ## Inconsistencies to fix

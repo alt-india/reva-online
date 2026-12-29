@@ -154,7 +154,7 @@ function invalidFields() {
   if (phoneValid(cleanPhone(phoneEl.value))) hidePhoneError();
   else bad.push(showPhoneError());
   if (!consentEl.checked) {
-    setError(consentEl, consentErr, 'Tick the box so a counsellor can contact you.');
+    setError(consentEl, consentErr, 'Please provide your consent so that a counsellor can contact you.');
     bad.push(consentEl);
   }
   return bad;
@@ -459,23 +459,23 @@ $('#lead').addEventListener('submit', async e => {
     const why = $('#failedWhy');
     if (why) {
       if (lastStatus === 429) {
-        why.textContent = 'That is a few attempts in a short time. Please wait a couple of '
-          + 'minutes and try again, or message us on WhatsApp and we will pick it up there.';
+        why.textContent = 'Too many attempts were made in a short time. Please wait two '
+          + 'minutes and try again, or contact us on WhatsApp.';
       } else if (lastStatus >= 400 && lastStatus < 500) {
-        why.textContent = 'Some details could not be accepted. Please check them, then try '
+        why.textContent = 'Some details could not be accepted. Please review them and try '
           + 'again.';
       } else if (lastStatus === 204) {
         // Honeypot. Autofill is the likely cause for a real person, so empty the
         // field: a deliberate second press then goes through.
         $('#hp_ref').value = '';
-        why.textContent = 'We could not confirm that your enquiry reached us. Your details are '
-          + 'kept, so please try again, or message us on WhatsApp.';
+        why.textContent = 'We could not confirm receipt of your enquiry. Your details have been '
+          + 'retained. Please try again, or contact us on WhatsApp.';
       } else if (!navigator.onLine) {
-        why.textContent = 'You seem to be offline. Your details are kept, so you can try '
-          + 'again once you are connected.';
+        why.textContent = 'Your device appears to be offline. Your details have been retained. '
+          + 'Please try again once you are connected.';
       } else {
-        why.textContent = 'Something went wrong on our side. Your details are kept, so you can '
-          + 'try again.';
+        why.textContent = 'A technical error occurred on our side. Your details have been '
+          + 'retained. Please try again.';
       }
     }
     const fwa = $('#failedWa');
