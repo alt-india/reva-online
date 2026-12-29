@@ -58,7 +58,7 @@ The official site uses 12 to 14px for much of its text. Ours is larger in the se
 - `.container`: up to 1480px. Side margins are at least 48px from 1200, 24px below that, and 18px at 900 and below.
 - Homepage sections: 72px top and bottom; 56px at 900 and below; 44px at 560 and below.
 - Programme sections: 64px; 52px at 900 and below; 42px at 560 and below. Neighbours on the same background share one gap.
-- Grid gaps: 16, 22 or 24px. Two-column text and image: 56 or 64px.
+- Grid gaps: 16, 22 or 24px. Two-column text and image: 48px; the FAQ columns: 56px.
 - Backgrounds alternate cream, white and ink.
 
 ### Breakpoints
