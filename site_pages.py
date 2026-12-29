@@ -25,32 +25,36 @@ LEADERS = [
          img="chancellor-shyama-raju.webp",
          quote="I have often heard from my students that when they complete their education at REVA University, "
                "they always want to come back. REVA is a second home to them, and they wish to continue their "
-               "learning journey even after they complete their degrees."),
+               "learning journey even after they complete their degrees. This heartfelt sentiment sparked a thought in "
+               "my mind and ultimately gave way to the establishment of the Centre for Distance & Online Education "
+               "for launching our Online Learning (OL)."),
     dict(name="Dr. M. Dhanamjaya", role="Registrar, REVA University",
          img="registrar-m-dhanamjaya.webp",
-         quote="Our online programmes are designed to cater to the needs of students, working professionals, and "
+         quote="The Centre for Distance and Online Education (CDOE) at REVA University is dedicated to providing "
+               "flexible, high-quality education that enables learners to achieve their academic and professional "
+               "goals from anywhere. Our online programmes are designed to cater to the needs of students, working professionals, and "
                "lifelong learners seeking to enhance their knowledge and advance their careers."),
 ]
 
 STRENGTHS = [
     ("Industry-Aligned-Curriculum.svg", "Industry-relevant curriculum",
-     "Programmes are developed with industry partners to reflect current professional requirements."),
-    ("Expert-Faculty.svg", "Experienced faculty",
-     "Senior academicians and industry professionals provide instruction and mentorship."),
+     "Built with industry partners to match real trends and produce job-ready graduates."),
+    ("Expert-Faculty.svg", "Expert faculty",
+     "Senior academicians and industry professionals offer mentorship rooted in real-world experience."),
     ("Verification.svg", "Recognised degrees",
-     "UGC-entitled online degrees carry the same academic weight as on-campus programmes."),
+     "UGC-entitled online degrees carry the same academic weight as on-campus programmes and are recognised across industries."),
 ]
 LEARNING = [
-    ("Live classes", "Interactive sessions with faculty and peers, conducted in real time."),
-    ("Recorded lectures", "Lecture recordings that can be reviewed at any time."),
-    ("Learning management system", "Course material and academic progress on a single platform."),
-    ("Mentorship", "Guidance from advisors for the duration of the programme."),
-    ("Peer learning", "Discussion forums that connect learners across the programme."),
-    ("Flexibility", "A study schedule that accommodates professional and family commitments."),
+    ("Live classes", "Real-time interactive sessions with faculty and peers."),
+    ("Recorded lectures", "Revise at any time and learn at your own pace."),
+    ("Dedicated LMS", "Course material and progress in one place."),
+    ("Mentorship", "Continuous guidance from advisors throughout the programme."),
+    ("Peer learning", "Discussion forums and a connected learner community."),
+    ("Flexibility", "Balance education with work, family and life."),
 ]
 RECOGNITION = [
     ("UGC", "UGC-entitled", "REVA University is entitled by the University Grants Commission (UGC) to offer online degrees."),
-    ("A+", "NAAC grade", "The university is accredited with an A+ grade by the National Assessment and Accreditation Council (NAAC)."),
+    ("A+", "NAAC grade", "Accredited with an A+ grade by NAAC, reflecting the university's commitment to quality education and academic excellence."),
     ("20+", "Years of legacy", "Two decades of academic rigour support the university's online programmes."),
 ]
 

@@ -982,7 +982,7 @@ def about_page():
       </figure>''' for x in sp.LEADERS)
     banner = info_banner(
         "About Us", "About REVA Online", "Online degrees from REVA University",
-        "Flexible, UGC-entitled programmes for learners and working professionals.",
+        "Flexible online degrees designed for ambitious learners, working professionals and future leaders.",
         f'<a href="/#programmes" class="btn btn-red">Explore programmes {ARR}</a><a href="#vision" class="link-u">Vision and mission</a>',
         ("REVA-University-student.webp", "Smiling graduate in a cap and gown holding a degree scroll"),
         [("Established", "2012", ""), ("NAAC grade", "A+", ""), ("Recognition", "UGC-entitled degrees", ""), ("Programmes", "MBA, MCA, BBA, BCA", "")])
@@ -995,8 +995,8 @@ def about_page():
   <div class="container about-grid">
     <div class="rv">
       <h2>A legacy of academic excellence, <em>delivered online</em></h2>
-      <p class="lead">REVA University was established under the leadership of Dr. P. Shyama Raju to make quality, industry-relevant education accessible to all. The REVA Centre for Distance and Online Education (CDOE) extends the university’s academic programmes to learners worldwide through flexible, technology-driven education.</p>
-      <p class="lead">The university is entitled by UGC, approved by AICTE and accredited with an A+ grade by NAAC. It is recognised for education, innovation, research and student development, and has 16,000+ students on campus.</p>
+      <p class="lead">Founded under the visionary leadership of Dr. P. Shyama Raju, REVA University was established to make quality, industry-relevant learning accessible to all. The REVA Centre for Distance and Online Education (CDOE) brings the university’s academic excellence to learners worldwide through flexible, technology-driven education.</p>
+      <p class="lead">The university is entitled by UGC, approved by AICTE and accredited with an A+ grade by NAAC. It is known for excellence in education, innovation, research and student development, and is trusted by 15,000+ learners.</p>
     </div>
     <div class="about-img rv"><img src="REVA_about_new.webp" alt="REVA University campus in Bangalore" loading="lazy"></div>
   </div>
@@ -1018,7 +1018,7 @@ def about_page():
 <section class="benefits" id="learning">
   <div class="container">
     <div class="rv"><h2>A structured and flexible <em>learning environment</em></h2>
-    <p class="lead lead-gap">Live classes, faculty mentorship and peer learning support each stage of the programme.</p></div>
+    <p class="lead lead-gap">Live classes, expert mentors and peer learning, designed for success at every stage of the programme.</p></div>
     <div class="why4 why3">{strengths}</div>
     <div class="fit">{learning}</div>
   </div>
@@ -1036,7 +1036,7 @@ def about_page():
 
 <section class="programs" id="leadership">
   <div class="container">
-    <div class="rv"><h2>Guided by experienced <em>academic leadership</em></h2></div>
+    <div class="rv"><h2>Shaped by <em>educational leadership</em></h2></div>
     <div class="leaders">{leaders}
     </div>
   </div>
