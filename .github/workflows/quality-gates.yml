@@ -44,7 +44,7 @@ jobs:
       - name: HTML structure checks
         run: |
           fail=0
-          for f in index.html mba.html mca.html bba.html bca.html; do
+          for f in index.html mba.html mca.html bba.html bca.html about.html admissions.html contact.html; do
             echo "--- $f ---"
             grep -q '<html[^>]*lang=' "$f" || { echo "::error file=$f::missing lang attribute on <html>"; fail=1; }
             grep -q '<meta[^>]*name="viewport"' "$f" || { echo "::error file=$f::missing viewport meta"; fail=1; }
@@ -79,7 +79,7 @@ jobs:
           python3 - <<'PY'
           import json, re, pathlib, sys
           ok = True
-          for f in ['index.html','mba.html','mca.html','bba.html','bca.html']:
+          for f in ['index.html','mba.html','mca.html','bba.html','bca.html','about.html','admissions.html','contact.html']:
               html = pathlib.Path(f).read_text()
               blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
               if len(blocks) != 1:
@@ -98,7 +98,7 @@ jobs:
 
       - name: Images must have alt attributes
         run: |
-          missing=$(grep -ho '<img[^>]*>' index.html mba.html mca.html bba.html bca.html \
+          missing=$(grep -ho '<img[^>]*>' index.html mba.html mca.html bba.html bca.html about.html admissions.html contact.html \
                     | grep -v 'alt=' | head -20 || true)
           if [ -n "$missing" ]; then
             echo "::error::Images without alt attributes found:"

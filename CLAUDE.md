@@ -35,15 +35,17 @@ publicly visible — only flipping that one flag does, and that is the CEO's cal
 - **Static HTML/CSS/JS. No framework. No `package.json` at the site level.**
 - **`build.py` is the source of truth for page structure.** Shared fragments
   (header menus, footer, enquiry form) and all programme
-  content live there. `home.html` is the home body.
-- `index.html`, `mba.html`, `mca.html`, `bba.html`, `bca.html` are **generated**.
+  content live there. `home.html` is the home body; `site_pages.py` holds the
+  words of the About Us, Admissions and Contact pages.
+- `index.html`, `mba.html`, `mca.html`, `bba.html`, `bca.html`, `about.html`,
+  `admissions.html` and `contact.html` are **generated**.
   Editing them directly is a defect: the next `python3 build.py` overwrites it.
-  **Always edit `build.py` (or `home.html`), then regenerate, then commit both.**
+  **Always edit `build.py` (or `home.html`, `electives.py`, `site_pages.py`), then regenerate, then commit both.**
 - `style.css` (single file) and `main.js` are hand-maintained.
 - Assets are flat at repository root.
 
 Do not introduce React, Next.js, Tailwind, a bundler or a CSS framework. The
-site is four pages of static content; a framework would add build surface,
+site is eight pages of static content; a framework would add build surface,
 dependency risk and payload for no student benefit. If you believe a framework
 is genuinely required, write an ADR in `docs/decisions/` and get Head of
 Engineering and CEO sign-off first.

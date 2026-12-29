@@ -1,10 +1,11 @@
 # REVA University Online – Admissions Site
 
-Static site (HTML/CSS/JS, no framework). Pages: `index.html`, `mba.html`, `mca.html`, `bba.html`, `bca.html`.
+Static site (HTML/CSS/JS, no framework). Pages: `index.html`, `mba.html`, `mca.html`, `bba.html`, `bca.html`, `about.html`, `admissions.html`, `contact.html`.
 
 ## Editing
 - Shared pieces (header menus, footer, enquiry form) and all programme content live in **`build.py`**.
 - Home page body lives in **`home.html`**.
+- Words for the About Us, Admissions and Contact pages live in **`site_pages.py`**.
 - Styles: `style.css`. Scripts: `main.js`.
 - After editing `build.py` or `home.html`, run `python3 build.py` to regenerate the `.html` pages, then commit.
 

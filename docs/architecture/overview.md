@@ -4,10 +4,10 @@ Derived from the code at `c2e2d75`, 2026-12-27. The reasons are in the
 [decision records](../decisions/README.md).
 
 ```
-build.py + home.html + electives.py
+build.py + home.html + electives.py + site_pages.py
         |  python3 build.py, run by hand and committed
         v
-index mba mca bba bca 404 .html   holding.html   robots.txt   sitemap.xml   vercel.json (held only)
+index mba mca bba bca about admissions contact 404 .html   holding.html   robots.txt   sitemap.xml   vercel.json (held only)
         |  merge to main
         v
 Vercel: static files + one function
@@ -20,6 +20,7 @@ student's browser --POST /api/lead--> api/lead.js --POST--> Google Apps Script (
 |---|---|
 | `build.py` | Programme facts (`PROGRAMMES`), shared fragments, page templates, launch switch, launch files |
 | `home.html`, `electives.py` | Homepage body; MBA specialization content |
+| `site_pages.py` | Words of the About Us, Admissions and Contact pages |
 | Generated files | Committed next to their source. Never edited by hand |
 | `style.css`, `main.js` | One stylesheet and one script, edited by hand |
 | `api/lead.js` | The only server code |

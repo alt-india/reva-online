@@ -20,4 +20,16 @@
     <loc>https://revaonline.in/bca.html</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://revaonline.in/about.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://revaonline.in/admissions.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://revaonline.in/contact.html</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>

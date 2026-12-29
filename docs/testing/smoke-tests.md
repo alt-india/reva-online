@@ -10,7 +10,7 @@ The suite rebuilds the site in a temporary copy and compares all ten outputs wit
 
 ## Coverage
 
-The same rules apply to `index.html`, `mba.html`, `mca.html`, `bba.html`, `bca.html` and `404.html`.
+The same rules apply to `index.html`, `mba.html`, `mca.html`, `bba.html`, `bca.html`, `about.html`, `admissions.html`, `contact.html` and `404.html`.
 
 - Exactly one h1, appearing first. Heading depth increases by at most one level at a time. Returning from h3 to h1 or h2 is allowed by the depth check.
 - HTML language, viewport, title, description and canonical link.

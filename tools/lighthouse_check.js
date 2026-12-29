@@ -22,7 +22,7 @@ const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/M
 const ROOT = path.join(__dirname, '..');
 const PORT = Number(process.env.PORT || 8916);
 const RUNS = Number(process.env.RUNS || 3);
-const PAGES = (process.env.PAGES || 'index.html,mba.html,mca.html,bba.html,bca.html,404.html').split(',');
+const PAGES = (process.env.PAGES || 'index.html,mba.html,mca.html,bba.html,bca.html,about.html,admissions.html,contact.html,404.html').split(',');
 const MIN = { performance: 90, accessibility: 95, 'best-practices': 95, seo: 95 };
 const MAX = { lcp: 2500, cls: 0.1 };
 

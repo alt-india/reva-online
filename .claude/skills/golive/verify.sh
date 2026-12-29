@@ -75,12 +75,12 @@ round() {
   if [ "$want" = holding ]; then
     # A GET cannot show what a POST would do. Enquiries are blocked by the routes
     # in vercel.json, which ignore the method. No POST is ever sent from here.
-    for p in / /index.html /mba.html /mca.html /bba.html /bca.html /sitemap.xml /api/lead /no-such-page; do
+    for p in / /index.html /mba.html /mca.html /bba.html /bca.html /about.html /admissions.html /contact.html /sitemap.xml /api/lead /no-such-page; do
       same "$p" 200 holding.html
     done
   else
     same / 200 index.html; canonical ""
-    for p in mba mca bba bca; do same "/$p.html" 200 "$p.html"; canonical "$p.html"; done
+    for p in mba mca bba bca about admissions contact; do same "/$p.html" 200 "$p.html"; canonical "$p.html"; done
     for f in sitemap.xml style.css main.js; do same "/$f" 200 "$f"; done
     for f in og-*.jpg; do [ ! -e "$f" ] || same "/$f" 200 "$f"; done
     same /no-such-page 404 404.html

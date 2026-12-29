@@ -21,6 +21,7 @@ from pathlib import Path
 
 SITE = "https://revaonline.in/"
 PROGRAMMES = ("mba", "mca", "bba", "bca")
+INFO = {"about": "AboutPage", "admissions": None, "contact": "ContactPage"}
 ap = argparse.ArgumentParser()
 ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
 root = ap.parse_args().root.resolve()
@@ -140,11 +141,22 @@ def common(name, source, canonical):
     return nodes, title, desc
 
 
-def webpage_and_faq(name, source, nodes, title, desc, canonical):
+def webpage(name, source, nodes, title, desc, canonical):
     page = nodes["WebPage"]
     check(name, "WebPage url, name, description", (page["url"], page["name"], page["description"]), (canonical, title, desc))
     check(name, "description length 110 to 160", 110 <= len(desc) <= 160 or len(desc))
     check(name, "WebPage image equals og:image", page["primaryImageOfPage"]["url"], meta(source, "og:image"))
+
+
+def breadcrumb(name, source, nodes, depth):
+    trail = [(text(t), h) for h, t in re.findall(r'(?:<a href="([^"]*)">)?([^<>/]+)(?:</a>)?(?: / |$)', one(r'<p class="crumb">(.*?)</p>', source))]
+    items = nodes["BreadcrumbList"]["itemListElement"]
+    check(name, "breadcrumb equals the visible trail", [(i["name"], i.get("item", "").replace(SITE, "/")) for i in items], trail)
+    check(name, "breadcrumb positions", [i["position"] for i in items], list(range(1, depth + 1)))
+
+
+def webpage_and_faq(name, source, nodes, title, desc, canonical):
+    webpage(name, source, nodes, title, desc, canonical)
     visible = [(text(q), text(a)) for q, a in re.findall(
         r"<details[^>]*><summary>(.*?)</summary>(.*?)</details>", one(r'<section class="faq" id="faq">(.*?)</section>', source), re.S)]
     marked = [(q["name"], q["acceptedAnswer"]["text"]) for q in nodes["FAQPage"]["mainEntity"]]
@@ -154,7 +166,7 @@ def webpage_and_faq(name, source, nodes, title, desc, canonical):
     return dict(visible)
 
 
-pages = {n: (root / f"{n}.html").read_text(encoding="utf-8") for n in ("index", "404") + PROGRAMMES}
+pages = {n: (root / f"{n}.html").read_text(encoding="utf-8") for n in ("index", "404", *PROGRAMMES, *INFO)}
 facts, titles, descs = {}, [], []
 
 for key in PROGRAMMES:
@@ -195,10 +207,7 @@ for key in PROGRAMMES:
     check(key, "price", (p["offers"]["price"], p["offers"]["priceCurrency"]), (digits(fee), "INR"))
     check(key, "url", (p["url"], p["offers"]["url"]), (url, url))
 
-    trail = [(text(t), h) for h, t in re.findall(r'(?:<a href="([^"]*)">)?([^<>/]+)(?:</a>)?(?: / |$)', one(r'<p class="crumb">(.*?)</p>', source))]
-    marked = [(i["name"], i.get("item", "").replace(SITE, "/")) for i in nodes["BreadcrumbList"]["itemListElement"]]
-    check(key, "breadcrumb equals the visible trail", marked, trail)
-    check(key, "breadcrumb positions", [i["position"] for i in nodes["BreadcrumbList"]["itemListElement"]], [1, 2, 3])
+    breadcrumb(key, source, nodes, 3)
 
     answers = {k: faq.get(q, "") for k, q in dict(
         fee=f"What is the total fee for the Online {code}?", elig=f"Who is eligible for the Online {code}?",
@@ -216,6 +225,26 @@ related = {k: re.findall(r'<li><a href="(\w+)\.html"><b>Online (\w+)</b><span>(\
 for key, items in related.items():
     want = {(k, k.upper(), facts[k]["months"], facts[k]["credits"], facts[k]["fee"]) for k in PROGRAMMES if k != key}
     check(key, "related programmes match those programmes' pages", set(items), want)
+
+# About, Admissions and Contact: the same metadata rules, and only the FAQ each one shows.
+for key, kind in INFO.items():
+    source, url = pages[key], f"{SITE}{key}.html"
+    nodes, page_title, page_desc = common(key, source, url)
+    has_faq = 'id="faq"' in source
+    (webpage_and_faq if has_faq else webpage)(key, source, nodes, page_title, page_desc, url)
+    check(key, "FAQPage only where a FAQ is shown", "FAQPage" in nodes, has_faq)
+    check(key, "page type", kind is None or nodes.get(kind) is nodes["WebPage"])
+    breadcrumb(key, source, nodes, 2)
+    titles.append(page_title)
+    descs.append(page_desc)
+
+cards = re.findall(r'<article class="fee-card.*?</article>', pages["admissions"], re.S)
+check("admissions", "one fee card per programme", len(cards), len(PROGRAMMES))
+for key in PROGRAMMES:
+    card = "".join(c for c in cards if f'href="{key}.html"' in c)
+    said = {text(t): text(v) for t, v in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", card)}
+    check("admissions", f"{key} card facts", (said.get("Total programme fee"), digits(said.get("Duration", "")), said.get("Credits"), criterion(said.get("Eligibility", ""))),
+          tuple(facts[key][x] for x in ("fee", "months", "credits", "elig")))
 
 home = pages["index"]
 nodes, title, desc = common("home", home, SITE)
@@ -252,18 +281,18 @@ for where, said, pattern, fields in (
     for key in PROGRAMMES:
         check("home", f"{key} in the {where}", got.get(key.upper()), tuple(facts[key][x] for x in fields))
     check("home", f"{where} names only real programmes", sorted(got), sorted(k.upper() for k in PROGRAMMES))
-check("site", "titles and descriptions are unique", len({*titles, title}) + len({*descs, desc}), 10)
+check("site", "titles and descriptions are unique", len({*titles, title}) + len({*descs, desc}), 2 * (1 + len(PROGRAMMES) + len(INFO)))
 
 nf = pages["404"]
 common("404", nf, f"{SITE}404.html")
 check("404", "robots", meta(nf, "robots"), "noindex")
 check("404", "relative paths (break on nested URLs)", re.findall(r'\b(?:href|src|data-img)="(?![/#]|[a-z]+:)[^"]+"', nf), [])
 
-for name in ("index",) + PROGRAMMES:
+for name in ("index", *PROGRAMMES, *INFO):
     check(name, "indexable", "noindex" not in pages[name].lower() and meta(pages[name], "robots"), "max-image-preview:large")
 
 locs = re.findall(r"<loc>(.*?)</loc>", (root / "sitemap.xml").read_text())
-check("sitemap", "exactly the canonicals", sorted(locs), sorted([SITE] + [f"{SITE}{k}.html" for k in PROGRAMMES]))
+check("sitemap", "exactly the canonicals", sorted(locs), sorted([SITE] + [f"{SITE}{k}.html" for k in (*PROGRAMMES, *INFO)]))
 
 public = build.APPROVED_FOR_PUBLIC
 rules = [line for line in (root / "robots.txt").read_text().splitlines() if line and not line.startswith("#")]

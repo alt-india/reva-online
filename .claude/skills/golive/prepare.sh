@@ -33,7 +33,7 @@ python3 build.py
 # because the snippet is emitted only in the public state.
 allowed="build.py robots.txt vercel.json"
 if ! grep -qE '^GA4_MEASUREMENT_ID = (""|'"''"')' build.py; then
-  allowed="$allowed index.html mba.html mca.html bba.html bca.html 404.html"
+  allowed="$allowed index.html mba.html mca.html bba.html bca.html about.html admissions.html contact.html 404.html"
 fi
 changed=$(git status --porcelain) || die "git status failed"
 changed=$(cut -c4- <<<"$changed")

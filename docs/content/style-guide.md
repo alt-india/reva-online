@@ -88,4 +88,4 @@ Describe what matters in the picture: "Student working at a laptop with finance 
 1. Is every fact in the claims register?
 2. Could another university use this sentence? If so, make it specific or cut it.
 3. Read it aloud. Would a counsellor say it?
-4. Run `python3 build.py`. Edit `home.html`, `build.py` or `electives.py`, never the generated pages.
+4. Run `python3 build.py`. Edit `home.html`, `build.py`, `electives.py` or `site_pages.py`, never the generated pages.
