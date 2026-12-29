@@ -1,8 +1,44 @@
 # Brand guidelines
 
-**Owner:** `brutal-brand-manager` · **Updated:** 2026-12-29 · **Issues:** #39, #56
+**Owner:** `brutal-brand-manager` · **Updated:** 2026-12-29 · **Issues:** #39, #56, #67
 
-These are working rules for this website, drawn from what is already on it. They are not REVA University's official brand manual; we do not have one. If the university supplies one, it takes priority.
+REVA University's official **Brand and Social Media Guideline** (PDF, 16 pages) was supplied by the CEO on 29 December 2026. Its rules are in the next section and take priority over the rest of this page, except for colour, which the CEO decided separately. The other sections are our own working rules for this website.
+
+The PDF is not in this repository, because the repository is public. Ask the CEO for a copy.
+
+## REVA's official rules
+**Logo.** Two versions only: the primary (orange and grey) and the reverse (completely white). Use the primary as much as possible, and the reverse where the background is too dark or too close to the logo's colours. Never stretch or squash it, recolour it, fade it, use a low-quality copy, or put the primary logo on a dark or clashing background.
+
+**Clear space.** One `x` is a tenth of the height of the symbol.
+
+| Where | Minimum |
+|---|---|
+| Above and below the logo | 2x |
+| Left and right of the logo | 4x |
+
+In the horizontal logo, the gap between the symbol and the name is fixed at 3.5x. Do not widen or narrow it.
+
+**NAAC logo.** REVA has its own NAAC A+ logo. The same two colour versions apply. Beside the REVA logo, it lines up with the top and bottom of the symbol and is never larger than the REVA logo. This site states the grade in words and does not use the NAAC logo.
+
+**Type.** Plus Jakarta Sans and Glacial Indifference. This site uses Plus Jakarta Sans, as the official site does.
+
+**Colour.** REVA Orange `#F7A35B` and REVA Grey. The PDF gives two values for the grey: `#4A4C55`, and RGB 58, 60, 68. **The CEO decided on 29 December 2026 that this website keeps the colours of online.reva.edu.in.** Do not recolour the site to orange and grey.
+
+**Instagram.** Posts are 1080 x 1350 px (4:5); reels and stories are 9:16. REVA logo top right, NAAC logo top left, official colours and fonts, no links on the creative (a QR code is allowed). Use #REVAuniversity and #EducateToEnterprise, and tag REVA's official handle. REVA's branding team decides on collaboration requests.
+
+**Theme.** "Educate to Enterprise": show achievement, innovation, real problem-solving and student impact.
+
+### Checked on this site, 29 December 2026
+Measured in Chrome on the home, MBA, About and 404 pages, which share one header and footer, at eight widths from 320 to 1920px.
+
+| Rule | Lowest measured |
+|---|---|
+| Above and below | 5.5x |
+| Left and right | 5.2x |
+| Symbol to name | 3.4x to 3.5x, as drawn in REVA's own files |
+| Proportions | Not stretched at any width |
+
+The header logo is REVA's own file. The dot in "ONLINE" is orange in it, as on the official site.
 
 ## What the brand has to do
 Help someone decide, honestly and quickly, whether a REVA online degree suits them. The feeling we want is a well-run admissions office: clear, calm, exact.
@@ -34,7 +70,7 @@ REVA is always in capitals. Never write "Reva" or "REVA Univ."
 | `reva-logo-white.svg` | Orange and grey, **despite its name** | Light backgrounds: footer |
 | `reva-fab-icon.png` | Icon | Browser tab only |
 
-- Keep clear space around the logo at least as wide as the knot.
+- Keep the official clear space (see above).
 - Do not recolour, stretch, outline or animate it. Do not put it on a busy photograph.
 - The knot may be used once per page as a large, faint background shape.
 - Both logos are the ones on the official site: white on dark, orange and grey in the footer (checked 29 December 2026).
@@ -81,6 +117,7 @@ Keep these five apart. Mixing them is the quickest way to lose a careful reader.
 - A partner's logo or name in a way that suggests more than the agreement says.
 
 ## Settled by the CEO
+- The website keeps the colours of online.reva.edu.in, not the orange and grey of the brand PDF (issue #67).
 - The logo strip is headed "Accreditations, rankings and memberships" (issue #54).
 - The consent line names REVA University only (issue #54).
 - "75% Seats Filled" stays, as on the official programme pages.
