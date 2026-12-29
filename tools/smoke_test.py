@@ -14,7 +14,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urljoin, urlsplit
 
-PAGES = ("index.html", "mba.html", "mca.html", "bba.html", "bca.html", "404.html")
+PAGES = ("index.html", "mba.html", "mca.html", "bba.html", "bca.html",
+         "about.html", "admissions.html", "contact.html", "404.html")
 FORBIDDEN = {"aggregateRating", "review", "award", "ratingValue", "reviewCount"}
 ROOT = Path.cwd()
 SITE = "https://revaonline.in/"
@@ -184,7 +185,7 @@ def check_builds(check):
     current = approved(source)
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        for item in ("home.html", "electives.py"):
+        for item in ("home.html", "electives.py", "site_pages.py"):
             shutil.copyfile(item, folder / item)
 
         def build(code):

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Builds index.html, mba.html, mca.html, bba.html and bca.html.
+"""Builds the home page, four programme pages, about.html, admissions.html and contact.html.
 
 Shared pieces (header, menus, footer, enquiry form) live here once.
 Home page body: home.html. Programme content: PROGRAMMES below.
+About, Admissions and Contact words: site_pages.py.
 Run:  python3 build.py
 """
 import json
@@ -11,6 +12,7 @@ import struct
 from html import escape as e, unescape
 from pathlib import Path
 from electives import electives_section
+import site_pages as sp
 
 ROOT = Path(__file__).parent
 SITE = "https://revaonline.in/"
@@ -163,20 +165,24 @@ def webpage_jsonld(url, title, desc, image, **extra):
     }
 
 
+def breadcrumb_jsonld(url, crumbs):
+    return {
+        "@type": "BreadcrumbList",
+        "@id": f"{url}#breadcrumb",
+        "itemListElement": [
+            {"@type": "ListItem", "position": n, "name": name, **({"item": item} if item else {})}
+            for n, (name, item) in enumerate(crumbs, 1)
+        ],
+    }
+
+
 def programme_jsonld(key, d, desc, body):
     url = f"{SITE}{key}.html"
     crumbs = [("Home", SITE), ("Programmes", f"{SITE}#programmes"), (d["code"], None)]
     return _graph(
         webpage_jsonld(url, d["meta_title"], desc, f"og-{key}.jpg",
                        breadcrumb={"@id": f"{url}#breadcrumb"}, mainEntity={"@id": f"{url}#programme"}),
-        {
-            "@type": "BreadcrumbList",
-            "@id": f"{url}#breadcrumb",
-            "itemListElement": [
-                {"@type": "ListItem", "position": n, "name": name, **({"item": item} if item else {})}
-                for n, (name, item) in enumerate(crumbs, 1)
-            ],
-        },
+        breadcrumb_jsonld(url, crumbs),
         {
             # Course as well as programme: Google's course list reads only Course.
             "@type": ["EducationalOccupationalProgram", "Course"],
@@ -350,11 +356,13 @@ SKIP_LINK = ('<a class="skip-link" href="#main">Skip to main content</a>')
 
 # (panel id, label, links). "#enquire" opens the enquiry form.
 MENU = [
-    ("admissions", "Admissions", [("Admission Process", "/#admissions"), ("Eligibility", "/#programmes"),
-                                  ("Apply Now", "#enquire")]),
-    ("about", "About", [("About REVA Online", "/#why"), ("Recognition &amp; Accreditation", "/#top"),
-                        ("AI Certifications", "/#certifications")]),
-    ("contact", "Support", [("Talk to a counsellor", "#enquire"), ("Help &amp; FAQs", "/#faq"),
+    ("admissions", "Admissions", [("Admissions Overview", "admissions.html"), ("Eligibility &amp; Fees", "admissions.html#programme-fees"),
+                                  ("Admission Process", "admissions.html#process"), ("Required Documents", "admissions.html#documents"),
+                                  ("Payment Options", "admissions.html#payment"), ("Apply Now", "#enquire")]),
+    ("about", "About Us", [("About REVA Online", "about.html"), ("Vision &amp; Mission", "about.html#vision"),
+                           ("Learning Experience", "about.html#learning"), ("Recognition &amp; Accreditation", "about.html#recognition"),
+                           ("Leadership", "about.html#leadership"), ("AI Certifications", "/#certifications")]),
+    ("contact", "Contact", [("Contact Us", "contact.html"), ("Talk to a counsellor", "#enquire"), ("Help &amp; FAQs", "/#faq"),
                             ("Call +91 89519 60141", "tel:+918951960141")]),
 ]
 NEW_TAB = '<span class="vh"> (opens in a new tab)</span>'
@@ -372,7 +380,8 @@ def chrome_top(current=""):
     def link(t, h):
         if h == "#enquire":
             return f'<button type="button" class="js-enquire">{t}</button>'
-        return f'<a href="{h}">{t}</a>'
+        here = ' aria-current="page"' if h == f"{current}.html" else ""
+        return f'<a href="{h}"{here}>{t}</a>'
 
     items = [top("programmes", "Programmes", f'<div class="container degs">{programmes_panel(current)}\n        </div>', "wide")]
     for panel, label, links in MENU:
@@ -441,19 +450,24 @@ def footer():
       <ul><li><a href="bca.html">BCA</a></li><li><a href="bba.html">BBA – Finance and Banking</a></li></ul>
     </div>
     <div>
-      <h2>Explore</h2>
+      <h2>About Us</h2>
       <ul>
-        <li><a href="/#why">About REVA Online</a></li>
-        <li><a href="/#admissions">Admission Process</a></li>
+        <li><a href="about.html">About REVA Online</a></li>
+        <li><a href="about.html#vision">Vision and Mission</a></li>
+        <li><a href="about.html#recognition">Recognition</a></li>
+        <li><a href="about.html#leadership">Leadership</a></li>
         <li><a href="/#certifications">AI Certifications</a></li>
-        <li><a href="/#faq">FAQs</a></li>
       </ul>
     </div>
     <div>
       <h2>Admissions</h2>
       <ul>
+        <li><a href="admissions.html">Admissions Overview</a></li>
+        <li><a href="admissions.html#process">Admission Process</a></li>
+        <li><a href="admissions.html#programme-fees">Eligibility and Fees</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="/#faq">FAQs</a></li>
         <li><button type="button" class="js-enquire">Apply Now</button></li>
-        <li><button type="button" class="js-enquire">Talk to a counsellor</button></li>
       </ul>
     </div>
   </div>
@@ -730,6 +744,18 @@ def related_block(key):
 </section>'''
 
 
+def banner_portrait(img, alt):
+    # A phone takes one of the smaller portraits: this is the largest thing on its first screen.
+    name = img.removesuffix(".webp")
+    return (f'<img src="{img}" srcset="{name}-640.webp 640w, {name}-800.webp 800w, {img} {IMG_SIZES[img][0]}w" '
+            f'sizes="(max-width:900px) min(88vw,440px), min(42vw,max(292px,calc(69vh - 165px)))" alt="{alt}" fetchpriority="high">')
+
+
+def admission_steps():
+    return "".join(f'<div class="step rv"><div class="ic" data-n="0{n}"><img src="{icon}.svg" alt="" loading="lazy"></div><h3>{e(t)}</h3><p>{e(p)}</p></div>'
+                   for n, (icon, t, p) in enumerate(sp.ADMISSION_STEPS, 1))
+
+
 def programme_page(key, d):
     code = d["code"]
     certs = f'''<div class="cchip"><span class="lg"><img src="Pearson_logo.webp" alt="Pearson" loading="lazy"></span><span><small>Free Certificate</small><b>Gen AI Certificate</b><i>from Pearson</i></span></div>'''
@@ -741,9 +767,6 @@ def programme_page(key, d):
             f'<a href="#{s}">{e(n)}</a>' for s, n, _ in MBA_SPECS) + '</div></div></div>'
     chip = f'<span class="spec-chip">{e(d["spec_chip"])}</span>' if d.get("spec_chip") else ""
     full_name = d["title"].replace(f" ({code})", "")
-    # A phone takes one of the smaller portraits: this is the largest thing on its first screen.
-    portrait = d["student"].removesuffix(".webp")
-    srcset = f'{portrait}-640.webp 640w, {portrait}-800.webp 800w, {portrait}.webp {IMG_SIZES[d["student"]][0]}w'
     # main.js rewrites #specTitle when an MBA specialization is chosen.
     spec_id = ' id="specTitle"' if key == "mba" else ""
     title_html = (f'<h1>Online {code} <span{spec_id}>'
@@ -762,11 +785,7 @@ def programme_page(key, d):
     roles = "".join(f"<li>{e(r)}</li>" for r in d["roles"])
     fit = "".join(f'<div class="rv"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in d["fit"])
     faqs = faq_items(programme_faqs(d), first_open=True)
-    steps = [("Counselling", "Discuss programmes, fees and eligibility with a counsellor."), ("Registration", "Complete the online registration form. A registration fee applies."),
-             ("Upload documents", "Submit your academic transcripts and government ID."), ("Document verification", "Your submitted documents are reviewed and verified."),
-             ("Fee payment", "Pay the programme fee by term or through an EMI plan."), ("Enrolment and LMS access", "Access the learning management system (LMS) and commence your classes.")]
-    step_icons = ["Counselling", "Registration", "Upload", "Verification", "Fee-Payment", "Enrolment"]   # as on the homepage
-    steps_html = "".join(f'<div class="step rv"><div class="ic" data-n="0{i+1}"><img src="{step_icons[i]}.svg" alt="" loading="lazy"></div><h3>{t}</h3><p>{p}</p></div>' for i, (t, p) in enumerate(steps))
+    steps_html = admission_steps()
     check = '<img src="check-red.svg" alt="" loading="lazy">'
 
     body = f'''<body data-prog="{code}">
@@ -790,7 +809,7 @@ def programme_page(key, d):
       </div>
     </div>
     <div class="p-hero-visual">
-      <img src="{d["student"]}" srcset="{srcset}" sizes="(max-width:900px) min(88vw,440px), min(42vw,max(292px,calc(69vh - 165px)))" alt="{d["student_alt"]}" fetchpriority="high">
+      {banner_portrait(d["student"], d["student_alt"])}
     </div>
     </div>
     <div class="facts-bar">
@@ -905,6 +924,246 @@ def programme_page(key, d):
                 image=f"og-{key}.jpg", image_alt=f"Online {code}, REVA University Online") + body
 
 
+# ------------------------------------------------------------------ about, admissions, contact
+def info_banner(crumb, kicker, h1, line, sub, ctas, portrait, facts):
+    """The programme banner for a page that is not a programme. facts: (label, value, note), value may be HTML."""
+    bar = "".join(f'<div><small>{t}</small><b>{v}</b>{f"<i>{n}</i>" if n else ""}</div>' for t, v, n in facts)
+    return f'''<section class="p-hero" id="top">
+  <div class="container p-hero-grid">
+    <div class="p-hero-first">
+    <div class="bg"></div>
+    <img class="knot" src="Banner-logo-gradint.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="p-hero-copy">
+      <p class="crumb"><a href="/">Home</a> / {crumb}</p>
+      <p class="kicker">{kicker}</p>
+      <h1>{h1} <span>{line}</span></h1>
+      <p class="sub">{sub}</p>
+      <div class="hero-ctas">{ctas}</div>
+    </div>
+    <div class="p-hero-visual">
+      {banner_portrait(*portrait)}
+    </div>
+    </div>
+    <div class="facts-bar">{bar}</div>
+  </div>
+</section>'''
+
+
+def info_page(key, kind, crumb, title, desc, sections):
+    body = f'''<body data-page="{key}">
+{SKIP_LINK}
+{chrome_top(key)}
+<main id="main">
+{sections}
+{cta_block()}
+</main>
+{footer()}'''
+    url = f"{SITE}{key}.html"
+    page = webpage_jsonld(url, title, desc, "og-home.jpg", breadcrumb={"@id": f"{url}#breadcrumb"},
+                          about={"@id": f"{SITE}#organization"})
+    page["@type"] = ["WebPage", kind] if kind else "WebPage"
+    faq = faq_jsonld(url, body) if 'id="faq"' in sections else None
+    graph = _graph(page, breadcrumb_jsonld(url, [("Home", SITE), (crumb, None)]), faq)
+    return head(title, desc, f"{key}.html", graph) + body
+
+
+def faq_section(kicker, heading, pairs):
+    return f'''<section class="faq" id="faq">
+  <div class="container faq-grid">
+    <div class="rv">
+      <p class="kicker">{kicker}</p>
+      <h2>{heading}</h2>
+      <p class="lead">For further information, please contact an admissions counsellor.</p>
+      <a href="#" class="faq-help js-enquire"><img src="calling.svg" alt="" loading="lazy"><div><b>Talk to a counsellor</b><span>Request a free callback</span></div></a>
+    </div>
+    <div class="rv">{faq_items(pairs, first_open=True)}</div>
+  </div>
+</section>'''
+
+
+def recognition_logos():
+    """The logo strip exactly as the home page has it, so the two cannot differ."""
+    strip = re.search(r'<!-- =+ ACCREDITATION =+ -->\n(.*?)\n\n<!--', (ROOT / "home.html").read_text(), re.S)
+    if not strip:
+        raise SystemExit("home.html has no accreditation strip")
+    return strip.group(1)
+
+
+def about_page():
+    mission = "".join(f"<li><h3>{e(t)}</h3><p>{e(p)}</p></li>" for t, p in sp.MISSION)
+    strengths = "".join(f'<div class="rv"><img src="{ic}" alt="" loading="lazy"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for ic, t, p in sp.STRENGTHS)
+    learning = "".join(f'<div class="rv"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in sp.LEARNING)
+    marks = "".join(f'<div class="cert rv"><b class="mark">{m}</b><h3>{e(t)}</h3><p>{e(p)}</p></div>' for m, t, p in sp.RECOGNITION)
+    leaders = "".join(f'''
+      <figure class="leader rv">
+        <img src="{x["img"]}" alt="{e(x["name"])}" loading="lazy">
+        <blockquote><p>“{e(x["quote"])}”</p></blockquote>
+        <figcaption><b>{e(x["name"])}</b><span>{e(x["role"])}</span></figcaption>
+      </figure>''' for x in sp.LEADERS)
+    banner = info_banner(
+        "About Us", "About REVA University Online", "About REVA Online", "Online degrees from REVA University",
+        "Flexible, UGC-entitled programmes for learners and working professionals.",
+        f'<a href="/#programmes" class="btn btn-red">Explore programmes {ARR}</a><a href="#vision" class="link-u">Vision and mission</a>',
+        ("REVA-University-student.webp", "Smiling graduate in a cap and gown holding a degree scroll"),
+        [("Established", "2012", ""), ("NAAC grade", "A+", ""), ("Recognition", "UGC-entitled degrees", ""), ("Programmes", "MBA, MCA, BBA, BCA", "")])
+    return info_page("about", "AboutPage", "About Us", "About REVA University Online | Vision, Mission and Leadership",
+        "REVA University Online offers UGC-entitled degrees from REVA University, Bangalore, graded A+ by NAAC. "
+        "Read about its vision, mission and leadership.",
+        f'''{banner}
+
+<section class="benefits">
+  <div class="container about-grid">
+    <div class="rv">
+      <p class="kicker">About REVA</p>
+      <h2>A legacy of academic excellence, <em>delivered online</em></h2>
+      <p class="lead">REVA University was established under the leadership of Dr. P. Shyama Raju to make quality, industry-relevant education accessible to all. The REVA Centre for Distance and Online Education (CDOE) extends the university’s academic programmes to learners worldwide through flexible, technology-driven education.</p>
+      <p class="lead">The university is entitled by UGC, approved by AICTE and accredited with an A+ grade by NAAC. It is recognised for education, innovation, research and student development, and has 16,000+ students on campus.</p>
+    </div>
+    <div class="about-img rv"><img src="REVA_about_new.webp" alt="REVA University campus in Bangalore" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="journey" id="vision">
+  <div class="container">
+    <div class="rv"><p class="kicker">Vision and mission</p><h2>Shaping the future of <em>online education</em></h2></div>
+    <div class="vm">
+      <div class="vm-v rv">
+        <div><h3>Vision</h3><p>{e(sp.VISION)}</p></div>
+        <div><h3>Learning philosophy</h3><p>{e(sp.PHILOSOPHY)}</p></div>
+      </div>
+      <div class="vm-m rv"><p class="vm-t">Mission</p><ul>{mission}</ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits" id="learning">
+  <div class="container">
+    <div class="rv"><p class="kicker">Learning experience</p><h2>A structured and flexible <em>learning environment</em></h2>
+    <p class="lead lead-gap">Live classes, faculty mentorship and peer learning support each stage of the programme.</p></div>
+    <div class="why4 why3">{strengths}</div>
+    <div class="fit">{learning}</div>
+  </div>
+</section>
+
+<section class="certs grid-dark" id="recognition">
+  <div class="container">
+    <div class="rv"><p class="kicker">Recognition and accreditation</p><h2>Recognised by India’s <em>higher education bodies</em></h2>
+    <p class="lead">Each online programme reflects REVA University’s commitment to academic quality, credibility and learner success.</p></div>
+    <div class="cert-grid">{marks}</div>
+  </div>
+</section>
+
+{recognition_logos()}
+
+<section class="programs" id="leadership">
+  <div class="container">
+    <div class="rv"><p class="kicker">Leadership</p><h2>Guided by experienced <em>academic leadership</em></h2></div>
+    <div class="leaders">{leaders}
+    </div>
+  </div>
+</section>''')
+
+
+def admissions_page():
+    def card(key, d):
+        name = d["title"].replace(f' ({d["code"]})', "")
+        rows = "".join(f"<div><dt>{t}</dt><dd>{e(v)}</dd></div>" for t, v in (
+            ("Eligibility", " ".join(x for x in d["elig"] if x)), ("Duration", d["duration"][0]),
+            ("Credits", str(_credits(d))), ("Total programme fee", d["fee"])))
+        return (f'<article class="fee-card rv"><h3>Online {d["code"]}</h3><p>{e(name)}</p><dl>{rows}</dl>'
+                f'<a href="{key}.html" class="btn btn-line" aria-label="Explore programme: {d["code"]}">Explore programme</a></article>')
+    cards = "".join(card(k, PROGRAMMES[k]) for k in ("mba", "mca", "bba", "bca"))
+    docs = "".join(f'<div class="rv"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in sp.DOCUMENTS)
+    payment = "".join(f'<div class="tri-c rv"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in sp.PAYMENT)
+    banner = info_banner(
+        "Admissions", "Admissions open", "Admissions", "Online MBA, MCA, BBA and BCA programmes",
+        "A guided online admission process for working professionals and fresh graduates.",
+        f'<a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a><a href="#process" class="link-u">View admission process</a>',
+        ("mba_reva_student.webp", "Smiling man in a navy suit holding a laptop"),
+        [("Intakes", "January and August", "Two intakes each year"), ("Application", "Fully online", "Takes about 10 minutes"),
+         ("Admission basis", "Merit-based", "For most programmes, with no entrance examination"),
+         ("Mode of learning", "Online", "Live weekend classes and on-demand lectures")])
+    return info_page("admissions", None, "Admissions", "Admissions: Eligibility, Fees and Process | REVA University Online",
+        "Admission to the online MBA, MCA, BBA and BCA of REVA University: eligibility, total fees, "
+        "required documents, payment options and the six-step process.",
+        f'''{banner}
+
+<section class="programs" id="programme-fees">
+  <div class="container">
+    <div class="head rv"><div><p class="kicker">Eligibility and fees</p><h2>Programme eligibility <em>and total fees</em></h2>
+    <p class="lead">Admission is open to working professionals and fresh graduates across India. The fee stated is the total for all semesters.</p></div></div>
+    <div class="fee-cards">{cards}</div>
+  </div>
+</section>
+
+<section class="p-steps grid-dark" id="process">
+  <div class="container">
+    <div class="head rv"><div><p class="kicker">Admission process</p><h2>From enquiry to enrolment <em>in six steps</em></h2></div><a href="#" class="btn btn-red js-enquire">Apply Now {ARR}</a></div>
+    <div class="steps">{admission_steps()}</div>
+  </div>
+</section>
+
+<section class="benefits" id="documents">
+  <div class="container">
+    <div class="rv"><p class="kicker">Required documents</p><h2>Documents for <em>your application</em></h2>
+    <p class="lead lead-gap">Documents are uploaded online as soft copies in PDF or JPG format, each under 5 MB.</p></div>
+    <div class="fit fit4">{docs}</div>
+  </div>
+</section>
+
+<section class="journey" id="payment">
+  <div class="container">
+    <div class="rv"><p class="kicker">Financial assistance</p><h2>Flexible <em>payment options</em></h2>
+    <p class="lead lead-gap">The university works with eight financing partners and offers several payment structures.</p></div>
+    <div class="tri">{payment}</div>
+  </div>
+</section>
+
+{faq_section("Admissions support", "Frequently asked questions <em>about admissions</em>", sp.ADMISSIONS_FAQS)}''')
+
+
+def contact_page():
+    banner = info_banner(
+        "Contact Us", "Admissions support", "Contact Us", "Connect with the admissions team",
+        "The admissions team is available to assist with programmes, eligibility, fees and the application process.",
+        f'<a href="#" class="btn btn-red js-enquire">Request a callback {ARR}</a><a href="tel:+918951960141" class="link-u">Call now</a>',
+        ("bca_reva_student.webp", "Smiling young woman holding a laptop"),
+        [("Phone", '<a href="tel:+918951960141">+91 89519 60141</a>', ""),
+         ("Counselling", "Free of charge", ""),
+         ("Email", '<a href="mailto:admissions@revaonline.in">admissions@revaonline.in</a>', ""),
+         ("Response time", "Within 24 hours", "")])
+    return info_page("contact", "ContactPage", "Contact Us", "Contact REVA University Online | Admissions Support",
+        "Contact REVA University Online admissions by phone, email or WhatsApp, request a callback from a "
+        "counsellor, or visit the campus in Yelahanka, Bangalore.",
+        f'''{banner}
+
+<section class="benefits" id="campus">
+  <div class="container about-grid">
+    <div class="rv">
+      <p class="kicker">Campus address</p>
+      <h2>REVA University, <em>Bangalore</em></h2>
+      <address class="reach">
+        <div><img src="location.svg" alt="" loading="lazy"><p><b>Address</b>Rukmini Knowledge Park, Kattigenahalli, Yelahanka, Bangalore, Karnataka, India, 560&nbsp;064<br><a href="{sp.MAP_URL}" target="_blank" rel="noopener">Open in Maps{NEW_TAB}</a></p></div>
+        <div><img src="calling.svg" alt="" loading="lazy"><p><b>Phone and WhatsApp</b><a href="tel:+918951960141">+91 89519 60141</a><br><a href="https://wa.me/918951960141" target="_blank" rel="noopener">Message on WhatsApp{NEW_TAB}</a></p></div>
+        <div><img src="mail.svg" alt="" loading="lazy"><p><b>Email</b><a href="mailto:admissions@revaonline.in">admissions@revaonline.in</a></p></div>
+      </address>
+    </div>
+    <div class="about-img rv"><img src="REVA_about_new.webp" alt="REVA University campus in Bangalore" loading="lazy"></div>
+  </div>
+  <div class="container">
+    <div class="counsel rv">
+      <div><small>Enquiry form</small><h3>Request a call from an admissions counsellor</h3></div>
+      <a href="#" class="btn btn-red js-enquire">Open enquiry form {ARR}</a>
+    </div>
+  </div>
+</section>
+
+{faq_section("Help and FAQs", "Frequently asked <em>questions</em>", sp.CONTACT_FAQS)}''')
+
+
+INFO_PAGES = {"about": about_page, "admissions": admissions_page, "contact": contact_page}
+
+
 def inject_card_eligibility(body):
     """Put each programme's eligibility on its homepage card, taken from PROGRAMMES.
 
@@ -1013,11 +1272,11 @@ def robots_txt():
 
 
 def sitemap_xml():
-    # Generated from PROGRAMMES so a new programme cannot be forgotten here.
+    # Generated from PROGRAMMES and INFO_PAGES so a new page cannot be forgotten here.
     # No <lastmod>: it is optional, and stamping today's date on every build
     # would assert the pages changed when they did not. A false freshness
     # signal is worse than no signal.
-    urls = [("", "1.0")] + [(f"{k}.html", "0.8") for k in PROGRAMMES]
+    urls = [("", "1.0")] + [(f"{k}.html", "0.8") for k in (*PROGRAMMES, *INFO_PAGES)]
     entries = "\n".join(
         f"  <url>\n"
         f"    <loc>{SITE}{path}</loc>\n"
@@ -1149,6 +1408,7 @@ IMG_SIZES = {
     "Career_Industry_Readiness_icon.png": (22, 22),
     "CCS.svg": (158, 74),
     "Certiport.svg": (160, 74),
+    "chancellor-shyama-raju.webp": (330, 330),
     "check-red.svg": (20, 20),
     "clock.svg": (24, 24),
     "code-3.svg": (27, 20),
@@ -1195,6 +1455,7 @@ IMG_SIZES = {
     "Pearson_logo.webp": (240, 78),
     "PMI.svg": (160, 74),
     "PrimeSol.svg": (160, 74),
+    "registrar-dhanamjaya.webp": (104, 128),
     "Registration.svg": (26, 27),
     "reva-certificates11.webp": (235, 186),
     "reva-certificates12.webp": (384, 260),
@@ -1279,6 +1540,8 @@ if __name__ == "__main__":
     (ROOT / "index.html").write_text(with_image_sizes(home_page()))
     for k, d in PROGRAMMES.items():
         (ROOT / f"{k}.html").write_text(with_image_sizes(programme_page(k, d)))
+    for k, page in INFO_PAGES.items():
+        (ROOT / f"{k}.html").write_text(with_image_sizes(page()))
     (ROOT / "robots.txt").write_text(robots_txt())
     (ROOT / "sitemap.xml").write_text(sitemap_xml())
     (ROOT / "404.html").write_text(with_image_sizes(not_found_page()))
@@ -1289,6 +1552,6 @@ if __name__ == "__main__":
     else:
         (ROOT / "vercel.json").write_text(_vc)
     state = "PUBLIC" if APPROVED_FOR_PUBLIC else "HOLDING (not publicly visible)"
-    print("built:", "index.html", *[f"{k}.html" for k in PROGRAMMES],
+    print("built:", "index.html", *[f"{k}.html" for k in (*PROGRAMMES, *INFO_PAGES)],
           "404.html", "robots.txt", "sitemap.xml", "holding.html", "vercel.json")
     print("state:", state)

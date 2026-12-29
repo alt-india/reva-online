@@ -88,6 +88,11 @@ The official site uses 12 to 14px for much of its text. Ours is larger in the se
 | Logo strip | `.logo-band`, `.logos` | Does not move. Every logo has alt text. Ten recognition logos, 52px high: five columns at 1100 and below, two at 560 and below. `.logos.partners` is 62px high |
 | Programme card | `.mba`, `.card` | Shows duration, credits, eligibility and "Total programme fee" |
 | Facts bar | `.facts-bar` | Full container width. Duration, eligibility, total programme fee, admission. Four columns; two from 600 to 900; one below |
+| Banner on About Us, Admissions and Contact | `.p-hero` | The programme banner with a two-level breadcrumb and no certificate row. These pages set `data-page` on `body`, never `data-prog`, which preselects a programme in the form |
+| Fee cards | `.fee-card` | Admissions. Four columns; two at 1100 and below; one at 560 and below. Filled from `PROGRAMMES` |
+| Vision and mission | `.vm` | Ink card beside a white one; stacked at 900 and below |
+| Leadership message | `.leader` | 88px round photograph, exact quotation, name and post |
+| Contact details | `.reach` | Address, phone, WhatsApp and email with the footer icons |
 | Semester accordion | `details.sem` | First one open. Rows must add up to the stated total |
 | Table | `.ctable` | Header, group row, pink total row |
 | Tabs | `.el-tabs` | See below |

@@ -10,7 +10,7 @@ const axePath = require.resolve('axe-core/axe.min.js');
 
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8899';
-const PAGES = (process.env.PAGES || 'index.html,mba.html,mca.html,bba.html,bca.html,404.html').split(',');
+const PAGES = (process.env.PAGES || 'index.html,mba.html,mca.html,bba.html,bca.html,about.html,admissions.html,contact.html,404.html').split(',');
 const WIDTHS = (process.env.WIDTHS || '390,1280').split(',').map(Number);
 const VERBOSE = process.env.VERBOSE === '1';
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];

@@ -17,7 +17,8 @@ const ROOT = path.join(__dirname, '..');
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
   '.webp': 'image/webp', '.png': 'image/png' };
 const OUT = process.env.OUT;
-const PAGES = ['index.html', 'mba.html', 'mca.html', 'bba.html', 'bca.html', '404.html'];
+const PAGES = ['index.html', 'mba.html', 'mca.html', 'bba.html', 'bca.html',
+  'about.html', 'admissions.html', 'contact.html', '404.html'];
 const SIZES = [
   { name: 'phone', width: 390, height: 844, isMobile: true, hasTouch: true },
   { name: 'small phone', width: 320, height: 568, isMobile: true, hasTouch: true },
