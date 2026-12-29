@@ -70,7 +70,7 @@ text for this strip names the wrong bodies for several logos, so it is not a sou
 | F2 | MCA ₹1,40,000, total programme fee | Homepage, MCA | [MCA](https://online.reva.edu.in/mca). "Total" confirmed by CEO, 2026-12-26 | `VERIFIED`, `CEO` |
 | F3 | BBA ₹1,30,000, total programme fee | Homepage, BBA | [BBA](https://online.reva.edu.in/bba). "Total" confirmed by CEO, 2026-12-26 | `VERIFIED`, `CEO` |
 | F4 | BCA ₹1,30,000, total programme fee | Homepage, BCA | [BCA](https://online.reva.edu.in/bca). "Total" confirmed by CEO, 2026-12-26 | `VERIFIED`, `CEO` |
-| F5 | "Pay by term or through an EMI plan" | Fee Payment step, all pages | [Admissions](https://online.reva.edu.in/admissions): "Choose from EMI plans and term-wise fee payment options" | `VERIFIED`. Do not publish instalment amounts: that page gives BBA as "₹32,500 per term, 6 terms", which does not make ₹1,30,000 |
+| F5 | "Pay the programme fee by term or through an EMI plan" | Fee Payment step, all pages | [Admissions](https://online.reva.edu.in/admissions): "Choose from EMI plans and term-wise fee payment options" | `VERIFIED`. Do not publish instalment amounts: that page gives BBA as "₹32,500 per term, 6 terms", which does not make ₹1,30,000 |
 | F6 | "A registration fee applies" | Registration step, all pages | [Admissions](https://online.reva.edu.in/admissions) FAQ. All four programme reports say ₹1,450, non-refundable | `VERIFIED` that a fee applies. Amount not published here until the university confirms it |
 
 Scholarships, a job board, "350+ partner companies", named mentor employers and Section 80E relief are
@@ -95,15 +95,15 @@ Every course title and credit was compared row by row with the official programm
 | P2 | MCA: 24 months, 4 semesters, 96 credits (24 each) | Homepage, MCA | [MCA](https://online.reva.edu.in/mca) curriculum | `VERIFIED` |
 | P3 | BBA: 36 months, 6 semesters, 120 credits (23, 20, 20, 20, 20, 17) | Homepage, BBA | [BBA](https://online.reva.edu.in/bba) curriculum | `VERIFIED` |
 | P4 | BCA: 36 months, 6 semesters, 120 credits (17, 20, 20, 22, 20, 21) | Homepage, BCA | [BCA](https://online.reva.edu.in/bca) curriculum | `VERIFIED` |
-| P5 | Six MBA specialisation pairs, six courses in each field | Homepage, MBA | [MBA](https://online.reva.edu.in/mba) | `VERIFIED` |
-| P6 | BBA specialisation in Finance and Banking, starting in Semester 3 | Homepage, BBA | [BBA](https://online.reva.edu.in/bba) curriculum and FAQ | `VERIFIED` |
+| P5 | Six MBA specialization pairs, six courses in each field | Homepage, MBA | [MBA](https://online.reva.edu.in/mba) | `VERIFIED` |
+| P6 | BBA specialization in Finance and Banking, starting in Semester 3 | Homepage, BBA | [BBA](https://online.reva.edu.in/bba) curriculum and FAQ | `VERIFIED` |
 | P7 | MCA electives (three groups) and bridge courses; BCA electives (five groups) | MCA, BCA | [MCA](https://online.reva.edu.in/mca), [BCA](https://online.reva.edu.in/bca) | `VERIFIED` |
-| P8 | MBA semester titles, roles, career fields and "who it is for" list | MBA | [MBA](https://online.reva.edu.in/mba), same titles, topics, roles and audiences. The topics are International Business specialisation courses. On 2026-12-29 the CEO said to follow the official page as it is | `VERIFIED` |
+| P8 | MBA semester titles, roles, career fields and "who it is for" list | MBA | [MBA](https://online.reva.edu.in/mba), same titles, topics, roles and audiences. The topics are International Business specialization courses. On 2026-12-29 the CEO said to follow the official page as it is | `VERIFIED` |
 | P9 | BCA Semester 5: "Machine Learning, Blockchain & Mobile Systems". BCA Semester 6: "Gen AI, IoT & Intelligent Applications" | BCA | Corrected titles supplied by the CEO on 2026-12-29, after REVA confirmed that the Semester 6 title on its [BCA page](https://online.reva.edu.in/bca) was wrong. On that date the page still showed "Applied Artificial Intelligence, Security & Mobile Systems" for both semesters. The Semester 5 title was supplied as "Block Chain"; we spell it "Blockchain", as in the course name | `VERIFIED` by the CEO; recheck against the page once REVA updates it |
 | P10 | BCA topic list, including "Gain practical knowledge" | BCA | [BCA](https://online.reva.edu.in/bca) same list. On 2026-12-29 the CEO said to follow the official page as it is | `VERIFIED` |
 | P11 | 30% internal and 70% external assessment; online semester-end examinations with AI proctoring | All programme pages | All four official programme pages | `VERIFIED` |
 | P12 | Weekend live classes and recorded lectures | Homepage; programme pages | [Home](https://online.reva.edu.in/) benefits: "Weekend live classes, on-demand lectures" | `VERIFIED` |
-| P13 | A faculty council sets each curriculum and reviews it every year | Homepage programmes | [Home](https://online.reva.edu.in/): "curated by a faculty council, reviewed annually" | `VERIFIED` |
+| P13 | Each curriculum is curated by a faculty council and undergoes an annual review | Homepage programmes | [Home](https://online.reva.edu.in/): "curated by a faculty council, reviewed annually" | `VERIFIED` |
 | P14 | Programme and course summaries, evaluation and learning introductions | Homepage cards, programme pages, menu | Written from the course lists in P1 to P7 | `ADAPTED` |
 
 `check_credits()` in `build.py` stops the build if a semester's courses do not reach its printed total,
@@ -113,7 +113,7 @@ or a programme does not reach 96 or 120. No official page needs an exception.
 
 | # | Claim on our site | Where | Official source | Status |
 |---|---|---|---|---|
-| S1 | Every learner is paired with an industry mentor, with fortnightly conversations | Homepage benefits | [Home](https://online.reva.edu.in/) "1:1 mentorship that compounds" | `VERIFIED` |
+| S1 | Each learner is assigned an industry mentor, with a fortnightly mentoring session | Homepage benefits | [Home](https://online.reva.edu.in/) "1:1 mentorship that compounds" | `VERIFIED` |
 | S2 | Free certifications, in three groups, with the named providers | Homepage certifications | [Home](https://online.reva.edu.in/) "Get FREE AI Certifications" | `VERIFIED` |
 | S3 | Free Gen AI certificate from Pearson | All programme pages | All four official programme pages | `VERIFIED` |
 | S4 | MCA and BCA: Pearson **or** Microsoft certificate | MCA, BCA | [MCA](https://online.reva.edu.in/mca), [BCA](https://online.reva.edu.in/bca): "Or" between the two | `VERIFIED` |
@@ -128,7 +128,7 @@ Written on branch `ws/4-seo`, checked against the official site on 2026-12-27.
 
 | # | Answer | Where | Official source | Status |
 |---|---|---|---|---|
-| Q1 | Total fee for each programme, "not a yearly fee" | Homepage and programme FAQ | F1 to F4 | `VERIFIED`, `CEO` |
+| Q1 | Total fee for each programme, "not an annual fee" | Homepage and programme FAQ | F1 to F4 | `VERIFIED`, `CEO` |
 | Q2 | Who is eligible | Homepage and programme FAQ | E1 to E4. The answers repeat the programme pages, so they carry the same open question on minimum marks | `VERIFIED` against the page, `DISPUTED` by the reports |
 | Q3 | Duration, semesters and credits | Homepage and programme FAQ | P1 to P4 | `VERIFIED` |
 | Q4 | "Is the Online [programme] UGC-entitled?" Yes | Programme FAQ | All four official programme pages call the degree UGC-entitled. The [MCA](https://online.reva.edu.in/mca) FAQ gives the same answer | `VERIFIED` |
@@ -172,7 +172,7 @@ C1 and C2 differ from the official site on purpose. The CEO confirmed both on 20
 | 2026-12-27 | "Our team replies within 24 hours, every weekday" and "Average response under 24 hours" | The official site says this about the university's own team. Our number and inbox are different (C1, C2), and nothing measures our reply time |
 | 2026-12-29 | BCA Semesters 5 and 6: "Applied Artificial Intelligence, Security & Mobile Systems" | REVA confirmed the published Semester 6 title was wrong; both replaced with the corrected titles in P9 |
 
-The last two were supported by the official site and were removed by choice, not because they are false.
+The career-outcomes line ("built around verified career outcomes") and the two response-time lines ("within 24 hours") appear on the official site. They were removed by choice, for the reasons given in their rows, not because they are false.
 
 ## Limits of this check
 
