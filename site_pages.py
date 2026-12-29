@@ -27,7 +27,7 @@ LEADERS = [
                "they always want to come back. REVA is a second home to them, and they wish to continue their "
                "learning journey even after they complete their degrees."),
     dict(name="Dr. M. Dhanamjaya", role="Registrar, REVA University",
-         img="registrar-dhanamjaya.webp",
+         img="registrar-m-dhanamjaya.webp",
          quote="Our online programmes are designed to cater to the needs of students, working professionals, and "
                "lifelong learners seeking to enhance their knowledge and advance their careers."),
 ]
