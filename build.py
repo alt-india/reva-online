@@ -557,7 +557,7 @@ def footer():
           <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" placeholder="Your city"></div>
         <div class="field"><label for="startWhen">When would you like to start?</label>
           <select id="startWhen" name="start_when"><option value="">Select</option><option value="immediately">Immediately</option><option value="within_1_month">Within a month</option><option value="within_3_months">Within 3 months</option><option value="undecided">Not decided yet</option></select></div>
-        <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="consentErr"> I authorise REVA University and its official partner to contact me via call, SMS, email or WhatsApp.</label>
+        <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="consentErr"> I authorise REVA University to contact me via call, SMS, email or WhatsApp.</label>
         <div class="err" id="consentErr" hidden></div>
         <button class="btn btn-red" type="submit" id="leadSubmit"><span>Request a callback</span> {ARR}</button>
       </div>
@@ -976,7 +976,7 @@ APPROVED_FOR_PUBLIC = False
 
 # Bump when the consent wording changes, so stored consent can be traced to the
 # exact text the student agreed to rather than to whatever the site says today.
-CONSENT_VERSION = "2026-12-27.1"
+CONSENT_VERSION = "2026-12-29.1"
 
 # ---------------------------------------------------------------------------
 # ANALYTICS

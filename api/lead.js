@@ -164,7 +164,7 @@ const PRIVATE_TAG = /^\s*\/|:\/\/|[@=]|[?#]\S|%(25)*(2f|3f|23|40|3d)/i;
 // Consent texts this server accepts. When CONSENT_VERSION changes in build.py,
 // add the new value here and keep the old one for pages already open. The tests
 // post the version found in index.html, so forgetting this fails CI.
-const CONSENT_VERSIONS = ['2026-12-27.1'];
+const CONSENT_VERSIONS = ['2026-12-27.1', '2026-12-29.1'];
 
 function validConsent({ consent, consent_version }) {
   return (consent === 'yes' || consent === true) && CONSENT_VERSIONS.includes(consent_version);

@@ -34,7 +34,6 @@ These need the university or the CEO. Nothing here has been resolved by assumpti
 
 | Row | Problem | Who decides |
 |---|---|---|
-| C5 | "its official partner" in the consent line is not on the official site and names no partner | CEO |
 | E1, E3 | The programme reports set minimum marks that the MBA and BBA pages do not mention | University |
 | E4 | BCA minimum is 45% in the programme report and is not on the programme page | University |
 | F6 | The registration fee amount, and whether it sits outside the programme fee | University |
@@ -151,7 +150,6 @@ Written on branch `ws/4-seo`, checked against the official site on 2026-12-27.
 | C2 | admissions@revaonline.in | Footer | admissions.ol@reva.edu.in | Confirmed by the CEO, 2026-12-28 |
 | C3 | "Share your details to request a call from an admissions counsellor" and "Your request for a call … has gone to the admissions team" | Enquiry form | No equivalent. It describes the request and does not promise a call or a time | Description of our own form |
 | C4 | Facebook, YouTube, Instagram and LinkedIn links | Footer | [Home](https://online.reva.edu.in/) footer | `VERIFIED` |
-| C5 | "its official partner" in the consent line | Enquiry form | Not found on any official page read. The footer line was removed on 2026-12-28 | `UNVERIFIED` |
 
 C1 and C2 differ from the official site on purpose. The CEO confirmed both on 2026-12-28 (issue #49).
 
@@ -165,6 +163,7 @@ C1 and C2 differ from the official site on purpose. The CEO confirmed both on 20
 | 2026-12-29 | BCA is assessed through "coding projects and practical assessments" | Not in the official evaluation section. The page now states the 30% and 70% split |
 | 2026-12-28 | "2.4x average salary uplift within 2 years of graduation" (was O1) | CEO request, issue #49. The official site shows the figure but publishes no source, cohort or method |
 | 2026-12-28 | "Official Partner of REVA University" in the footer | CEO request, issue #49 |
+| 2026-12-29 | "and its official partner" in the enquiry form's consent line (was C5) | CEO request, issue #54. New `CONSENT_VERSION` 2026-12-29.1 |
 | 2026-12-27 | MBA Semester 3: Entrepreneurship and International Startup Ecosystem (1 credit) | Commented out on the official page, absent from the MBA report. Our error |
 | 2026-12-27 | BBA Semester 6: Indian Constitution (1 credit) | Commented out on the official page, absent from the BBA report. Our error. The BCA course of the same name is official and stays |
 | 2026-12-27 | "within 2 years" beside 2.4x in the hero | Official period is "Within 2 years of graduation" |
